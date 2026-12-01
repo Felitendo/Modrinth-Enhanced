@@ -253,6 +253,8 @@ check "playtime is not reported" \
 	missing "$WORKTREE/packages/app-lib/src/api/instance/run.rs" "analytics/playtime"
 check "server plays are not reported" \
 	missing "$WORKTREE/packages/app-lib/src/api/instance/run.rs" "analytics/minecraft-server-play"
+check "the app analytics client is never started" \
+	missing "$WORKTREE/packages/app-lib/src" "AppAnalytics::new("
 check "the CSP does not allow PostHog" \
 	missing "$WORKTREE/apps/app/tauri.conf.json" "posthog"
 check "the CSP does not allow Sentry" \
