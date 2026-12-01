@@ -49,10 +49,10 @@ index 0bdf61c..846ffbc 100644
  			'A Microsoft account that owns Minecraft is what lets you play online and keep your skin.',
  	},
 diff --git a/apps/app-frontend/src/features/settings/account/privacy-settings.vue b/apps/app-frontend/src/features/settings/account/privacy-settings.vue
-index d31e8c5..5061572 100644
+index e6a0354..fb8466f 100644
 --- a/apps/app-frontend/src/features/settings/account/privacy-settings.vue
 +++ b/apps/app-frontend/src/features/settings/account/privacy-settings.vue
-@@ -38,7 +38,7 @@ const messages = defineMessages({
+@@ -37,7 +37,7 @@ const messages = defineMessages({
  		defaultMessage: 'Telemetry',
  	},
  	telemetryDescription: {
@@ -75,12 +75,12 @@ index 192ba44..a86fc99 100644
  	},
  	macos: {
 diff --git a/apps/app-frontend/src/locales/de-CH/index.json b/apps/app-frontend/src/locales/de-CH/index.json
-index c6b50cf..eeb57a0 100644
+index a7593d7..0905bfe 100644
 --- a/apps/app-frontend/src/locales/de-CH/index.json
 +++ b/apps/app-frontend/src/locales/de-CH/index.json
-@@ -3458,6 +3458,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth sammelt anonymisierte Analyse- und Nutzungsdaten, um unsere Nutzererfahrung zu verbessern und deine Erfahrung anzupassen. Wenn du diese Option deaktivierst, entscheidest du dich dagegen und deine Daten werden nicht mehr gesammelt."
+@@ -3491,6 +3491,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "Installations-ID zurückgesetzt"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced sammelt keine Analyse- oder Nutzungsdaten und sendet keine Absturzberichte – hier gibt es also nichts abzuschalten."
@@ -88,7 +88,7 @@ index c6b50cf..eeb57a0 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetrie"
    },
-@@ -5294,6 +5297,12 @@
+@@ -5327,6 +5330,12 @@
    "minecraft-required.header": {
      "message": "Minecraft erforderlich"
    },
@@ -102,12 +102,12 @@ index c6b50cf..eeb57a0 100644
      "message": "Oder melde dich mit Ely.by oder einem eigenen Server an – oder spiele Einzelspieler und Offline-Server ganz ohne Account."
    },
 diff --git a/apps/app-frontend/src/locales/de-DE/index.json b/apps/app-frontend/src/locales/de-DE/index.json
-index 3b4538d..5e92ec4 100644
+index 39ac3be..eef210b 100644
 --- a/apps/app-frontend/src/locales/de-DE/index.json
 +++ b/apps/app-frontend/src/locales/de-DE/index.json
-@@ -3458,6 +3458,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth sammelt anonymisierte Analyse- und Nutzungsdaten, um unsere Nutzererfahrung zu verbessern und deine Erfahrung anzupassen. Wenn du diese Option deaktivierst, entscheidest du dich dagegen und deine Daten werden nicht mehr gesammelt."
+@@ -3491,6 +3491,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "Installations-ID zurückgesetzt"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced sammelt keine Analyse- oder Nutzungsdaten und sendet keine Absturzberichte – hier gibt es also nichts abzuschalten."
@@ -115,7 +115,7 @@ index 3b4538d..5e92ec4 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetrie"
    },
-@@ -5294,6 +5297,12 @@
+@@ -5327,6 +5330,12 @@
    "minecraft-required.header": {
      "message": "Minecraft erforderlich"
    },
@@ -129,12 +129,12 @@ index 3b4538d..5e92ec4 100644
      "message": "Oder melde dich mit Ely.by oder einem eigenen Server an – oder spiele Einzelspieler und Offline-Server ganz ohne Account."
    },
 diff --git a/apps/app-frontend/src/locales/es-419/index.json b/apps/app-frontend/src/locales/es-419/index.json
-index ede3790..b8fd94d 100644
+index bcd7659..ebaa3d3 100644
 --- a/apps/app-frontend/src/locales/es-419/index.json
 +++ b/apps/app-frontend/src/locales/es-419/index.json
-@@ -3428,6 +3428,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth recolecta datos analíticos anónimos y datos de uso para mejorar la experiencia de nuestros usuarios y para personalizar tu experiencia. Al desactivar esta opción, tus datos dejarán de ser recolectados."
+@@ -3491,6 +3491,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "ID de instalación restablecido"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced no recopila datos de análisis ni de uso, y no envía informes de fallos, así que aquí no hay nada que desactivar."
@@ -142,7 +142,7 @@ index ede3790..b8fd94d 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetría"
    },
-@@ -5084,6 +5087,12 @@
+@@ -5327,6 +5330,12 @@
    "minecraft-required.header": {
      "message": "Minecraft requerido"
    },
@@ -156,12 +156,12 @@ index ede3790..b8fd94d 100644
      "message": "O inicia sesión con Ely.by o con un servidor personalizado, o juega en un jugador y en servidores sin conexión sin ninguna cuenta."
    },
 diff --git a/apps/app-frontend/src/locales/es-ES/index.json b/apps/app-frontend/src/locales/es-ES/index.json
-index 821cfd7..44ba2b6 100644
+index 521ea5f..008501a 100644
 --- a/apps/app-frontend/src/locales/es-ES/index.json
 +++ b/apps/app-frontend/src/locales/es-ES/index.json
-@@ -3428,6 +3428,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth recopila análisis y datos de uso anónimos para mejorar la experiencia de usuario y personalizar tu experiencia. Deshabilitando esta opción sus datos dejarán de ser recopilados."
+@@ -3491,6 +3491,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "ID de instalación restablecido"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced no recopila datos de análisis ni de uso, y no envía informes de fallos, así que aquí no hay nada que desactivar."
@@ -169,7 +169,7 @@ index 821cfd7..44ba2b6 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetría"
    },
-@@ -5084,6 +5087,12 @@
+@@ -5324,6 +5327,12 @@
    "minecraft-required.header": {
      "message": "Minecraft requerido"
    },
@@ -183,12 +183,12 @@ index 821cfd7..44ba2b6 100644
      "message": "O inicia sesión con Ely.by o con un servidor personalizado, o juega en un jugador y en servidores sin conexión sin ninguna cuenta."
    },
 diff --git a/apps/app-frontend/src/locales/fr-FR/index.json b/apps/app-frontend/src/locales/fr-FR/index.json
-index 800d2cf..d9078f7 100644
+index 5db5bed..c83bead 100644
 --- a/apps/app-frontend/src/locales/fr-FR/index.json
 +++ b/apps/app-frontend/src/locales/fr-FR/index.json
-@@ -3416,6 +3416,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth collecte des données d'analyse et d'utilisation anonymes afin d'améliorer l'expérience utilisateur et de personnaliser votre expérience. En désactivant cette option, vous choisissez de ne plus participer et vos données ne seront plus collectées."
+@@ -3461,6 +3461,9 @@
+   "app.settings.privacy.discord-rich-presence.title": {
+     "message": "Discord Rich Presence"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced ne collecte aucune donnée d'analyse ou d'utilisation et n'envoie aucun rapport de plantage : il n'y a donc rien à désactiver ici."
@@ -196,7 +196,7 @@ index 800d2cf..d9078f7 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Télémétrie"
    },
-@@ -5093,6 +5096,12 @@
+@@ -5297,6 +5300,12 @@
    "minecraft-required.header": {
      "message": "Minecraft requis"
    },
@@ -210,12 +210,12 @@ index 800d2cf..d9078f7 100644
      "message": "Ou connectez-vous avec Ely.by ou un serveur personnalisé, ou jouez en solo et sur des serveurs en mode hors ligne sans aucun compte."
    },
 diff --git a/apps/app-frontend/src/locales/hu-HU/index.json b/apps/app-frontend/src/locales/hu-HU/index.json
-index f790a40..8bb3b2a 100644
+index b25b458..d2f1168 100644
 --- a/apps/app-frontend/src/locales/hu-HU/index.json
 +++ b/apps/app-frontend/src/locales/hu-HU/index.json
-@@ -3272,6 +3272,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "A Modrinth névtelen használati és telemetriai adatokat gyűjt a felhasználói élmény javítása és személyre szabása érdekében. Ha kikapcsolod ezt a beállítást, leiratkozol erről, és a rendszer többé nem gyűjti az adataidat."
+@@ -3368,6 +3368,9 @@
+   "app.settings.privacy.discord-rich-presence.title": {
+     "message": "Discord Rich Presence"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "A Modrinth Enhanced nem gyűjt elemzési vagy használati adatokat, és nem küld összeomlási jelentéseket, így itt nincs mit kikapcsolni."
@@ -223,7 +223,7 @@ index f790a40..8bb3b2a 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetria"
    },
-@@ -4886,6 +4889,12 @@
+@@ -4976,6 +4979,12 @@
    "minecraft-required.header": {
      "message": "Minecraft szükséges"
    },
@@ -237,12 +237,12 @@ index f790a40..8bb3b2a 100644
      "message": "Vagy jelentkezz be Ely.byjal vagy saját szerverrel, vagy játssz egyjátékos módban és offline szervereken bármilyen fiók nélkül."
    },
 diff --git a/apps/app-frontend/src/locales/it-IT/index.json b/apps/app-frontend/src/locales/it-IT/index.json
-index 6bedc3d..228fcbb 100644
+index b51f0fd..ae78a34 100644
 --- a/apps/app-frontend/src/locales/it-IT/index.json
 +++ b/apps/app-frontend/src/locales/it-IT/index.json
-@@ -3458,6 +3458,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth raccoglie dati anonimizzati di analisi e utilizzo per migliorare l'esperienza utente e personalizzarla. Disabilitando questa opzione neghi il consenso e i tuoi dati non saranno più raccolti."
+@@ -3491,6 +3491,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "ID installazione reimpostato"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced non raccoglie dati di analisi o di utilizzo e non invia segnalazioni di arresto anomalo: qui non c'è nulla da disattivare."
@@ -250,7 +250,7 @@ index 6bedc3d..228fcbb 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetria"
    },
-@@ -5291,6 +5294,12 @@
+@@ -5324,6 +5327,12 @@
    "minecraft-required.header": {
      "message": "Minecraft richiesto"
    },
@@ -264,12 +264,12 @@ index 6bedc3d..228fcbb 100644
      "message": "Oppure accedi con Ely.by o con un server personalizzato, o gioca in singolo e sui server in modalità offline senza alcun account."
    },
 diff --git a/apps/app-frontend/src/locales/ja-JP/index.json b/apps/app-frontend/src/locales/ja-JP/index.json
-index 382bc79..7fb4b5a 100644
+index b010e1d..7fdcd04 100644
 --- a/apps/app-frontend/src/locales/ja-JP/index.json
 +++ b/apps/app-frontend/src/locales/ja-JP/index.json
-@@ -3458,6 +3458,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinthはユーザー体験の向上および最適化のために、匿名化されたアナリティクスと利用データを収集しています。このオプションをオフにすることで無効化（オプトアウト）され、以降データの収集は行われません。"
+@@ -3491,6 +3491,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "インストールIDのリセット"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced は分析データや利用データを一切収集せず、クラッシュレポートも送信しません。そのため、ここで無効にするものはありません。"
@@ -277,7 +277,7 @@ index 382bc79..7fb4b5a 100644
    "app.settings.privacy.telemetry.title": {
      "message": "テレメトリ"
    },
-@@ -5294,6 +5297,12 @@
+@@ -5327,6 +5330,12 @@
    "minecraft-required.header": {
      "message": "Minecraftが必要です"
    },
@@ -291,12 +291,12 @@ index 382bc79..7fb4b5a 100644
      "message": "Ely.by やカスタムサーバーでサインインすることも、アカウントなしでシングルプレイやオフラインモードのサーバーで遊ぶこともできます。"
    },
 diff --git a/apps/app-frontend/src/locales/nl-NL/index.json b/apps/app-frontend/src/locales/nl-NL/index.json
-index bdb0981..9d706c5 100644
+index 261796e..d374571 100644
 --- a/apps/app-frontend/src/locales/nl-NL/index.json
 +++ b/apps/app-frontend/src/locales/nl-NL/index.json
-@@ -3386,6 +3386,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth verzamelt geanonimiseerde analyse- en gebruiksdata om de gebruikerservaring te verbeteren en je ervaring te personaliseren. Door deze optie uit te schakelen, meld je je af en worden je gegevens niet meer verzameld."
+@@ -3464,6 +3464,9 @@
+   "app.settings.privacy.discord-rich-presence.title": {
+     "message": "Discord Rich Presence"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced verzamelt geen analyse- of gebruiksgegevens en stuurt geen crashrapporten, dus hier valt niets uit te schakelen."
@@ -304,7 +304,7 @@ index bdb0981..9d706c5 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetrie"
    },
-@@ -5018,6 +5021,12 @@
+@@ -5201,6 +5204,12 @@
    "minecraft-required.header": {
      "message": "Minecraft vereist"
    },
@@ -318,12 +318,12 @@ index bdb0981..9d706c5 100644
      "message": "Of log in met Ely.by of een eigen server, of speel singleplayer en servers in offlinemodus zonder enig account."
    },
 diff --git a/apps/app-frontend/src/locales/pl-PL/index.json b/apps/app-frontend/src/locales/pl-PL/index.json
-index 09a59af..ebb774e 100644
+index 095dd0e..7f53652 100644
 --- a/apps/app-frontend/src/locales/pl-PL/index.json
 +++ b/apps/app-frontend/src/locales/pl-PL/index.json
-@@ -3446,6 +3446,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth zbiera anonimowe dane analityczne i użytkowania, aby poprawić komfort naszych użytkowników i dostosować Twoje doświadczenia. Wyłączając tę opcję, rezygnujesz i Twoje dane nie będą już gromadzone."
+@@ -3479,6 +3479,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "Reset ID instalacji"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced nie zbiera żadnych danych analitycznych ani danych o użyciu i nie wysyła raportów o awariach, więc nie ma tu czego wyłączać."
@@ -331,7 +331,7 @@ index 09a59af..ebb774e 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetria"
    },
-@@ -5210,6 +5213,12 @@
+@@ -5315,6 +5318,12 @@
    "minecraft-required.header": {
      "message": "Minecraft wymagany"
    },
@@ -345,12 +345,12 @@ index 09a59af..ebb774e 100644
      "message": "Albo zaloguj się przez Ely.by lub własny serwer, albo graj w trybie jednoosobowym i na serwerach offline zupełnie bez konta."
    },
 diff --git a/apps/app-frontend/src/locales/pt-BR/index.json b/apps/app-frontend/src/locales/pt-BR/index.json
-index d4cc667..d01ad19 100644
+index 018f17f..76b56d6 100644
 --- a/apps/app-frontend/src/locales/pt-BR/index.json
 +++ b/apps/app-frontend/src/locales/pt-BR/index.json
-@@ -3458,6 +3458,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "O Modrinth coleta analíticas anonimizadas e uso de dados para aprimorar nossa experiência de usuário e personalizar sua experiência. Ao desativar esta opção, você negará e seus dados não serão mais coletados."
+@@ -3491,6 +3491,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "ID de Instalação redefinido"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "O Modrinth Enhanced não coleta dados de análise ou de uso e não envia relatórios de falha, então não há nada para desativar aqui."
@@ -358,7 +358,7 @@ index d4cc667..d01ad19 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetria"
    },
-@@ -5294,6 +5297,12 @@
+@@ -5327,6 +5330,12 @@
    "minecraft-required.header": {
      "message": "Minecraft necessário"
    },
@@ -372,12 +372,12 @@ index d4cc667..d01ad19 100644
      "message": "Ou entre com o Ely.by ou com um servidor personalizado, ou jogue sozinho e em servidores offline sem conta nenhuma."
    },
 diff --git a/apps/app-frontend/src/locales/ru-RU/index.json b/apps/app-frontend/src/locales/ru-RU/index.json
-index 8fa7ed3..cd783df 100644
+index acd5b7e..abd9938 100644
 --- a/apps/app-frontend/src/locales/ru-RU/index.json
 +++ b/apps/app-frontend/src/locales/ru-RU/index.json
-@@ -3413,6 +3413,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth собирает анонимные данные об использовании для персонализации и улучшения сервиса. Отключите этот параметр, чтобы отказаться от сбора данных."
+@@ -3476,6 +3476,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "Сброс ID установки"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced не собирает аналитику и данные об использовании и не отправляет отчёты о сбоях, поэтому отключать здесь нечего."
@@ -385,7 +385,7 @@ index 8fa7ed3..cd783df 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Телеметрия"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5309,6 +5312,12 @@
    "minecraft-required.header": {
      "message": "Требуется Minecraft"
    },
@@ -399,12 +399,12 @@ index 8fa7ed3..cd783df 100644
      "message": "Или войдите через Ely.by либо свой сервер — или играйте в одиночной игре и на офлайн-серверах вообще без учётной записи."
    },
 diff --git a/apps/app-frontend/src/locales/sv-SE/index.json b/apps/app-frontend/src/locales/sv-SE/index.json
-index 06303ca..1c8280a 100644
+index 7bb30a6..546c35a 100644
 --- a/apps/app-frontend/src/locales/sv-SE/index.json
 +++ b/apps/app-frontend/src/locales/sv-SE/index.json
-@@ -3245,6 +3245,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth samlar in anonymiserad statistik och användningsdata för att förbättra vår användarupplevelse och anpassa din upplevelse. Genom att inaktivera det här alternativet avanmäler du dig och din data kommer inte längre samlas in."
+@@ -3308,6 +3308,9 @@
+   "app.settings.privacy.discord-rich-presence.description": {
+     "message": "Visa Modrinth App som din nuvarande aktivitet på Discord. Detta påverkar inte Rich Presence som lagts till i instanser av moddar. Kräver en app omstart."
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced samlar inte in någon analys- eller användningsdata och skickar inga kraschrapporter, så här finns inget att stänga av."
@@ -412,7 +412,7 @@ index 06303ca..1c8280a 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetri"
    },
-@@ -4682,6 +4685,12 @@
+@@ -4757,6 +4760,12 @@
    "minecraft-required.header": {
      "message": "Minecraft krävs"
    },
@@ -426,12 +426,12 @@ index 06303ca..1c8280a 100644
      "message": "Eller logga in med Ely.by eller en egen server, eller spela ensamspelarvärldar och servrar i offlineläge helt utan konto."
    },
 diff --git a/apps/app-frontend/src/locales/tr-TR/index.json b/apps/app-frontend/src/locales/tr-TR/index.json
-index 64ba0e9..6098afc 100644
+index 0f5aa2d..5a89406 100644
 --- a/apps/app-frontend/src/locales/tr-TR/index.json
 +++ b/apps/app-frontend/src/locales/tr-TR/index.json
-@@ -3335,6 +3335,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth kullanıcı deneyimimizi geliştirmek için ve deneyiminizi kişiselleştirmek için anonimleştirilmiş analiz ve kullanım verilerini toplar. Bu seçeneği devre dışı bırakarak, bundan vazgeçmiş olursunuz ve verileriniz artık toplanmayacaktır."
+@@ -3362,6 +3362,9 @@
+   "app.settings.privacy.discord-rich-presence.title": {
+     "message": "Discord Rich Presence"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced hiçbir analiz veya kullanım verisi toplamaz ve çökme raporu göndermez; burada kapatılacak bir şey yok."
@@ -439,7 +439,7 @@ index 64ba0e9..6098afc 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetri"
    },
-@@ -4526,6 +4529,12 @@
+@@ -4547,6 +4550,12 @@
    "minecraft-required.header": {
      "message": "Minecraft gereklidir"
    },
@@ -453,12 +453,12 @@ index 64ba0e9..6098afc 100644
      "message": "Ya da Ely.by veya özel bir sunucuyla oturum açın; ya da hiçbir hesap olmadan tek oyunculu ve çevrimdışı sunucularda oynayın."
    },
 diff --git a/apps/app-frontend/src/locales/uk-UA/index.json b/apps/app-frontend/src/locales/uk-UA/index.json
-index c59c230..06a10f1 100644
+index 376b02d..9461a90 100644
 --- a/apps/app-frontend/src/locales/uk-UA/index.json
 +++ b/apps/app-frontend/src/locales/uk-UA/index.json
-@@ -3449,6 +3449,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth збирає анонімні дані про використання, щоб покращити зручність сервісу та адаптувати його під вас. Якщо вимкнете цю опцію, то відмовитеся від цього, і ваші дані більше не збиратимуться."
+@@ -3482,6 +3482,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "Ідентифікатор інсталяції скинуто"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced не збирає аналітику та дані про використання й не надсилає звіти про збої, тож тут нема чого вимикати."
@@ -466,7 +466,7 @@ index c59c230..06a10f1 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Телеметрія"
    },
-@@ -5285,6 +5288,12 @@
+@@ -5318,6 +5321,12 @@
    "minecraft-required.header": {
      "message": "Потрібний Minecraft"
    },
@@ -480,12 +480,12 @@ index c59c230..06a10f1 100644
      "message": "Або увійдіть через Ely.by чи власний сервер — або грайте в одиночній грі та на офлайн-серверах узагалі без облікового запису."
    },
 diff --git a/apps/app-frontend/src/locales/zh-CN/index.json b/apps/app-frontend/src/locales/zh-CN/index.json
-index a0ad636..e5f0999 100644
+index 9630b4d..f285f06 100644
 --- a/apps/app-frontend/src/locales/zh-CN/index.json
 +++ b/apps/app-frontend/src/locales/zh-CN/index.json
-@@ -3443,6 +3443,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth 收集匿名分析和使用数据，以提升用户体验并为您提供个性化服务。若禁用此选项，即表示您选择退出，您的数据将不再被收集。"
+@@ -3491,6 +3491,9 @@
+   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+     "message": "安装ID已重置"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced 不收集任何分析或使用数据，也不发送崩溃报告，因此这里没有可关闭的内容。"
@@ -493,7 +493,7 @@ index a0ad636..e5f0999 100644
    "app.settings.privacy.telemetry.title": {
      "message": "遥测"
    },
-@@ -5171,6 +5174,12 @@
+@@ -5327,6 +5330,12 @@
    "minecraft-required.header": {
      "message": "需要 Minecraft"
    },
@@ -507,12 +507,12 @@ index a0ad636..e5f0999 100644
      "message": "也可以使用 Ely.by 或自定义服务器登录，或者不用任何账户，直接玩单人游戏和离线模式服务器。"
    },
 diff --git a/apps/app-frontend/src/locales/zh-TW/index.json b/apps/app-frontend/src/locales/zh-TW/index.json
-index f651274..8e41bc7 100644
+index a7df3b8..189fe06 100644
 --- a/apps/app-frontend/src/locales/zh-TW/index.json
 +++ b/apps/app-frontend/src/locales/zh-TW/index.json
-@@ -3422,6 +3422,9 @@
-   "app.settings.privacy.telemetry.description": {
-     "message": "Modrinth 會收集匿名化的分析與使用資料，以提升使用者體驗並提供客製化服務。若停用此選項，即表示你選擇退出，你的資料將不再被收集。"
+@@ -3452,6 +3452,9 @@
+   "app.settings.privacy.discord-rich-presence.title": {
+     "message": "Discord 豐富狀態"
    },
 +  "app.settings.privacy.telemetry.none": {
 +    "message": "Modrinth Enhanced 不會收集任何分析或使用資料，也不會傳送當機報告，因此這裡沒有可以關閉的項目。"
@@ -520,7 +520,7 @@ index f651274..8e41bc7 100644
    "app.settings.privacy.telemetry.title": {
      "message": "遙測"
    },
-@@ -5189,6 +5192,12 @@
+@@ -5288,6 +5291,12 @@
    "minecraft-required.header": {
      "message": "需要 Minecraft"
    },

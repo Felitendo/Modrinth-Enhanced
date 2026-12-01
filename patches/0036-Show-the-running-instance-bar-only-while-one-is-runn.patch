@@ -8,7 +8,7 @@ Subject: [PATCH] Show the running instance bar only while one is running
  1 file changed, 91 insertions(+), 98 deletions(-)
 
 diff --git a/apps/app-frontend/src/app/shell/title-bar/action-bar.vue b/apps/app-frontend/src/app/shell/title-bar/action-bar.vue
-index eff399e..d4648a5 100644
+index 0d60040..a1ee18d 100644
 --- a/apps/app-frontend/src/app/shell/title-bar/action-bar.vue
 +++ b/apps/app-frontend/src/app/shell/title-bar/action-bar.vue
 @@ -17,106 +17,103 @@
@@ -209,7 +209,7 @@ index eff399e..d4648a5 100644
  		</div>
  	</div>
  </template>
-@@ -202,10 +199,6 @@ const messages = defineMessages({
+@@ -201,10 +198,6 @@ const messages = defineMessages({
  		id: 'app.action-bar.view-logs',
  		defaultMessage: 'View logs',
  	},

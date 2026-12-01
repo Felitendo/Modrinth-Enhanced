@@ -291,7 +291,7 @@ index 0000000..a0eb40d
 +	return await invoke('plugin:ely-skins|ely_remove_skin', { skinId })
 +}
 diff --git a/apps/app-frontend/src/pages/Skins.vue b/apps/app-frontend/src/pages/Skins.vue
-index 63bc725..5d2dda8 100644
+index 6e13999..86b35fa 100644
 --- a/apps/app-frontend/src/pages/Skins.vue
 +++ b/apps/app-frontend/src/pages/Skins.vue
 @@ -4,6 +4,7 @@ import {
@@ -310,8 +310,8 @@ index 63bc725..5d2dda8 100644
  import VirtualSkinSectionList from '@/components/ui/skin/VirtualSkinSectionList.vue'
  import { useAppSettings } from '@/composables/use-app-settings.ts'
  import { handleSevereError } from '@/composables/use-error.js'
-@@ -36,8 +38,22 @@ import { deleteLegacySkinPreviewStorage } from '@/features/skins/legacy-preview-
- import { trackEvent } from '@/helpers/analytics'
+@@ -35,8 +37,22 @@ import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
+ import { deleteLegacySkinPreviewStorage } from '@/features/skins/legacy-preview-storage'
  import { check_reachable, get_default_user, login as login_flow, users } from '@/helpers/auth'
  import { listenNativeDragDrop, type NativeDragDropEvent } from '@/helpers/native-drag-drop'
 -import type { Cape, Skin, SkinTextureUrl } from '@/helpers/skins.ts'
@@ -334,7 +334,7 @@ index 63bc725..5d2dda8 100644
  	equip_skin,
  	filterDefaultSkins,
  	filterSavedSkins,
-@@ -212,6 +228,27 @@ const messages = defineMessages({
+@@ -211,6 +227,27 @@ const messages = defineMessages({
  		id: 'app.skins.sign-in.button',
  		defaultMessage: 'Sign in to Microsoft',
  	},
@@ -362,7 +362,7 @@ index 63bc725..5d2dda8 100644
  })
  
  const editSkinModal = useTemplateRef('editSkinModal')
-@@ -347,10 +384,12 @@ const skinTexture = computedAsync(async () => {
+@@ -346,10 +383,12 @@ const skinTexture = computedAsync(async () => {
  const capeTexture = computed(() => currentCape.value?.texture)
  const skinVariant = computed(() => selectedSkin.value?.variant)
  const skinNametag = computed(() => (appSettings.hideNametagSkinsPage ? undefined : username.value))
@@ -379,7 +379,7 @@ index 63bc725..5d2dda8 100644
  )
  const hasPendingSkinChange = computed(
  	() => !skinsMatch(selectedSkin.value, originalSelectedSkin.value),
-@@ -868,7 +907,8 @@ function isSkinFileDrag(event: DragEvent) {
+@@ -866,7 +905,8 @@ function isSkinFileDrag(event: DragEvent) {
  }
  
  function isPositionOverAddSkinButton(position: { x: number; y: number }) {
@@ -389,7 +389,7 @@ index 63bc725..5d2dda8 100644
  
  	if (!element) {
  		return false
-@@ -978,6 +1018,11 @@ async function setupAddSkinDragDropListener() {
+@@ -976,6 +1016,11 @@ async function setupAddSkinDragDropListener() {
  async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
  	if (isSkinManagementReadOnly.value) return
  
@@ -401,7 +401,7 @@ index 63bc725..5d2dda8 100644
  	const fakeEvent = new MouseEvent('click')
  	const originalSkinTexUrl = `data:image/png;base64,` + arrayBufferToBase64(buffer)
  	try {
-@@ -992,6 +1037,308 @@ async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
+@@ -990,6 +1035,308 @@ async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
  	}
  }
  
@@ -710,7 +710,7 @@ index 63bc725..5d2dda8 100644
  watch(
  	() => selectedSkin.value?.cape_id,
  	() => {},
-@@ -1051,8 +1398,8 @@ async function checkUserChanges() {
+@@ -1049,8 +1396,8 @@ async function checkUserChanges() {
  		if (defaultId !== currentUserId.value) {
  			await minecraftAccounts.value?.refreshValues()
  			await loadCurrentUser()
@@ -721,7 +721,7 @@ index 63bc725..5d2dda8 100644
  		}
  	} catch (error) {
  		if (currentUser.value && error instanceof Error) {
-@@ -1061,8 +1408,8 @@ async function checkUserChanges() {
+@@ -1059,8 +1406,8 @@ async function checkUserChanges() {
  	}
  }
  
@@ -732,7 +732,7 @@ index 63bc725..5d2dda8 100644
  </script>
  
  <template>
-@@ -1087,8 +1434,29 @@ await loadSkins()
+@@ -1085,8 +1432,29 @@ await loadSkins()
  		:proceed-label="formatMessage(commonMessages.deleteLabel)"
  		@proceed="deleteSkin"
  	/>
@@ -763,7 +763,7 @@ index 63bc725..5d2dda8 100644
  		<div class="sticky top-6 self-start p-2 pt-0">
  			<h1 class="m-0 text-2xl font-bold flex items-center gap-2">
  				{{ formatMessage(appMessages.skinSelectorLabel) }}
-@@ -1267,6 +1635,80 @@ await loadSkins()
+@@ -1265,6 +1633,80 @@ await loadSkins()
  			/>
  		</div>
  	</div>
@@ -845,7 +845,7 @@ index 63bc725..5d2dda8 100644
  	<div v-if="!currentUser" class="sticky w-full bottom-0 z-20 p-4 pt-0">
  		<div
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index ebf8145..defc626 100644
+index b8947a6..7be6b32 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -27,6 +27,23 @@ fn main() {
@@ -1276,7 +1276,7 @@ index 90b0f62..998045a 100644
  pub mod install;
  pub mod instance;
 diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
-index b52793c..62ee8c8 100644
+index 40ee8dd..8d43efb 100644
 --- a/apps/app/src/main.rs
 +++ b/apps/app/src/main.rs
 @@ -316,6 +316,7 @@ fn main() {
@@ -1432,11 +1432,11 @@ index 0000000..7536cae
 +    Ok(bytes.to_vec())
 +}
 diff --git a/packages/app-lib/src/api/mod.rs b/packages/app-lib/src/api/mod.rs
-index 2cdb0ef..2c66ca1 100644
+index 20faa82..c0260ad 100644
 --- a/packages/app-lib/src/api/mod.rs
 +++ b/packages/app-lib/src/api/mod.rs
-@@ -1,6 +1,7 @@
- //! API for interacting with Theseus
+@@ -2,6 +2,7 @@
+ pub mod analytics;
  pub mod cache;
  pub mod debug_info;
 +pub mod ely_skins;
@@ -1444,10 +1444,10 @@ index 2cdb0ef..2c66ca1 100644
  pub mod handler;
  pub mod instance;
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index d202972..1ef1929 100644
+index 2379041..14d60cc 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -1054,12 +1054,14 @@ impl Serialize for Credentials {
+@@ -1139,12 +1139,14 @@ impl Serialize for Credentials {
                  ),
          };
  

@@ -417,7 +417,7 @@ index ea86e86..e3c4b21 100644
  	return await invoke('plugin:skin-browser|skin_browser_site_skin', { site, id })
  }
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index b49a02c..15f5afa 100644
+index c4c3b76..859086a 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -54,6 +54,8 @@ fn main() {

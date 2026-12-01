@@ -15,7 +15,7 @@ who set it, or WEBKIT_DISABLE_DMABUF_RENDERER, keeps their value.
  1 file changed, 14 insertions(+)
 
 diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
-index d219ad6..727e551 100644
+index 9d6b6ee..254a367 100644
 --- a/apps/app/src/main.rs
 +++ b/apps/app/src/main.rs
 @@ -133,6 +133,20 @@ fn main() {

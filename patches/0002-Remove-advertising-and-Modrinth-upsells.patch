@@ -29,7 +29,7 @@ ads and these prompts were shown, and nothing more.
  3 files changed, 27 insertions(+), 111 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 0844b05..0d0c525 100644
+index 560969d..b9ff513 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -1,7 +1,6 @@
@@ -40,7 +40,7 @@ index 0844b05..0d0c525 100644
  	ArrowLeftRightIcon,
  	CompassIcon,
  	ImageIcon,
-@@ -157,7 +156,6 @@ import {
+@@ -156,7 +155,6 @@ import {
  	syncedServersQueryOptions,
  } from '@/helpers/synced-options'
  import { syncedPackQueryOptions } from '@/helpers/synced-packs'
@@ -48,7 +48,7 @@ index 0844b05..0d0c525 100644
  import { get_user_preferences } from '@/helpers/user-preferences.ts'
  import { parse_modrinth_user_link } from '@/helpers/users'
  import {
-@@ -318,12 +316,6 @@ const serverPlay = {
+@@ -317,12 +315,6 @@ const serverPlay = {
  	},
  }
  provideServerPlay(serverPlay)
@@ -61,7 +61,7 @@ index 0844b05..0d0c525 100644
  useQuery({
  	queryKey: computed(() => instanceKeys.sharedEligibility(credentials.value?.user?.id)),
  	queryFn: can_current_user_use_shared_instances,
-@@ -334,16 +326,10 @@ useQuery({
+@@ -333,16 +325,10 @@ useQuery({
  	refetchOnWindowFocus: false,
  	refetchOnReconnect: false,
  })
@@ -82,7 +82,7 @@ index 0844b05..0d0c525 100644
  providePageContext({
  	hierarchicalSidebarAvailable: ref(true),
  	showAds: showAd,
-@@ -645,10 +631,6 @@ const messages = defineMessages({
+@@ -644,10 +630,6 @@ const messages = defineMessages({
  		id: 'app.restarting',
  		defaultMessage: 'Restarting...',
  	},
@@ -93,7 +93,7 @@ index 0844b05..0d0c525 100644
  })
  
  function handleAdsConsentRequired(required) {
-@@ -1318,16 +1300,6 @@ const modrinthAccountMenuOptions = computed(() => [
+@@ -1310,16 +1292,6 @@ const modrinthAccountMenuOptions = computed(() => [
  		icon: UserIcon,
  		action: () => router.push(`/user/${encodeURIComponent(credentials.value.user.username)}`),
  	},
@@ -110,7 +110,7 @@ index 0844b05..0d0c525 100644
  	{
  		id: 'add-friend',
  		label: formatMessage(messages.addFriend),
-@@ -2243,7 +2215,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2232,7 +2204,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  		<AppSidebar
  			ref="sidebar"
  			:credentials="credentials"

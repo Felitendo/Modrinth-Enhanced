@@ -9,10 +9,10 @@ Subject: [PATCH] Keep WebKit's own menu off the interface's own images
  2 files changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 99abd1b..8410bba 100644
+index 2f385fa..e537ae9 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -2107,7 +2107,16 @@ function handleAuxClick(e) {
+@@ -2096,7 +2096,16 @@ function handleAuxClick(e) {
  function handleContextMenu(event) {
  	const target = event.target
  	if (target instanceof Element) {
@@ -31,7 +31,7 @@ index 99abd1b..8410bba 100644
  		if (
  			input &&
 diff --git a/apps/app-frontend/src/pages/project/Gallery.vue b/apps/app-frontend/src/pages/project/Gallery.vue
-index ac6a31c..70036d1 100644
+index 00c4a87..4cb0c8a 100644
 --- a/apps/app-frontend/src/pages/project/Gallery.vue
 +++ b/apps/app-frontend/src/pages/project/Gallery.vue
 @@ -1,5 +1,5 @@
@@ -39,5 +39,5 @@ index ac6a31c..70036d1 100644
 -	<div class="gallery">
 +	<div class="gallery" data-native-menu>
  		<Card v-for="(image, index) in filteredGallery" :key="image.url" class="gallery-item">
- 			<a @click="expandImage(image, index)">
+ 			<a @click="expandImage(index)">
  				<img :src="image.url" :alt="image.title" class="gallery-image" />

@@ -16,10 +16,10 @@ and never over a language that was picked in the settings.
  create mode 100644 apps/app-frontend/src/helpers/system-locale.ts
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 5555ae9..99abd1b 100644
+index 4c16b52..2f385fa 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -163,6 +163,7 @@ import {
+@@ -162,6 +162,7 @@ import {
  	syncedServersQueryOptions,
  } from '@/helpers/synced-options'
  import { syncedPackQueryOptions } from '@/helpers/synced-packs'
@@ -27,7 +27,7 @@ index 5555ae9..99abd1b 100644
  import { get_user_preferences } from '@/helpers/user-preferences.ts'
  import { parse_modrinth_user_link } from '@/helpers/users'
  import {
-@@ -866,9 +867,19 @@ async function setupApp() {
+@@ -864,9 +865,19 @@ async function setupApp() {
  		pending_update_toast_for_version,
  	} = await traceStartupStep('Read startup settings', getSettings)
  

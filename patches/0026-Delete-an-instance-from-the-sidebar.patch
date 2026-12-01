@@ -9,11 +9,11 @@ in that menu now, in red and below a divider, and asks first with the
 same dialog the library uses. An instance that is running has to be
 stopped first, which the entry says.
 ---
- .../components/ui/QuickInstanceSwitcher.vue   | 49 ++++++++++++++++++-
- 1 file changed, 47 insertions(+), 2 deletions(-)
+ .../components/ui/QuickInstanceSwitcher.vue   | 48 ++++++++++++++++++-
+ 1 file changed, 46 insertions(+), 2 deletions(-)
 
 diff --git a/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue b/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
-index 6d41adb..4102b7c 100644
+index f90f048..05c8821 100644
 --- a/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
 +++ b/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
 @@ -1,5 +1,12 @@
@@ -38,16 +38,16 @@ index 6d41adb..4102b7c 100644
  import NavButton from '@/components/ui/NavButton.vue'
  import { useAppEvent } from '@/composables/use-app-event'
  import { useAppSettings } from '@/composables/use-app-settings.ts'
-@@ -25,7 +33,7 @@ import {
+@@ -24,7 +32,7 @@ import {
+ 	useQuickInstanceLimit,
  } from '@/composables/use-quick-instance-limit.ts'
  import { useHiddenInstances } from '@/features/library/hidden-instances/use-hidden-instances'
- import { trackEvent } from '@/helpers/analytics'
 -import { getInstanceIconUrl, kill, run } from '@/helpers/instance'
 +import { getInstanceIconUrl, kill, remove, run } from '@/helpers/instance'
  import { get_all } from '@/helpers/process'
  import { showInstanceInFolder } from '@/helpers/utils'
  import { instanceListQueryOptions } from '@/pages/instance/query-options'
-@@ -39,6 +47,9 @@ const appSettings = useAppSettings()
+@@ -38,6 +46,9 @@ const appSettings = useAppSettings()
  const instancesQuery = useQuery(instanceListQueryOptions())
  const router = useRouter()
  const instanceOptions = ref()
@@ -57,7 +57,7 @@ index 6d41adb..4102b7c 100644
  const runningInstances = ref([])
  
  const { formatMessage } = useVIntl()
-@@ -271,6 +282,10 @@ const messages = defineMessages({
+@@ -270,6 +281,10 @@ const messages = defineMessages({
  		id: 'app.quick-instance-switcher.instance-locked',
  		defaultMessage: 'This instance has been locked',
  	},
@@ -68,7 +68,7 @@ index 6d41adb..4102b7c 100644
  	title: {
  		id: 'app.quick-instance-switcher.title',
  		defaultMessage: 'Recent instances',
-@@ -344,8 +359,33 @@ function openContextMenu(event, instance) {
+@@ -330,8 +345,32 @@ function openContextMenu(event, instance) {
  			icon: FolderOpenIcon,
  			action: () => showInstanceInFolder(instance.id),
  		},
@@ -97,12 +97,11 @@ index 6d41adb..4102b7c 100644
 +
 +	instanceToDelete.value = null
 +	await remove(instance.id).catch(handleError)
-+	trackEvent('InstanceRemove', { source: 'QuickInstanceSwitcher' })
 +}
  </script>
  
  <template>
-@@ -385,6 +425,11 @@ function openContextMenu(event, instance) {
+@@ -371,6 +410,11 @@ function openContextMenu(event, instance) {
  			</TransitionGroup>
  		</div>
  		<ContextMenu ref="instanceOptions" :label="formatMessage(messages.instanceActions)" />

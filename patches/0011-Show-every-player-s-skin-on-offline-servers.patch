@@ -214,10 +214,10 @@ index f6e99d3..f06e812 100644
  export async function showInstanceInFolder(instanceId) {
  	const fullPath = await get_full_path(instanceId)
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index defc626..24ead3d 100644
+index 7be6b32..1ccb6df 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
-@@ -427,6 +427,7 @@ fn main() {
+@@ -429,6 +429,7 @@ fn main() {
                          "show_app_db_backups_folder",
                          "export_debug_info",
                          "cancel_debug_info_export",
@@ -2490,10 +2490,10 @@ index a59dcc7..0f1a4ad 100644
          if !arg.is_empty() {
              parsed_arguments.push(arg);
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index ad7a966..7de8cb9 100644
+index ec95dfb..e0f61fe 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -1131,6 +1131,28 @@ pub async fn launch_minecraft(
+@@ -1193,6 +1193,28 @@ pub async fn launch_minecraft(
  
      let rpc_server = RpcServerBuilder::new().launch().await?;
  
@@ -2522,7 +2522,7 @@ index ad7a966..7de8cb9 100644
      command.args(
          args::get_jvm_arguments(
              args.get(&d::minecraft::ArgumentType::Jvm)
-@@ -1158,6 +1180,7 @@ pub async fn launch_minecraft(
+@@ -1220,6 +1242,7 @@ pub async fn launch_minecraft(
                  .as_ref()
                  .and_then(|x| x.get(&LoggingSide::Client)),
              rpc_server.address(),

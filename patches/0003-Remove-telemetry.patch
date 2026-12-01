@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Modrinth Enhanced <patches@modrinth-enhanced.invalid>
-Date: Mon, 14 Sep 2026 10:23:01 +0200
+Date: Tue, 1 Dec 2026 09:09:33 +0100
 Subject: [PATCH] Remove telemetry
 
 Crash reporting and the survey embeds are removed, and the Modrinth
@@ -18,6 +18,11 @@ Upstream already dropped PostHog product analytics:
 * `analytics/playtime` and `analytics/minecraft-server-play` are no
   longer posted from `app-lib`. The latter also removes a Mojang session
   handshake whose only purpose was to authenticate that report.
+* The app analytics client (`modrinth-app-analytics-sdk`) is never
+  started, so none of the events `app-lib` records are sent to
+  `analytics/app-events`, and an installation ID Modrinth App stored is
+  deleted. The privacy settings say so instead of offering a telemetry
+  toggle and an installation ID to reset.
 * The webview CSP no longer allows Sentry or Tally at all, so this is
   enforced rather than merely intended.
 
@@ -30,14 +35,15 @@ downloads the user already requested and is what credits project authors
 for them.
 ---
  apps/app-frontend/index.html                  |  1 -
- .../src/components/ui/SurveyPopup.vue         | 12 ++-
- .../settings/account/privacy-settings.vue     |  3 +-
- .../src/helpers/error-reporting.ts            | 72 +++-------------
- .../app-frontend/src/locales/en-US/index.json |  2 +-
+ .../src/components/ui/SurveyPopup.vue         | 12 +--
+ .../settings/account/privacy-settings.vue     | 93 +++----------------
+ .../src/helpers/error-reporting.ts            | 72 +++-----------
+ .../app-frontend/src/locales/en-US/index.json | 17 +---
  apps/app/tauri.conf.json                      |  6 +-
- packages/app-lib/src/api/instance/run.rs      | 83 +++----------------
+ packages/app-lib/src/api/instance/run.rs      | 83 ++---------------
+ packages/app-lib/src/state/app_analytics.rs   | 73 ++-------------
  .../layouts/wrapped/hosting/manage/root.vue   |  8 +-
- 8 files changed, 34 insertions(+), 153 deletions(-)
+ 9 files changed, 55 insertions(+), 310 deletions(-)
 
 diff --git a/apps/app-frontend/index.html b/apps/app-frontend/index.html
 index 6367788..9738bbc 100644
@@ -82,26 +88,139 @@ index 7c2f406..6d63e0a 100644
  	const surveyToShow = surveys.find(
  		(survey) =>
 diff --git a/apps/app-frontend/src/features/settings/account/privacy-settings.vue b/apps/app-frontend/src/features/settings/account/privacy-settings.vue
-index 8773f8f..d31e8c5 100644
+index 3252d62..e6a0354 100644
 --- a/apps/app-frontend/src/features/settings/account/privacy-settings.vue
 +++ b/apps/app-frontend/src/features/settings/account/privacy-settings.vue
-@@ -40,7 +40,7 @@ const messages = defineMessages({
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { RefreshCwIcon, Settings2Icon } from '@modrinth/assets'
++import { Settings2Icon } from '@modrinth/assets'
+ import {
+ 	Button,
+ 	defineMessages,
+@@ -12,10 +12,9 @@ import { ref, watch } from 'vue'
+ 
+ import { open_ads_consent_preferences } from '@/helpers/ads.js'
+ import { get, set } from '@/helpers/settings.ts'
+-import { resetAnalyticsInstallationId } from '@/platform/app-lib/settings/commands'
+ 
+ const { formatMessage } = useVIntl()
+-const { addNotification, handleError } = injectNotificationManager()
++const { handleError } = injectNotificationManager()
+ const { adConsentAvailable } = injectPageContext()
+ const settings = ref(await get())
+ 
+@@ -37,31 +36,10 @@ const messages = defineMessages({
+ 		id: 'app.settings.privacy.telemetry.title',
+ 		defaultMessage: 'Telemetry',
+ 	},
+-	enableTelemetryTitle: {
+-		id: 'app.settings.privacy.telemetry.enable.title',
+-		defaultMessage: 'Enable telemetry',
+-	},
  	telemetryDescription: {
  		id: 'app.settings.privacy.telemetry.description',
  		defaultMessage:
--			'Modrinth collects anonymized analytics and usage data to improve our user experience and customize your experience. By disabling this option, you opt out and your data will no longer be collected.',
+-			"Modrinth collects analytics and usage data, such as which features are used, to help us improve the app. This data isn't linked to your name, email, or Modrinth account. By disabling this option, you opt out and your data will no longer be collected.",
+-	},
+-	installationIdTitle: {
+-		id: 'app.settings.privacy.telemetry.installation-id.title',
+-		defaultMessage: 'Installation ID',
+-	},
+-	installationIdDescription: {
+-		id: 'app.settings.privacy.telemetry.installation-id.description',
+-		defaultMessage:
+-			"The installation ID is a randomly generated identifier for this copy of the Modrinth app. It isn't linked to your name, email, or account.",
+-	},
+-	resetInstallationId: {
+-		id: 'app.settings.privacy.telemetry.reset-installation-id',
+-		defaultMessage: 'Reset installation ID',
+-	},
+-	resetInstallationIdSuccessTitle: {
+-		id: 'app.settings.privacy.telemetry.reset-installation-id.success.title',
+-		defaultMessage: 'Installation ID reset',
 +			'Modrinth Enhanced collects no analytics or usage data and sends no crash reports, so there is nothing here to turn off.',
  	},
  	discordRichPresenceTitle: {
  		id: 'app.settings.privacy.discord-rich-presence.title',
-@@ -97,7 +97,6 @@ watch(
- 				{{ formatMessage(messages.telemetryDescription) }}
- 			</p>
+@@ -78,23 +56,6 @@ async function manageAdsPreferences() {
+ 	await open_ads_consent_preferences().catch(handleError)
+ }
+ 
+-const resettingInstallationId = ref(false)
+-
+-async function resetInstallationId() {
+-	resettingInstallationId.value = true
+-	try {
+-		await resetAnalyticsInstallationId()
+-		addNotification({
+-			type: 'success',
+-			title: formatMessage(messages.resetInstallationIdSuccessTitle),
+-		})
+-	} catch (error) {
+-		handleError(error as Error)
+-	} finally {
+-		resettingInstallationId.value = false
+-	}
+-}
+-
+ watch(
+ 	settings,
+ 	async () => {
+@@ -136,44 +97,14 @@ watch(
  		</div>
--		<Toggle id="opt-out-analytics" v-model="settings.telemetry" />
  	</div>
  
- 	<div class="mt-4 flex items-center justify-between gap-4">
+-	<section class="mt-8 border-0 border-t border-solid border-divider pt-6">
+-		<h2 class="m-0 text-xl font-semibold text-contrast">
+-			{{ formatMessage(messages.telemetryTitle) }}
+-		</h2>
+-		<div class="mt-4 flex flex-col gap-6">
+-			<div class="flex items-center justify-between gap-4">
+-				<div>
+-					<h3 id="enable-telemetry-label" class="m-0 text-lg font-semibold text-contrast">
+-						{{ formatMessage(messages.enableTelemetryTitle) }}
+-					</h3>
+-					<p id="enable-telemetry-description" class="m-0 mt-1">
+-						{{ formatMessage(messages.telemetryDescription) }}
+-					</p>
+-				</div>
+-				<Toggle
+-					id="opt-out-analytics"
+-					v-model="settings.telemetry"
+-					aria-labelledby="enable-telemetry-label"
+-					aria-describedby="enable-telemetry-description"
+-				/>
+-			</div>
+-
+-			<div class="select-none">
+-				<h3 class="m-0 text-lg font-semibold text-contrast">
+-					{{ formatMessage(messages.installationIdTitle) }}
+-				</h3>
+-				<p class="m-0 mt-1">
+-					{{ formatMessage(messages.installationIdDescription) }}
+-				</p>
+-				<Button
+-					class="mt-2.5"
+-					:disabled="!settings.telemetry || resettingInstallationId"
+-					@click="resetInstallationId"
+-				>
+-					<RefreshCwIcon aria-hidden="true" />
+-					{{ formatMessage(messages.resetInstallationId) }}
+-				</Button>
+-			</div>
++	<div class="mt-8 flex items-center justify-between gap-4">
++		<div>
++			<h2 class="m-0 text-lg font-semibold text-contrast">
++				{{ formatMessage(messages.telemetryTitle) }}
++			</h2>
++			<p class="m-0 mt-1">
++				{{ formatMessage(messages.telemetryDescription) }}
++			</p>
+ 		</div>
+-	</section>
++	</div>
+ </template>
 diff --git a/apps/app-frontend/src/helpers/error-reporting.ts b/apps/app-frontend/src/helpers/error-reporting.ts
 index bb20aa9..46a9749 100644
 --- a/apps/app-frontend/src/helpers/error-reporting.ts
@@ -185,14 +304,29 @@ index bb20aa9..46a9749 100644
 +	void router
  }
 diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
-index 1aeb35d..76bf5ec 100644
+index 090e5b1..82d6c91 100644
 --- a/apps/app-frontend/src/locales/en-US/index.json
 +++ b/apps/app-frontend/src/locales/en-US/index.json
-@@ -2958,7 +2958,7 @@
+@@ -2967,22 +2967,7 @@
      "message": "Discord Rich Presence"
    },
    "app.settings.privacy.telemetry.description": {
--    "message": "Modrinth collects anonymized analytics and usage data to improve our user experience and customize your experience. By disabling this option, you opt out and your data will no longer be collected."
+-    "message": "Modrinth collects analytics and usage data, such as which features are used, to help us improve the app. This data isn't linked to your name, email, or Modrinth account. By disabling this option, you opt out and your data will no longer be collected."
+-  },
+-  "app.settings.privacy.telemetry.enable.title": {
+-    "message": "Enable telemetry"
+-  },
+-  "app.settings.privacy.telemetry.installation-id.description": {
+-    "message": "The installation ID is a randomly generated identifier for this copy of the Modrinth app. It isn't linked to your name, email, or account."
+-  },
+-  "app.settings.privacy.telemetry.installation-id.title": {
+-    "message": "Installation ID"
+-  },
+-  "app.settings.privacy.telemetry.reset-installation-id": {
+-    "message": "Reset installation ID"
+-  },
+-  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+-    "message": "Installation ID reset"
 +    "message": "Modrinth Enhanced collects no analytics or usage data and sends no crash reports, so there is nothing here to turn off."
    },
    "app.settings.privacy.telemetry.title": {
@@ -218,10 +352,10 @@ index b09e2aa..b204c07 100644
  			}
  		}
 diff --git a/packages/app-lib/src/api/instance/run.rs b/packages/app-lib/src/api/instance/run.rs
-index d5c3f30..bd51823 100644
+index 16f406b..744afe1 100644
 --- a/packages/app-lib/src/api/instance/run.rs
 +++ b/packages/app-lib/src/api/instance/run.rs
-@@ -5,14 +5,11 @@ use crate::state::{
+@@ -6,14 +6,11 @@ use crate::state::{
      Credentials, InstanceLink, ProcessMetadata, Settings, State,
      game_options_sync_is_enabled, load_game_option_preferences,
  };
@@ -236,7 +370,7 @@ index d5c3f30..bd51823 100644
  
  #[derive(Debug, Clone)]
  pub enum QuickPlayType {
-@@ -225,54 +222,10 @@ async fn run_credentials(
+@@ -226,54 +223,10 @@ async fn run_credentials(
          mc_set_options.push(("fullscreen".to_string(), "true".to_string()));
      }
  
@@ -293,10 +427,10 @@ index d5c3f30..bd51823 100644
 +    // the player's Minecraft username to Modrinth's analytics endpoint;
 +    // neither request is made here.
  
-     crate::minecraft_skins::flush_pending_skin_change().await?;
-     crate::launcher::launch_minecraft(
-@@ -291,21 +244,6 @@ async fn run_credentials(
-     .await
+     let analytics_source = match quick_play_type {
+         QuickPlayType::None => "Instance",
+@@ -307,21 +260,6 @@ async fn run_credentials(
+     Ok(process)
  }
  
 -fn server_play_project_id(link: &InstanceLink) -> Option<&String> {
@@ -317,7 +451,7 @@ index d5c3f30..bd51823 100644
  pub async fn kill(instance_id: &str) -> crate::Result<()> {
      let state = State::get().await?;
      let processes =
-@@ -365,13 +303,12 @@ pub async fn try_update_playtime_by_instance_id(
+@@ -381,13 +319,12 @@ pub async fn try_update_playtime_by_instance_id(
              }
          }
  
@@ -337,6 +471,95 @@ index d5c3f30..bd51823 100644
      } else {
          Ok(())
      };
+diff --git a/packages/app-lib/src/state/app_analytics.rs b/packages/app-lib/src/state/app_analytics.rs
+index e3644a4..fdb0008 100644
+--- a/packages/app-lib/src/state/app_analytics.rs
++++ b/packages/app-lib/src/state/app_analytics.rs
+@@ -1,74 +1,21 @@
+-use modrinth_app_analytics_sdk::types::enums::{AppArch, AppOs};
+-use modrinth_app_analytics_sdk::types::event::AppEventType;
+-use modrinth_app_analytics_sdk::{AppAnalytics, AppAnalyticsParameters};
++use modrinth_app_analytics_sdk::AppAnalytics;
+ use sqlx::SqlitePool;
+-use tracing::info;
+-use url::Url;
+ use uuid::Uuid;
+ 
+-/// Endpoint the app sends batches of analytics events to.
+-const PUSH_URL: &str =
+-    concat!(env!("MODRINTH_API_BASE_URL"), "analytics/app-events");
+-
+-/// Starts the analytics client, opted out when `telemetry` is disabled.
+-///
+-/// The stored installation ID is created when `telemetry` is enabled and
+-/// deleted when it is disabled, on every platform.
+-///
+-/// Returns `None` when the app runs on an OS or CPU architecture analytics
+-/// events can't describe, or when the client can't be set up. Analytics never
+-/// block the app from starting.
++/// Modrinth Enhanced sends no analytics, whatever `telemetry` says: the
++/// client is never started, so no event is recorded or sent, and an
++/// installation ID left behind by Modrinth App is deleted.
+ pub(crate) async fn init(
+     pool: &SqlitePool,
+-    telemetry: bool,
++    _telemetry: bool,
+ ) -> Option<AppAnalytics> {
+-    let installation_id = match sync_installation_id(pool, telemetry).await {
+-        Ok(installation_id) => installation_id,
+-        Err(error) => {
+-            tracing::warn!("Failed to set up analytics: {error}");
+-            return None;
+-        }
+-    };
+-
+-    let (Some(os), Some(arch)) = (AppOs::current(), AppArch::current()) else {
+-        tracing::info!(
+-            os = std::env::consts::OS,
+-            arch = std::env::consts::ARCH,
+-            "Analytics are not supported on this platform"
++    if let Err(error) = sync_installation_id(pool, false).await {
++        tracing::warn!(
++            "Failed to delete the analytics installation ID: {error}"
+         );
+-        return None;
+-    };
+-
+-    let params = async {
+-        crate::Result::Ok(AppAnalyticsParameters {
+-            push_url: Url::parse(PUSH_URL)?,
+-            installation_id,
+-            user_agent: crate::launcher_user_agent(),
+-            os,
+-            arch,
+-            app_version: env!("CARGO_PKG_VERSION").into(),
+-        })
+-    };
+-
+-    match params.await {
+-        Ok(params) => {
+-            let a = AppAnalytics::new(params).await;
+-            info!(analytics.url = PUSH_URL, "Initialized app analytics");
+-            a.add_event(modrinth_app_analytics_sdk::create_event(
+-                "Generic",
+-                AppEventType::AppStart {
+-                    arch,
+-                    os,
+-                    app_version: env!("CARGO_PKG_VERSION").into(),
+-                },
+-            ));
+-            Some(a)
+-        }
+-        Err(error) => {
+-            tracing::warn!("Failed to set up analytics: {error}");
+-            None
+-        }
+     }
++
++    None
+ }
+ 
+ /// Replaces this installation's analytics ID with a new UUIDv4 and returns
 diff --git a/packages/ui/src/layouts/wrapped/hosting/manage/root.vue b/packages/ui/src/layouts/wrapped/hosting/manage/root.vue
 index 9689c31..a2c9406 100644
 --- a/packages/ui/src/layouts/wrapped/hosting/manage/root.vue

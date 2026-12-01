@@ -757,7 +757,7 @@ index 0000000..ea86e86
 +	return listen<SitePage | null>('skin-browser-page', (event) => handler(event.payload))
 +}
 diff --git a/apps/app-frontend/src/pages/Skins.vue b/apps/app-frontend/src/pages/Skins.vue
-index 5d2dda8..2d0b77b 100644
+index 86b35fa..64426cc 100644
 --- a/apps/app-frontend/src/pages/Skins.vue
 +++ b/apps/app-frontend/src/pages/Skins.vue
 @@ -5,6 +5,7 @@ import {
@@ -784,7 +784,7 @@ index 5d2dda8..2d0b77b 100644
  import VirtualSkinSectionList from '@/components/ui/skin/VirtualSkinSectionList.vue'
  import { useAppSettings } from '@/composables/use-app-settings.ts'
  import { handleSevereError } from '@/composables/use-error.js'
-@@ -51,6 +54,7 @@ import {
+@@ -50,6 +53,7 @@ import {
  	uploadElySkin,
  	wearElySkin,
  } from '@/helpers/ely_skins'
@@ -792,7 +792,7 @@ index 5d2dda8..2d0b77b 100644
  import type { Cape, Skin, SkinModel, SkinTextureUrl } from '@/helpers/skins.ts'
  import {
  	determineModelType,
-@@ -249,6 +253,18 @@ const messages = defineMessages({
+@@ -248,6 +252,18 @@ const messages = defineMessages({
  		id: 'app.skins.ely.failed.title',
  		defaultMessage: 'Ely.by did not take the change',
  	},
@@ -811,7 +811,7 @@ index 5d2dda8..2d0b77b 100644
  })
  
  const editSkinModal = useTemplateRef('editSkinModal')
-@@ -1037,6 +1053,28 @@ async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
+@@ -1035,6 +1051,28 @@ async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
  	}
  }
  
@@ -840,7 +840,7 @@ index 5d2dda8..2d0b77b 100644
  /*
   * Ely.by accounts. Ely.by keeps an account's skins in its public catalogue and
   * has no API to change one, so the grid shows that catalogue, and changes are
-@@ -1465,17 +1503,17 @@ await loadAccountSkins()
+@@ -1463,17 +1501,17 @@ await loadAccountSkins()
  				class="ml-5 mt-4 flex h-[calc(80vh-1rem)] items-center justify-center max-[700px]:h-[calc(50vh-1rem)]"
  			>
  				<SkinPreviewRenderer
@@ -863,7 +863,7 @@ index 5d2dda8..2d0b77b 100644
  						<div
  							class="flex items-center justify-center gap-1.5 rounded-full border border-solid border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
  						>
-@@ -1489,7 +1527,26 @@ await loadAccountSkins()
+@@ -1487,7 +1525,26 @@ await loadAccountSkins()
  							:class="{ 'has-ears-features': selectedSkinHasEarsFeatures }"
  						>
  							<div
@@ -891,7 +891,7 @@ index 5d2dda8..2d0b77b 100644
  								class="skin-preview-actions flex w-full items-center justify-center gap-1.5"
  								:class="selectedSkinHasEarsFeatures ? 'flex-nowrap' : 'flex-wrap'"
  							>
-@@ -1614,7 +1671,15 @@ await loadAccountSkins()
+@@ -1612,7 +1669,15 @@ await loadAccountSkins()
  		</div>
  
  		<div class="pt-2">
@@ -907,7 +907,7 @@ index 5d2dda8..2d0b77b 100644
  				ref="skinSectionList"
  				:saved-skins="savedSkins"
  				:default-skin-sections="defaultSkinSections"
-@@ -1645,13 +1710,13 @@ await loadAccountSkins()
+@@ -1643,13 +1708,13 @@ await loadAccountSkins()
  				class="ml-5 mt-4 flex h-[calc(80vh-1rem)] items-center justify-center max-[700px]:h-[calc(50vh-1rem)]"
  			>
  				<SkinPreviewRenderer
@@ -925,7 +925,7 @@ index 5d2dda8..2d0b77b 100644
  						<div
  							class="flex items-center justify-center gap-1.5 rounded-full border border-solid border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
  						>
-@@ -1661,7 +1726,26 @@ await loadAccountSkins()
+@@ -1659,7 +1724,26 @@ await loadAccountSkins()
  					</template>
  					<template #subtitle>
  						<div
@@ -953,7 +953,7 @@ index 5d2dda8..2d0b77b 100644
  							class="flex w-full flex-wrap items-center justify-center gap-1.5"
  						>
  							<Button type="base" size="lg" :disabled="elyBusy" @click="elyPending = null">
-@@ -1686,6 +1770,14 @@ await loadAccountSkins()
+@@ -1684,6 +1768,14 @@ await loadAccountSkins()
  		</div>
  
  		<div class="pt-2">
@@ -968,7 +968,7 @@ index 5d2dda8..2d0b77b 100644
  			<p v-if="!elyLoading && !elyCatalogue.length" class="m-0 mb-4 text-secondary">
  				{{ formatMessage(messages.elySkinsEmpty) }}
  			</p>
-@@ -1707,6 +1799,7 @@ await loadAccountSkins()
+@@ -1705,6 +1797,7 @@ await loadAccountSkins()
  				@add-skin-dragleave="onAddSkinDragLeave"
  				@add-skin-drop="onAddSkinDrop"
  			/>
@@ -977,7 +977,7 @@ index 5d2dda8..2d0b77b 100644
  	</div>
  
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 1987628..126efe1 100644
+index 7967939..1599e63 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -44,6 +44,19 @@ fn main() {
@@ -1152,7 +1152,7 @@ index 0000000..90d1682
 +    anyhow::anyhow!(message.to_string()).into()
 +}
 diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
-index 5b9f735..72d0cd0 100644
+index ed3457c..fac1655 100644
 --- a/apps/app/src/main.rs
 +++ b/apps/app/src/main.rs
 @@ -318,6 +318,7 @@ fn main() {
@@ -1164,10 +1164,10 @@ index 5b9f735..72d0cd0 100644
          .plugin(api::onboarding_checklist::init())
          .plugin(api::import::init())
 diff --git a/packages/app-lib/src/api/mod.rs b/packages/app-lib/src/api/mod.rs
-index 4e77284..ce4e332 100644
+index 0952f9d..6b3085b 100644
 --- a/packages/app-lib/src/api/mod.rs
 +++ b/packages/app-lib/src/api/mod.rs
-@@ -18,6 +18,7 @@ pub mod process;
+@@ -19,6 +19,7 @@ pub mod process;
  pub mod reports;
  pub mod server_address;
  pub mod settings;

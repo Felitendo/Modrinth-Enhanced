@@ -230,7 +230,7 @@ index 0000000..c589375
 +})
 +</script>
 diff --git a/apps/app-frontend/src/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue b/apps/app-frontend/src/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue
-index bfbb1b2..cf7c3ba 100644
+index 4c4ddf3..51742c8 100644
 --- a/apps/app-frontend/src/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue
 +++ b/apps/app-frontend/src/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue
 @@ -47,10 +47,16 @@
@@ -263,7 +263,7 @@ index bfbb1b2..cf7c3ba 100644
  import { Button, ButtonLink, defineMessages, NewModal, useVIntl } from '@modrinth/ui'
  import { ref } from 'vue'
  
-@@ -113,11 +119,15 @@ const messages = defineMessages({
+@@ -112,11 +118,15 @@ const messages = defineMessages({
  	offlineHint: {
  		id: 'minecraft-required.offline-hint',
  		defaultMessage:
@@ -281,7 +281,7 @@ index bfbb1b2..cf7c3ba 100644
  	},
  })
  
-@@ -151,6 +161,11 @@ function addOfflineAccount(event: MouseEvent) {
+@@ -149,6 +159,11 @@ function addOfflineAccount(event: MouseEvent) {
  	minecraftAccounts.value?.showOfflineAccountModal(event)
  }
  
@@ -294,7 +294,7 @@ index bfbb1b2..cf7c3ba 100644
  	show,
  })
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index ee34237..0534dc8 100644
+index 0624c29..db17c80 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 @@ -9,6 +9,10 @@
@@ -345,7 +345,7 @@ index ee34237..0534dc8 100644
  import OfflineAccountModal from '@/components/ui/OfflineAccountModal.vue'
  import { useAppEvent } from '@/composables/use-app-event'
  import { handleSevereError } from '@/composables/use-error.js'
-@@ -150,6 +164,7 @@ type MinecraftCredential = {
+@@ -149,6 +163,7 @@ type MinecraftCredential = {
  
  const accounts: Ref<MinecraftCredential[]> = ref([])
  const offlineAccountModal = ref<InstanceType<typeof OfflineAccountModal>>()
@@ -353,7 +353,7 @@ index ee34237..0534dc8 100644
  const loginDisabled = ref(false)
  const defaultUser = ref<string | undefined>()
  const equippedSkin = ref<Skin | null>(null)
-@@ -203,9 +218,14 @@ function showOfflineAccountModal(event?: MouseEvent) {
+@@ -202,9 +217,14 @@ function showOfflineAccountModal(event?: MouseEvent) {
  	offlineAccountModal.value?.show(event)
  }
  
@@ -368,7 +368,7 @@ index ee34237..0534dc8 100644
  	setEquippedSkin,
  	setLoginDisabled,
  	login,
-@@ -264,8 +284,8 @@ async function login() {
+@@ -262,8 +282,8 @@ async function login() {
  	loginDisabled.value = false
  }
  
@@ -379,7 +379,7 @@ index ee34237..0534dc8 100644
  	await refreshValues()
  	emit('change')
  }
-@@ -300,6 +320,10 @@ const messages = defineMessages({
+@@ -297,6 +317,10 @@ const messages = defineMessages({
  		id: 'minecraft-account.add-offline-account',
  		defaultMessage: 'Add offline account',
  	},
@@ -429,7 +429,7 @@ index cb7319a..57580ff 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index f54f11c..bf79b86 100644
+index 351b539..6f8a403 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -15,6 +15,7 @@ fn main() {
@@ -441,10 +441,10 @@ index f54f11c..bf79b86 100644
                          "get_default_user",
                          "set_default_user",
 diff --git a/apps/app/src/api/auth.rs b/apps/app/src/api/auth.rs
-index 03753c4..42f88b0 100644
+index f006eba..d713ddb 100644
 --- a/apps/app/src/api/auth.rs
 +++ b/apps/app/src/api/auth.rs
-@@ -11,6 +11,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
+@@ -13,6 +13,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
              check_reachable,
              login,
              login_offline,
@@ -452,7 +452,7 @@ index 03753c4..42f88b0 100644
              remove_user,
              get_default_user,
              set_default_user,
-@@ -91,6 +92,15 @@ pub async fn login_offline(username: String) -> Result<Credentials> {
+@@ -166,6 +167,15 @@ pub async fn login_offline(username: String) -> Result<Credentials> {
      Ok(minecraft_auth::login_offline(&username).await?)
  }
  
@@ -469,10 +469,10 @@ index 03753c4..42f88b0 100644
  pub async fn remove_user(user: uuid::Uuid) -> Result<()> {
      Ok(minecraft_auth::remove_user(user).await?)
 diff --git a/packages/app-lib/src/api/minecraft_auth.rs b/packages/app-lib/src/api/minecraft_auth.rs
-index b735a6c..dffcbb8 100644
+index d4dde83..3da6322 100644
 --- a/packages/app-lib/src/api/minecraft_auth.rs
 +++ b/packages/app-lib/src/api/minecraft_auth.rs
-@@ -87,6 +87,40 @@ pub async fn login_offline(username: &str) -> crate::Result<Credentials> {
+@@ -90,6 +90,40 @@ pub async fn login_offline(username: &str) -> crate::Result<Credentials> {
      Ok(credentials)
  }
  
@@ -514,10 +514,10 @@ index b735a6c..dffcbb8 100644
  pub async fn get_default_user() -> crate::Result<Option<uuid::Uuid>> {
      let state = State::get().await?;
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index 4f96ccc..ad7a966 100644
+index 550f86c..ec95dfb 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -1173,6 +1173,22 @@ pub async fn launch_minecraft(
+@@ -1235,6 +1235,22 @@ pub async fn launch_minecraft(
          command.arg("--add-opens=jdk.internal/jdk.internal.misc=ALL-UNNAMED");
      }
  
@@ -541,10 +541,10 @@ index 4f96ccc..ad7a966 100644
          .arg("com.modrinth.theseus.MinecraftLaunch")
          .arg(version_info.main_class.clone())
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 9eb4905..bce9834 100644
+index 77ce9d0..3d5cccf 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -310,6 +310,66 @@ pub fn offline_uuid(username: &str) -> Uuid {
+@@ -392,6 +392,66 @@ pub fn offline_uuid(username: &str) -> Uuid {
      Uuid::from_bytes(bytes)
  }
  
@@ -611,7 +611,7 @@ index 9eb4905..bce9834 100644
  /// An entry in the player profile cache, keyed by player UUID.
  pub(super) enum ProfileCacheEntry {
      /// A cached profile that is valid, even though it may be stale.
-@@ -390,6 +450,133 @@ impl Credentials {
+@@ -472,6 +532,133 @@ impl Credentials {
          self.refresh_token == OFFLINE_REFRESH_TOKEN
      }
  
@@ -745,7 +745,7 @@ index 9eb4905..bce9834 100644
      /// Refreshes the authentication tokens for this user if they are expired, or
      /// very close to expiration.
      async fn refresh(
-@@ -409,6 +596,20 @@ impl Credentials {
+@@ -491,6 +678,20 @@ impl Credentials {
              return Ok(());
          }
  
@@ -766,7 +766,7 @@ index 9eb4905..bce9834 100644
          let oauth_token = oauth_refresh(&self.refresh_token).await?;
          let (pair, current_date) =
              DeviceTokenPair::refresh_and_get_device_token(
-@@ -482,9 +683,10 @@ impl Credentials {
+@@ -564,9 +765,10 @@ impl Credentials {
          &self,
          cache_intent: OnlineProfileCacheIntent,
      ) -> Option<Arc<MinecraftProfile>> {

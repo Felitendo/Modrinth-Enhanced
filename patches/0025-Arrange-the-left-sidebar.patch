@@ -26,7 +26,7 @@ where they belong; only the number of instances stays there.
  create mode 100644 apps/app-frontend/src/features/settings/display/sidebar-settings.vue
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index eb6991e..5555ae9 100644
+index 4861f98..4c16b52 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -4,6 +4,7 @@ import {
@@ -53,7 +53,7 @@ index eb6991e..5555ae9 100644
  import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
  import { config } from '@/config'
  import ServerPlayHandler from '@/features/hosting/play-handler.vue'
-@@ -242,6 +245,73 @@ const INTERCOM_BUBBLE_DEFAULT_PADDING = 20
+@@ -241,6 +244,73 @@ const INTERCOM_BUBBLE_DEFAULT_PADDING = 20
  const credentials = ref()
  const storedModrinthAccounts = ref([])
  let credentialsRefreshId = 0
@@ -127,7 +127,7 @@ index eb6991e..5555ae9 100644
  const sidebarToggled = ref(true)
  // Whether the right sidebar is folded away, remembered across restarts in the
  // feature flags. The title bar's fold button is the only thing that sets it:
-@@ -655,6 +725,18 @@ const messages = defineMessages({
+@@ -654,6 +724,18 @@ const messages = defineMessages({
  		id: 'app.nav.screenshots',
  		defaultMessage: 'Screenshots',
  	},
@@ -146,7 +146,7 @@ index eb6991e..5555ae9 100644
  	createNewInstance: {
  		id: 'app.nav.create-new-instance',
  		defaultMessage: 'Create new instance',
-@@ -2102,52 +2184,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2091,52 +2173,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			class="app-grid-navbar bg-bg-raised flex flex-col p-[0.5rem] pt-0 gap-[0.25rem] w-[--left-bar-width]"
  		>
  			<NavButton
@@ -207,7 +207,7 @@ index eb6991e..5555ae9 100644
  			</NavButton>
  			<suspense>
  				<QuickInstanceSwitcher>
-@@ -2231,6 +2276,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2220,6 +2265,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  				<LogInIcon class="text-brand" />
  			</NavButton>
  		</div>

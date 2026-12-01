@@ -21,20 +21,20 @@ else's logo around.
 ---
  apps/app-frontend/src/helpers/import.js       |   6 +
  .../src/providers/setup/creation-modal.ts     |   7 +-
- .../src/providers/setup/instance-import.ts    |  26 +++-
+ .../src/providers/setup/instance-import.ts    |  26 ++-
  apps/app/build.rs                             |   1 +
  apps/app/src/api/import.rs                    |   8 +
- packages/app-lib/src/api/pack/import/mod.rs   | 146 ++++++++++++++----
+ packages/app-lib/src/api/pack/import/mod.rs   | 159 +++++++++++++-----
  packages/ui/src/assets/launchers/README.md    |  16 ++
  .../ui/src/assets/launchers/atlauncher.svg    |   1 +
  .../ui/src/assets/launchers/gdlauncher.png    | Bin 0 -> 7218 bytes
  packages/ui/src/assets/launchers/multimc.svg  |   1 +
  packages/ui/src/assets/launchers/polymc.svg   |  21 +++
  .../src/assets/launchers/prism-launcher.svg   |  57 +++++++
- .../components/ImportInstanceStage.vue        | 109 ++++++++++++-
- .../components/LauncherMark.vue               |  55 +++++++
+ .../components/ImportInstanceStage.vue        | 109 +++++++++++-
+ .../components/LauncherMark.vue               |  55 ++++++
  packages/ui/src/providers/instance-import.ts  |  14 ++
- 15 files changed, 426 insertions(+), 42 deletions(-)
+ 15 files changed, 427 insertions(+), 54 deletions(-)
  create mode 100644 packages/ui/src/assets/launchers/README.md
  create mode 100644 packages/ui/src/assets/launchers/atlauncher.svg
  create mode 100644 packages/ui/src/assets/launchers/gdlauncher.png
@@ -61,10 +61,10 @@ index 34cf250..bfc728e 100644
  /// null if it can't be found or doesn't exist
  /// eg: get_default_launcher_path("MultiMC")
 diff --git a/apps/app-frontend/src/providers/setup/creation-modal.ts b/apps/app-frontend/src/providers/setup/creation-modal.ts
-index 7d7431b..1669794 100644
+index 3c4dde4..63f2b8e 100644
 --- a/apps/app-frontend/src/providers/setup/creation-modal.ts
 +++ b/apps/app-frontend/src/providers/setup/creation-modal.ts
-@@ -114,7 +114,12 @@ export function setupCreationModal(
+@@ -111,7 +111,12 @@ export function setupCreationModal(
  					if (!launcher || instanceSet.size === 0) continue
  					for (const name of instanceSet) {
  						importCount += 1
@@ -135,7 +135,7 @@ index 851e44d..752832c 100644
  			return (await get_importable_instances(launcherName, path)) ?? []
  		},
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 15f5afa..dae11a5 100644
+index 859086a..7d30d90 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -108,6 +108,7 @@ fn main() {
@@ -173,10 +173,10 @@ index 773fcb2..cda652f 100644
  /// None if it can't be found or doesn't exist
  #[tauri::command]
 diff --git a/packages/app-lib/src/api/pack/import/mod.rs b/packages/app-lib/src/api/pack/import/mod.rs
-index f7869dd..9c4c692 100644
+index 60f0d81..835f624 100644
 --- a/packages/app-lib/src/api/pack/import/mod.rs
 +++ b/packages/app-lib/src/api/pack/import/mod.rs
-@@ -252,36 +252,130 @@ async fn import_instance_inner(
+@@ -252,42 +252,16 @@ async fn import_instance_inner(
  pub fn get_default_launcher_path(
      r#type: ImportLauncherType,
  ) -> Option<PathBuf> {
@@ -185,19 +185,34 @@ index f7869dd..9c4c692 100644
 -            return find_multimc_path();
 -        }
 -        ImportLauncherType::PrismLauncher => {
--            Some(dirs::data_dir()?.join("PrismLauncher"))
+-            let native = host_data_dir()?.join("PrismLauncher");
+-            if native.exists() {
+-                return Some(native);
+-            }
+-            Some(
+-                dirs::home_dir()?
+-                    .join(".var")
+-                    .join("app")
+-                    .join("org.prismlauncher.PrismLauncher")
+-                    .join("data")
+-                    .join("PrismLauncher"),
+-            )
 -        }
 -        ImportLauncherType::ATLauncher => {
--            Some(dirs::data_dir()?.join("ATLauncher"))
+-            Some(host_data_dir()?.join("ATLauncher"))
 -        }
 -        ImportLauncherType::GDLauncher => {
--            Some(dirs::data_dir()?.join("gdlauncher_next"))
+-            Some(host_data_dir()?.join("gdlauncher_next"))
 -        }
 -        ImportLauncherType::Curseforge => {
 -            let home = dirs::home_dir()?;
 -            let primary = home.join("curseforge").join("minecraft");
 -            if primary.exists() {
 -                return Some(primary);
+-            }
+-            Some(dirs::document_dir()?.join("curseforge").join("minecraft"))
+-        }
+-        ImportLauncherType::Unknown => None,
 +    let name = match r#type {
 +        ImportLauncherType::MultiMC => "MultiMC",
 +        ImportLauncherType::PrismLauncher => "Prism Launcher",
@@ -205,11 +220,19 @@ index f7869dd..9c4c692 100644
 +        ImportLauncherType::GDLauncher => "GDLauncher",
 +        ImportLauncherType::Curseforge => "CurseForge",
 +        ImportLauncherType::Unknown => return None,
-+    };
+     };
+-    let path = path?;
+-    if path.exists() { Some(path) } else { None }
 +
 +    installed_path(r#type, name)
-+}
-+
+ }
+ 
+ fn host_data_dir() -> Option<PathBuf> {
+@@ -300,9 +274,118 @@ fn host_data_dir() -> Option<PathBuf> {
+         .or_else(|| Some(dirs::home_dir()?.join(".local").join("share")))
+ }
+ 
+-/// Searches common locations for a MultiMC installation.
 +/// A launcher instances can be imported from, and where it keeps them.
 +#[derive(Debug, Clone, Serialize)]
 +pub struct LauncherSuggestion {
@@ -249,10 +272,7 @@ index f7869dd..9c4c692 100644
 +                    .clone()
 +                    .or_else(|| launcher_paths(name).into_iter().next()),
 +                installed: installed.is_some(),
-             }
--            Some(dirs::document_dir()?.join("curseforge").join("minecraft"))
--        }
--        ImportLauncherType::Unknown => None,
++            }
 +        })
 +        .collect()
 +}
@@ -275,7 +295,7 @@ index f7869dd..9c4c692 100644
 +/// Everywhere a launcher of this name keeps its data on this system, likeliest
 +/// first.
 +fn launcher_paths(name: &str) -> Vec<PathBuf> {
-+    let data = dirs::data_dir();
++    let data = host_data_dir();
 +    let home = dirs::home_dir();
 +    // Flatpak gives each app a data directory of its own.
 +    let flatpak = |app: &str, folder: &str| {
@@ -286,9 +306,7 @@ index f7869dd..9c4c692 100644
 +                .join("data")
 +                .join(folder)
 +        })
-     };
--    let path = path?;
--    if path.exists() { Some(path) } else { None }
++    };
 +
 +    match name {
 +        "Prism Launcher" => [
@@ -322,9 +340,8 @@ index f7869dd..9c4c692 100644
 +        .collect(),
 +        _ => Vec::new(),
 +    }
- }
- 
--/// Searches common locations for a MultiMC installation.
++}
++
 +/// The common locations for a MultiMC installation.
  /// MultiMC stores data in its own application directory (not a standard data dir)
 -fn find_multimc_path() -> Option<PathBuf> {
@@ -332,7 +349,7 @@ index f7869dd..9c4c692 100644
      let mut candidates: Vec<PathBuf> = Vec::new();
  
      // Linux/macOS: ~/.local/share/multimc is the typical location
-@@ -323,8 +417,6 @@ fn find_multimc_path() -> Option<PathBuf> {
+@@ -344,8 +427,6 @@ fn find_multimc_path() -> Option<PathBuf> {
      }
  
      candidates

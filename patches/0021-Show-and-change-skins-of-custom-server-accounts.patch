@@ -77,10 +77,10 @@ index 58c13b7..757c973 100644
  	await loadPreviewSkin()
  
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index 2286f57..6b8c0c7 100644
+index 836cdab..50165b4 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-@@ -185,11 +185,14 @@ type MinecraftCredential = {
+@@ -184,11 +184,14 @@ type MinecraftCredential = {
  	profile: {
  		id: string
  		name: string
@@ -95,7 +95,7 @@ index 2286f57..6b8c0c7 100644
  const accounts: Ref<MinecraftCredential[]> = ref([])
  const offlineAccountModal = ref<InstanceType<typeof OfflineAccountModal>>()
  const elyAccountModal = ref<InstanceType<typeof ElyAccountModal>>()
-@@ -200,6 +203,8 @@ const defaultUser = ref<string | undefined>()
+@@ -199,6 +202,8 @@ const defaultUser = ref<string | undefined>()
  const equippedSkin = ref<Skin | null>(null)
  const equippedHeadUrl = ref<string>()
  let headRequest = 0
@@ -104,7 +104,7 @@ index 2286f57..6b8c0c7 100644
  
  async function updateHeadUrl(skin: Skin | null) {
  	const request = ++headRequest
-@@ -213,11 +218,28 @@ onUnmounted(() => {
+@@ -212,11 +217,28 @@ onUnmounted(() => {
  	headRequest++
  })
  
@@ -133,7 +133,7 @@ index 2286f57..6b8c0c7 100644
  
  	try {
  		const skins = await get_available_skins()
-@@ -269,7 +291,10 @@ const avatarUrl = computed(() => {
+@@ -268,7 +290,10 @@ const avatarUrl = computed(() => {
  		return `https://mc-heads.net/avatar/${equippedSkin.value.texture_key}/128`
  	}
  	if (selectedAccount.value?.profile?.id) {
@@ -145,7 +145,7 @@ index 2286f57..6b8c0c7 100644
  	}
  	return 'https://launcher-files.modrinth.com/assets/steve_head.png'
  })
-@@ -305,7 +330,9 @@ function getAccountAvatarUrl(account: MinecraftCredential) {
+@@ -304,7 +329,9 @@ function getAccountAvatarUrl(account: MinecraftCredential) {
  			return cachedUrl
  		}
  	}
@@ -157,10 +157,10 @@ index 2286f57..6b8c0c7 100644
  
  async function setAccount(account: MinecraftCredential) {
 diff --git a/apps/app-frontend/src/pages/Skins.vue b/apps/app-frontend/src/pages/Skins.vue
-index 2d0b77b..81e2092 100644
+index 64426cc..c2b37ff 100644
 --- a/apps/app-frontend/src/pages/Skins.vue
 +++ b/apps/app-frontend/src/pages/Skins.vue
-@@ -1454,6 +1454,7 @@ await loadAccountSkins()
+@@ -1452,6 +1452,7 @@ await loadAccountSkins()
  	<EditSkinModal
  		ref="editSkinModal"
  		:capes="capes"
@@ -191,10 +191,10 @@ index 822bf33..455ac49 100644
          .iter()
          .find(|skin| {
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index c494f71..e6710b9 100644
+index 5b8249e..30e76fb 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -361,6 +361,10 @@ const AUTHLIB_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:authlib:";
+@@ -446,6 +446,10 @@ const AUTHLIB_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:authlib:";
  /// Ely.by's Yggdrasil endpoints.
  const ELY_AUTHSERVER: &str = "https://authserver.ely.by/auth";
  
@@ -205,7 +205,7 @@ index c494f71..e6710b9 100644
  /// An account server that speaks Yggdrasil, the protocol Mojang's own used to,
  /// and that authlib-injector can point the game at.
  #[derive(Debug, Clone)]
-@@ -405,6 +409,191 @@ impl AuthServer {
+@@ -490,6 +494,191 @@ impl AuthServer {
          INSECURE_REQWEST_CLIENT.post(url).json(&body).send().await
      }
  
@@ -397,7 +397,7 @@ index c494f71..e6710b9 100644
      fn refresh_token(&self, client_token: &str) -> String {
          match self {
              Self::Ely => format!("{ELY_REFRESH_TOKEN_PREFIX}{client_token}"),
-@@ -875,10 +1064,10 @@ impl Credentials {
+@@ -960,10 +1149,10 @@ impl Credentials {
          &self,
          cache_intent: OnlineProfileCacheIntent,
      ) -> Option<Arc<MinecraftProfile>> {
@@ -412,7 +412,7 @@ index c494f71..e6710b9 100644
              return None;
          }
  
-@@ -928,7 +1117,15 @@ impl Credentials {
+@@ -1013,7 +1202,15 @@ impl Credentials {
              stale_profile
          };
  
@@ -429,7 +429,7 @@ index c494f71..e6710b9 100644
              Ok(profile) => {
                  let profile = Arc::new(profile);
                  let cache_entry = ProfileCacheEntry::Hit(Arc::clone(&profile));
-@@ -2018,6 +2215,37 @@ impl Deref for MaybeOnlineMinecraftProfile<'_> {
+@@ -2103,6 +2300,37 @@ impl Deref for MaybeOnlineMinecraftProfile<'_> {
      }
  }
  

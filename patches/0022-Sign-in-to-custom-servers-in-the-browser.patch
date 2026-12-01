@@ -334,7 +334,7 @@ index f4d24a1..f93f4e9 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 5debfe4..b49a02c 100644
+index 4dcb1ee..c4c3b76 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -20,6 +20,8 @@ fn main() {
@@ -347,10 +347,10 @@ index 5debfe4..b49a02c 100644
                          "get_default_user",
                          "set_default_user",
 diff --git a/apps/app/src/api/auth.rs b/apps/app/src/api/auth.rs
-index 349e735..0a6f90d 100644
+index 302e848..1f7b0d6 100644
 --- a/apps/app/src/api/auth.rs
 +++ b/apps/app/src/api/auth.rs
-@@ -17,6 +17,8 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
+@@ -19,6 +19,8 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
              login_ely,
              authlib_server,
              login_authlib,
@@ -359,7 +359,7 @@ index 349e735..0a6f90d 100644
              remove_user,
              get_default_user,
              set_default_user,
-@@ -185,6 +187,50 @@ pub async fn login_authlib(
+@@ -260,6 +262,50 @@ pub async fn login_authlib(
      .await?)
  }
  
@@ -411,10 +411,10 @@ index 349e735..0a6f90d 100644
  pub async fn remove_user(user: uuid::Uuid) -> Result<()> {
      Ok(minecraft_auth::remove_user(user).await?)
 diff --git a/packages/app-lib/src/api/minecraft_auth.rs b/packages/app-lib/src/api/minecraft_auth.rs
-index 3aadc9b..999a5ac 100644
+index 0825ed6..7908f8b 100644
 --- a/packages/app-lib/src/api/minecraft_auth.rs
 +++ b/packages/app-lib/src/api/minecraft_auth.rs
-@@ -8,7 +8,7 @@ use crate::state::{AuthServer, Credentials, MinecraftLoginFlow};
+@@ -11,7 +11,7 @@ use crate::state::{
  use crate::util::authlib_injector;
  use crate::util::fetch::INSECURE_REQWEST_CLIENT;
  
@@ -423,7 +423,7 @@ index 3aadc9b..999a5ac 100644
  pub use crate::util::authlib_injector::AuthlibServer;
  
  #[tracing::instrument]
-@@ -168,6 +168,50 @@ pub async fn login_authlib(
+@@ -171,6 +171,50 @@ pub async fn login_authlib(
      .await
  }
  
@@ -475,7 +475,7 @@ index 3aadc9b..999a5ac 100644
      server: AuthServer,
      username: &str,
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index e6710b9..cf98b3f 100644
+index 30e76fb..17ca6a5 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
 @@ -1,5 +1,6 @@
@@ -486,7 +486,7 @@ index e6710b9..cf98b3f 100644
  use anyhow::Context;
  use base64::Engine;
  use base64::prelude::{BASE64_STANDARD, BASE64_URL_SAFE_NO_PAD};
-@@ -358,6 +359,294 @@ const ELY_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:ely:";
+@@ -443,6 +444,294 @@ const ELY_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:ely:";
  /// holds a bare space, so the two always split apart again.
  const AUTHLIB_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:authlib:";
  
@@ -781,7 +781,7 @@ index e6710b9..cf98b3f 100644
  /// Ely.by's Yggdrasil endpoints.
  const ELY_AUTHSERVER: &str = "https://authserver.ely.by/auth";
  
-@@ -768,12 +1057,27 @@ impl Credentials {
+@@ -853,12 +1142,27 @@ impl Credentials {
          self.yggdrasil().map(|(server, _)| server)
      }
  
@@ -812,7 +812,7 @@ index e6710b9..cf98b3f 100644
          }
  
          let (root, client_token) = self
-@@ -783,7 +1087,7 @@ impl Credentials {
+@@ -868,7 +1172,7 @@ impl Credentials {
  
          Some((
              AuthServer::Authlib(root.to_owned()),
@@ -821,7 +821,7 @@ index e6710b9..cf98b3f 100644
          ))
      }
  
-@@ -942,6 +1246,59 @@ impl Credentials {
+@@ -1027,6 +1331,59 @@ impl Credentials {
          Ok(true)
      }
  
@@ -881,7 +881,7 @@ index e6710b9..cf98b3f 100644
      /// Whether the server still accepts this account's access token.
      async fn yggdrasil_token_is_valid(&self, server: &AuthServer) -> bool {
          let response = server
-@@ -976,17 +1333,30 @@ impl Credentials {
+@@ -1061,17 +1418,30 @@ impl Credentials {
  
          // Yggdrasil servers issue their own tokens and renew them at their own
          // endpoints, so Microsoft is not involved at any point below.

@@ -880,7 +880,7 @@ index fd29e3a..9040012 100644
  })
  </script>
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 25b4dc2..1987628 100644
+index ed68658..7967939 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -44,6 +44,17 @@ fn main() {
@@ -970,7 +970,7 @@ index 998045a..a9d0aa3 100644
  pub mod import;
  pub mod install;
 diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
-index 62ee8c8..5b9f735 100644
+index 8d43efb..ed3457c 100644
 --- a/apps/app/src/main.rs
 +++ b/apps/app/src/main.rs
 @@ -317,6 +317,7 @@ fn main() {
@@ -2075,11 +2075,12 @@ index 0000000..9a6f7e8
 +    }
 +}
 diff --git a/packages/app-lib/src/api/mod.rs b/packages/app-lib/src/api/mod.rs
-index 2c66ca1..4e77284 100644
+index c0260ad..0952f9d 100644
 --- a/packages/app-lib/src/api/mod.rs
 +++ b/packages/app-lib/src/api/mod.rs
-@@ -1,5 +1,6 @@
+@@ -1,6 +1,7 @@
  //! API for interacting with Theseus
+ pub mod analytics;
  pub mod cache;
 +pub mod crash_analysis;
  pub mod debug_info;

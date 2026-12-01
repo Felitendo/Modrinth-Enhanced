@@ -19,16 +19,16 @@ Every entry point goes through it, since they all end up at
 modal for anyone the browser does not work out for.
 ---
  .../src/components/ui/MicrosoftLoginModal.vue | 219 ++++++++++++++++++
- .../MinecraftRequiredModal.vue                |  29 +--
- .../minecraft-accounts/accounts-card.vue      |  21 +-
+ .../MinecraftRequiredModal.vue                |  27 +--
+ .../minecraft-accounts/accounts-card.vue      |  20 +-
  .../features/minecraft-accounts/context.ts    |   2 +-
  apps/app-frontend/src/helpers/auth.js         |  23 ++
  apps/app/build.rs                             |   2 +
  apps/app/src/api/auth.rs                      |  57 +++++
  packages/app-lib/src/api/minecraft_auth.rs    |  30 +++
  packages/app-lib/src/api/mod.rs               |   7 +-
- packages/app-lib/src/state/minecraft_auth.rs  | 145 +++++++++++-
- 10 files changed, 491 insertions(+), 44 deletions(-)
+ packages/app-lib/src/state/minecraft_auth.rs  | 150 +++++++++++-
+ 10 files changed, 495 insertions(+), 42 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue
 
 diff --git a/apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue b/apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue
@@ -257,7 +257,7 @@ index 0000000..d587736
 +})
 +</script>
 diff --git a/apps/app-frontend/src/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue b/apps/app-frontend/src/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue
-index cf7c3ba..262311e 100644
+index 51742c8..262311e 100644
 --- a/apps/app-frontend/src/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue
 +++ b/apps/app-frontend/src/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue
 @@ -25,10 +25,8 @@
@@ -272,7 +272,7 @@ index cf7c3ba..262311e 100644
  						width="20"
  						height="20"
  						viewBox="0 0 20 20"
-@@ -73,15 +71,12 @@
+@@ -73,14 +71,12 @@
  </template>
  
  <script setup lang="ts">
@@ -284,12 +284,11 @@ index cf7c3ba..262311e 100644
  import steveImage from '@/assets/steve-look-up-left.webp'
 -import { handleSevereError } from '@/composables/use-error.js'
  import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
--import { trackEvent } from '@/helpers/analytics'
 -import { login as loginFlow, set_default_user } from '@/helpers/auth.js'
  
  const { formatMessage } = useVIntl()
  const minecraftAccounts = injectMinecraftAccounts()
-@@ -132,28 +127,14 @@ const messages = defineMessages({
+@@ -131,27 +127,14 @@ const messages = defineMessages({
  })
  
  const modal = ref<InstanceType<typeof NewModal>>()
@@ -308,7 +307,6 @@ index cf7c3ba..262311e 100644
 -
 -		await set_default_user(loggedIn.profile.id)
 -		await minecraftAccounts.value?.refreshValues()
--		await trackEvent('AccountLogIn', { source: 'MinecraftRequiredModal' })
 -		modal.value?.hide()
 -	} catch (error) {
 -		handleSevereError(error)
@@ -322,7 +320,7 @@ index cf7c3ba..262311e 100644
  
  function addOfflineAccount(event: MouseEvent) {
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index 0534dc8..07881e8 100644
+index db17c80..1275869 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 @@ -105,6 +105,7 @@
@@ -333,7 +331,7 @@ index 0534dc8..07881e8 100644
  	<OfflineAccountModal ref="offlineAccountModal" @created="accountAdded" />
  	<ElyAccountModal ref="elyAccountModal" @created="accountAdded" />
  </template>
-@@ -133,13 +134,12 @@ import type { Ref } from 'vue'
+@@ -133,12 +134,11 @@ import type { Ref } from 'vue'
  import { computed, onUnmounted, ref } from 'vue'
  
  import ElyAccountModal from '@/components/ui/ElyAccountModal.vue'
@@ -341,14 +339,13 @@ index 0534dc8..07881e8 100644
  import OfflineAccountModal from '@/components/ui/OfflineAccountModal.vue'
  import { useAppEvent } from '@/composables/use-app-event'
 -import { handleSevereError } from '@/composables/use-error.js'
- import { trackEvent } from '@/helpers/analytics'
  import {
  	get_default_user,
 -	login as login_flow,
  	remove_user,
  	set_default_user,
  	users,
-@@ -165,6 +165,7 @@ type MinecraftCredential = {
+@@ -164,6 +164,7 @@ type MinecraftCredential = {
  const accounts: Ref<MinecraftCredential[]> = ref([])
  const offlineAccountModal = ref<InstanceType<typeof OfflineAccountModal>>()
  const elyAccountModal = ref<InstanceType<typeof ElyAccountModal>>()
@@ -356,7 +353,7 @@ index 0534dc8..07881e8 100644
  const loginDisabled = ref(false)
  const defaultUser = ref<string | undefined>()
  const equippedSkin = ref<Skin | null>(null)
-@@ -272,16 +273,8 @@ async function setAccount(account: MinecraftCredential) {
+@@ -271,15 +272,8 @@ async function setAccount(account: MinecraftCredential) {
  	emit('change')
  }
  
@@ -368,14 +365,13 @@ index 0534dc8..07881e8 100644
 -		await setAccount(loggedIn)
 -	}
 -
--	trackEvent('AccountLogIn')
 -	loginDisabled.value = false
 +function login(event?: MouseEvent) {
 +	microsoftLoginModal.value?.show(event)
  }
  
  async function accountAdded() {
-@@ -313,8 +306,8 @@ const messages = defineMessages({
+@@ -310,8 +304,8 @@ const messages = defineMessages({
  		defaultMessage: 'Not signed in',
  	},
  	addAccount: {
@@ -434,7 +430,7 @@ index 57580ff..9b2408e 100644
   * Adds an offline account with the given username and makes it the active one.
   *
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index bf79b86..ebf8145 100644
+index 6f8a403..b8947a6 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -14,6 +14,8 @@ fn main() {
@@ -447,18 +443,18 @@ index bf79b86..ebf8145 100644
                          "login_ely",
                          "remove_user",
 diff --git a/apps/app/src/api/auth.rs b/apps/app/src/api/auth.rs
-index 42f88b0..8e6ce97 100644
+index d713ddb..e8c4c37 100644
 --- a/apps/app/src/api/auth.rs
 +++ b/apps/app/src/api/auth.rs
-@@ -3,6 +3,7 @@ use anyhow::Context;
- use chrono::{Duration, Utc};
+@@ -4,6 +4,7 @@ use chrono::{Duration, Utc};
+ use std::time::Instant;
  use tauri::plugin::TauriPlugin;
  use tauri::{Manager, Runtime, UserAttentionType};
 +use tauri_plugin_opener::OpenerExt;
+ use theseus::analytics::{self, AppEventType, MicrosoftSignInFailureReason};
  use theseus::prelude::*;
  
- pub fn init<R: Runtime>() -> TauriPlugin<R> {
-@@ -10,6 +11,8 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
+@@ -12,6 +13,8 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
          .invoke_handler(tauri::generate_handler![
              check_reachable,
              login,
@@ -467,8 +463,8 @@ index 42f88b0..8e6ce97 100644
              login_offline,
              login_ely,
              remove_user,
-@@ -86,6 +89,60 @@ pub async fn login<R: Runtime>(
-     Ok(None)
+@@ -161,6 +164,60 @@ async fn sign_in<R: Runtime>(
+     Ok(SignInOutcome::TimedOut)
  }
  
 +/// Starts a Microsoft sign-in in the player's own browser.
@@ -529,10 +525,10 @@ index 42f88b0..8e6ce97 100644
  #[tauri::command]
  pub async fn login_offline(username: String) -> Result<Credentials> {
 diff --git a/packages/app-lib/src/api/minecraft_auth.rs b/packages/app-lib/src/api/minecraft_auth.rs
-index dffcbb8..c16e7cc 100644
+index 3da6322..d23ac26 100644
 --- a/packages/app-lib/src/api/minecraft_auth.rs
 +++ b/packages/app-lib/src/api/minecraft_auth.rs
-@@ -48,6 +48,36 @@ pub async fn finish_login(
+@@ -51,6 +51,36 @@ pub async fn finish_login(
      Ok(credentials)
  }
  
@@ -570,10 +566,10 @@ index dffcbb8..c16e7cc 100644
  /// makes it the active account.
  ///
 diff --git a/packages/app-lib/src/api/mod.rs b/packages/app-lib/src/api/mod.rs
-index c0b1805..2cdb0ef 100644
+index 33b12d1..20faa82 100644
 --- a/packages/app-lib/src/api/mod.rs
 +++ b/packages/app-lib/src/api/mod.rs
-@@ -31,9 +31,10 @@ pub mod data {
+@@ -32,9 +32,10 @@ pub mod data {
          InstanceInstallTarget, InstanceLaunchOverridesPatch, InstanceLink,
          InstanceMetadata, InstanceSyncedOption, InstanceSyncedOptions,
          InstanceTabVisibility, JavaVersion, LinkedModpackInfo, MemorySettings,
@@ -588,10 +584,10 @@ index c0b1805..2cdb0ef 100644
          UserFriend, Version, WindowSize,
      };
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index bce9834..d202972 100644
+index 3d5cccf..2379041 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -38,6 +38,7 @@ use uuid::Uuid;
+@@ -41,6 +41,7 @@ use uuid::Uuid;
  pub enum MinecraftAuthStep {
      GetDeviceToken,
      SisuAuthenticate,
@@ -599,7 +595,19 @@ index bce9834..d202972 100644
      GetOAuthToken,
      RefreshOAuthToken,
      SisuAuthorize,
-@@ -178,6 +179,16 @@ pub struct MinecraftLoginFlow {
+@@ -100,7 +101,10 @@ impl From<MinecraftAuthStep> for AnalyticsAuthStep {
+         match step {
+             MinecraftAuthStep::GetDeviceToken => Self::GetDeviceToken,
+             MinecraftAuthStep::SisuAuthenticate => Self::SisuAuthenticate,
+-            MinecraftAuthStep::GetOAuthToken => Self::GetOAuthToken,
++            // Asking for a device code is how the browser sign-in gets its
++            // OAuth token.
++            MinecraftAuthStep::GetDeviceCode
++            | MinecraftAuthStep::GetOAuthToken => Self::GetOAuthToken,
+             MinecraftAuthStep::RefreshOAuthToken => Self::RefreshOAuthToken,
+             MinecraftAuthStep::SisuAuthorize => Self::SisuAuthorize,
+             MinecraftAuthStep::XstsAuthorize => Self::XstsAuthorize,
+@@ -260,6 +264,16 @@ pub struct MinecraftLoginFlow {
      pub auth_request_uri: String,
  }
  
@@ -616,7 +624,7 @@ index bce9834..d202972 100644
  #[tracing::instrument]
  pub async fn login_begin(
      exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
-@@ -214,13 +225,37 @@ pub async fn login_finish(
+@@ -296,13 +310,37 @@ pub async fn login_finish(
      code: &str,
      flow: MinecraftLoginFlow,
      exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
@@ -656,7 +664,7 @@ index bce9834..d202972 100644
          &oauth_token.value.access_token,
          &pair.token.token,
          &pair.key,
-@@ -1335,6 +1370,112 @@ async fn oauth_token(
+@@ -1417,6 +1455,112 @@ async fn oauth_token(
      })
  }
  

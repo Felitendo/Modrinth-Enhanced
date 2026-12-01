@@ -606,7 +606,7 @@ index 262311e..fc2cbf5 100644
  	show,
  })
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index 902bfc1..2286f57 100644
+index 9cca053..836cdab 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 @@ -9,14 +9,23 @@
@@ -742,8 +742,8 @@ index 902bfc1..2286f57 100644
 +import MicrosoftLogo from '@/components/ui/MicrosoftLogo.vue'
  import OfflineAccountModal from '@/components/ui/OfflineAccountModal.vue'
  import { useAppEvent } from '@/composables/use-app-event'
- import { trackEvent } from '@/helpers/analytics'
-@@ -160,11 +186,14 @@ type MinecraftCredential = {
+ import {
+@@ -159,11 +185,14 @@ type MinecraftCredential = {
  		id: string
  		name: string
  	}
@@ -758,7 +758,7 @@ index 902bfc1..2286f57 100644
  const microsoftLoginModal = ref<InstanceType<typeof MicrosoftLoginModal>>()
  const loginDisabled = ref(false)
  const defaultUser = ref<string | undefined>()
-@@ -223,6 +252,10 @@ function showElyAccountModal(event?: MouseEvent) {
+@@ -222,6 +251,10 @@ function showElyAccountModal(event?: MouseEvent) {
  	elyAccountModal.value?.show(event)
  }
  
@@ -769,7 +769,7 @@ index 902bfc1..2286f57 100644
  const selectedAccount = computed(() =>
  	accounts.value.find((account) => account.profile.id === defaultUser.value),
  )
-@@ -245,6 +278,7 @@ defineExpose({
+@@ -244,6 +277,7 @@ defineExpose({
  	refreshValues,
  	showOfflineAccountModal,
  	showElyAccountModal,
@@ -777,7 +777,7 @@ index 902bfc1..2286f57 100644
  	setEquippedSkin,
  	setLoginDisabled,
  	login,
-@@ -286,7 +320,7 @@ function login(event?: MouseEvent) {
+@@ -285,7 +319,7 @@ function login(event?: MouseEvent) {
  }
  
  async function accountAdded() {
@@ -786,7 +786,7 @@ index 902bfc1..2286f57 100644
  	await refreshValues()
  	emit('change')
  }
-@@ -314,16 +348,28 @@ const messages = defineMessages({
+@@ -312,16 +346,28 @@ const messages = defineMessages({
  		defaultMessage: 'Not signed in',
  	},
  	addAccount: {
@@ -873,7 +873,7 @@ index 9b2408e..f4d24a1 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 126efe1..5debfe4 100644
+index 1599e63..4dcb1ee 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -18,6 +18,8 @@ fn main() {
@@ -886,10 +886,10 @@ index 126efe1..5debfe4 100644
                          "get_default_user",
                          "set_default_user",
 diff --git a/apps/app/src/api/auth.rs b/apps/app/src/api/auth.rs
-index 8e6ce97..349e735 100644
+index e8c4c37..302e848 100644
 --- a/apps/app/src/api/auth.rs
 +++ b/apps/app/src/api/auth.rs
-@@ -15,6 +15,8 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
+@@ -17,6 +17,8 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
              login_device_poll,
              login_offline,
              login_ely,
@@ -898,7 +898,7 @@ index 8e6ce97..349e735 100644
              remove_user,
              get_default_user,
              set_default_user,
-@@ -158,6 +160,31 @@ pub async fn login_ely(
+@@ -233,6 +235,31 @@ pub async fn login_ely(
      Ok(minecraft_auth::login_ely(&username, &password).await?)
  }
  
@@ -931,15 +931,16 @@ index 8e6ce97..349e735 100644
  pub async fn remove_user(user: uuid::Uuid) -> Result<()> {
      Ok(minecraft_auth::remove_user(user).await?)
 diff --git a/packages/app-lib/src/api/minecraft_auth.rs b/packages/app-lib/src/api/minecraft_auth.rs
-index c16e7cc..3aadc9b 100644
+index d23ac26..0825ed6 100644
 --- a/packages/app-lib/src/api/minecraft_auth.rs
 +++ b/packages/app-lib/src/api/minecraft_auth.rs
-@@ -4,9 +4,13 @@ use anyhow::Context;
- use reqwest::StatusCode;
- 
+@@ -6,10 +6,14 @@ use reqwest::StatusCode;
  use crate::State;
--use crate::state::{Credentials, MinecraftLoginFlow};
-+use crate::state::{AuthServer, Credentials, MinecraftLoginFlow};
+ use crate::analytics::{self, AppEventType, MicrosoftSignInFailureReason};
+ use crate::state::{
+-    Credentials, MinecraftAuthenticationError, MinecraftLoginFlow,
++    AuthServer, Credentials, MinecraftAuthenticationError, MinecraftLoginFlow,
+ };
 +use crate::util::authlib_injector;
  use crate::util::fetch::INSECURE_REQWEST_CLIENT;
  
@@ -949,7 +950,7 @@ index c16e7cc..3aadc9b 100644
  #[tracing::instrument]
  pub async fn check_reachable() -> crate::Result<()> {
      let resp = INSECURE_REQWEST_CLIENT
-@@ -127,28 +131,76 @@ pub async fn login_ely(
+@@ -130,28 +134,76 @@ pub async fn login_ely(
      username: &str,
      password: &str,
  ) -> crate::Result<Credentials> {
@@ -1037,10 +1038,10 @@ index c16e7cc..3aadc9b 100644
  
  #[tracing::instrument]
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index 757400c..3cf06c2 100644
+index d8d097a..772fc9e 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -1203,10 +1203,11 @@ pub async fn launch_minecraft(
+@@ -1265,10 +1265,11 @@ pub async fn launch_minecraft(
          command.arg("--add-opens=jdk.internal/jdk.internal.misc=ALL-UNNAMED");
      }
  
@@ -1056,7 +1057,7 @@ index 757400c..3cf06c2 100644
          let injector = crate::util::authlib_injector::get_authlib_injector(
              &state.directories,
          )
-@@ -1215,7 +1216,7 @@ pub async fn launch_minecraft(
+@@ -1277,7 +1278,7 @@ pub async fn launch_minecraft(
          command.arg(format!(
              "-javaagent:{}={}",
              injector.to_string_lossy(),
@@ -1066,10 +1067,10 @@ index 757400c..3cf06c2 100644
      }
  
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 1ef1929..c494f71 100644
+index 14d60cc..5b8249e 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -347,62 +347,145 @@ pub fn offline_uuid(username: &str) -> Uuid {
+@@ -432,62 +432,145 @@ pub fn offline_uuid(username: &str) -> Uuid {
  
  /// Marker stored in front of an Ely.by account's client token.
  ///
@@ -1256,7 +1257,7 @@ index 1ef1929..c494f71 100644
  }
  
  /// An entry in the player profile cache, keyed by player UUID.
-@@ -490,88 +573,163 @@ impl Credentials {
+@@ -575,88 +658,163 @@ impl Credentials {
          self.refresh_token.starts_with(ELY_REFRESH_TOKEN_PREFIX)
      }
  
@@ -1479,7 +1480,7 @@ index 1ef1929..c494f71 100644
                  return Ok(true);
              }
          };
-@@ -584,30 +742,26 @@ impl Credentials {
+@@ -669,30 +827,26 @@ impl Credentials {
              return Ok(false);
          }
  
@@ -1521,7 +1522,7 @@ index 1ef1929..c494f71 100644
              Err(_) => true,
          }
      }
-@@ -631,12 +785,15 @@ impl Credentials {
+@@ -716,12 +870,15 @@ impl Credentials {
              return Ok(());
          }
  
@@ -1542,7 +1543,7 @@ index 1ef1929..c494f71 100644
                  ));
              }
  
-@@ -718,10 +875,10 @@ impl Credentials {
+@@ -803,10 +960,10 @@ impl Credentials {
          &self,
          cache_intent: OnlineProfileCacheIntent,
      ) -> Option<Arc<MinecraftProfile>> {
@@ -1555,7 +1556,7 @@ index 1ef1929..c494f71 100644
              return None;
          }
  
-@@ -1054,7 +1211,7 @@ impl Serialize for Credentials {
+@@ -1139,7 +1296,7 @@ impl Serialize for Credentials {
                  ),
          };
  
@@ -1564,7 +1565,7 @@ index 1ef1929..c494f71 100644
          ser.serialize_field("profile", &*profile)?;
          ser.serialize_field("access_token", &self.access_token)?;
          ser.serialize_field("refresh_token", &self.refresh_token)?;
-@@ -1062,6 +1219,11 @@ impl Serialize for Credentials {
+@@ -1147,6 +1304,11 @@ impl Serialize for Credentials {
          ser.serialize_field("active", &self.active)?;
          // So the skin page can manage an Ely.by account's skins on Ely.by.
          ser.serialize_field("ely", &self.is_ely())?;
