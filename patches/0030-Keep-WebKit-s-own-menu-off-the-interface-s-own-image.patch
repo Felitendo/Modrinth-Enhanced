@@ -9,7 +9,7 @@ Subject: [PATCH] Keep WebKit's own menu off the interface's own images
  2 files changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 2f385fa..e537ae9 100644
+index 4d88026..0311c9f 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -2096,7 +2096,16 @@ function handleAuxClick(e) {

@@ -19,14 +19,14 @@ where they belong; only the number of instances stays there.
  apps/app-frontend/src/App.vue                 | 136 ++++++++++++------
  .../src/composables/use-sidebar-layout.ts     |  72 ++++++++++
  .../settings/app-settings-modal/index.vue     |  29 +++-
- .../settings/display/features-settings.vue    |  70 ---------
+ .../settings/display/features-settings.vue    |  80 -----------
  .../settings/display/sidebar-settings.vue     | 125 ++++++++++++++++
- 5 files changed, 316 insertions(+), 116 deletions(-)
+ 5 files changed, 316 insertions(+), 126 deletions(-)
  create mode 100644 apps/app-frontend/src/composables/use-sidebar-layout.ts
  create mode 100644 apps/app-frontend/src/features/settings/display/sidebar-settings.vue
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 4861f98..4c16b52 100644
+index ffd3d61..b3dcf1a 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -4,6 +4,7 @@ import {
@@ -294,7 +294,7 @@ index 0000000..7225c21
 +	return { order, hidden, isHidden, setHidden, move, setOrder, reset }
 +}
 diff --git a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
-index 2c44ccf..192ba44 100644
+index c1896ca..6dcc346 100644
 --- a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
 +++ b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
 @@ -6,6 +6,7 @@ import {
@@ -312,7 +312,7 @@ index 2c44ccf..192ba44 100644
 +import SidebarSettings from '@/features/settings/display/sidebar-settings.vue'
  import JavaAndMemorySettings from '@/features/settings/instance-defaults/java-and-memory-settings/index.vue'
  import LaunchHooksSettings from '@/features/settings/instance-defaults/launch-hooks-settings.vue'
- import WindowSettings from '@/features/settings/instance-defaults/window-settings.vue'
+ import SandboxSettings from '@/features/settings/instance-defaults/sandbox-settings.vue'
 @@ -106,6 +108,15 @@ const tabs = [
  		icon: LightBulbIcon,
  		content: FeaturesSettings,
@@ -329,7 +329,7 @@ index 2c44ccf..192ba44 100644
  	{
  		name: defineMessage({
  			id: 'app.settings.tabs.behavior',
-@@ -251,6 +262,15 @@ function showFeatureFlags(): void {
+@@ -248,6 +259,15 @@ function showFeatureFlags(): void {
  	modal.value?.show(undefined, featureFlagsTabIndex >= 0 ? featureFlagsTabIndex : undefined)
  }
  
@@ -345,7 +345,7 @@ index 2c44ccf..192ba44 100644
  function showSyncedOptions(): void {
  	const syncedOptionsTabIndex = availableTabs.value.findIndex(
  		(tab) => tab.content === SyncingSettings,
-@@ -268,7 +288,14 @@ function showInstanceDefaults(tab: InstanceDefaultsTab): void {
+@@ -266,7 +286,14 @@ function showInstanceDefaults(tab: InstanceDefaultsTab): void {
  	modal.value?.show(undefined, tabIndex >= 0 ? tabIndex : undefined)
  }
  
@@ -362,10 +362,18 @@ index 2c44ccf..192ba44 100644
  const { progress, version: downloadingVersion } = injectAppUpdateDownloadProgress()
  
 diff --git a/apps/app-frontend/src/features/settings/display/features-settings.vue b/apps/app-frontend/src/features/settings/display/features-settings.vue
-index 85e32a8..72c63aa 100644
+index 45e76d7..de234ce 100644
 --- a/apps/app-frontend/src/features/settings/display/features-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/features-settings.vue
-@@ -82,32 +82,6 @@ const messages = defineMessages({
+@@ -43,7 +43,6 @@ const { updatePreferences } = injectUserPreferences()
+ const quickInstances = useQuickInstanceLimit()
+ const queryClient = useQueryClient()
+ 
+-const showHostingFlag: FeatureFlag = 'show_hosting_in_sidebar'
+ const universalSkinsFlag: FeatureFlag = 'universal_skins'
+ 
+ const messages = defineMessages({
+@@ -80,32 +79,6 @@ const messages = defineMessages({
  		id: 'app.features-settings.sidebar.title',
  		defaultMessage: 'Sidebar',
  	},
@@ -398,7 +406,34 @@ index 85e32a8..72c63aa 100644
  	quickInstancesTitle: {
  		id: 'app.features-settings.quick-instances.title',
  		defaultMessage: 'Quick instances in sidebar',
-@@ -384,50 +358,6 @@ onBeforeUnmount(() => {
+@@ -176,7 +149,6 @@ await Promise.all([settingsQuery.suspense(), globalOptionsQuery.suspense()])
+ 
+ const settings = computed(() => settingsQuery.data.value!)
+ const showAllScreenshots = computed(() => globalOptionsQuery.data.value!.screenshots)
+-const showHosting = computed(() => flagOf(settings.value, showHostingFlag))
+ const universalSkins = computed(() => flagOf(settings.value, universalSkinsFlag))
+ 
+ function flagOf(value: AppSettings, flag: FeatureFlag): boolean {
+@@ -195,7 +167,6 @@ function applyFeatureSettings(value: AppSettings): void {
+ 	appSettings.showScreenshotsTabInInstances = value.show_screenshots_tab_in_instances
+ 	appSettings.showSkinSelectorInSidebar = value.show_skin_selector_in_sidebar
+ 	appSettings.showJumpIn = value.show_jump_in
+-	appSettings.featureFlags[showHostingFlag] = flagOf(value, showHostingFlag)
+ 	appSettings.featureFlags[universalSkinsFlag] = flagOf(value, universalSkinsFlag)
+ }
+ 
+@@ -292,10 +263,6 @@ function updateFeatureFlag(flag: FeatureFlag, enabled: boolean): void {
+ 	})
+ }
+ 
+-function updateShowAllScreenshots(enabled: boolean): void {
+-	settingsMutation.mutate({ showAllScreenshots: enabled })
+-}
+-
+ function flushQuickInstanceCount(): void {
+ 	const count = pendingQuickInstanceCount.value
+ 	if (count === null) return
+@@ -395,53 +362,6 @@ onBeforeUnmount(flushQuickInstanceCount)
  			{{ formatMessage(messages.sidebarTitle) }}
  		</h2>
  		<div class="mt-4 flex flex-col gap-6">
@@ -413,8 +448,9 @@ index 85e32a8..72c63aa 100644
 -				</div>
 -				<Toggle
 -					id="show-all-screenshots"
--					v-model="current.showAllScreenshots"
+-					:model-value="showAllScreenshots"
 -					:aria-label="formatMessage(messages.showAllScreenshotsTitle)"
+-					@update:model-value="updateShowAllScreenshots"
 -				/>
 -			</div>
 -
@@ -427,8 +463,9 @@ index 85e32a8..72c63aa 100644
 -				</div>
 -				<Toggle
 -					id="show-skin-selector-in-sidebar"
--					v-model="current.showSkinSelector"
+-					:model-value="settings.show_skin_selector_in_sidebar"
 -					:aria-label="formatMessage(messages.showSkinSelectorTitle)"
+-					@update:model-value="updateSetting('show_skin_selector_in_sidebar', $event)"
 -				/>
 -			</div>
 -
@@ -441,8 +478,9 @@ index 85e32a8..72c63aa 100644
 -				</div>
 -				<Toggle
 -					id="show-hosting-in-sidebar"
--					v-model="current.showHosting"
+-					:model-value="showHosting"
 -					:aria-label="formatMessage(messages.showHostingTitle)"
+-					@update:model-value="updateFeatureFlag(showHostingFlag, $event)"
 -				/>
 -			</div>
 -

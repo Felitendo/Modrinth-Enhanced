@@ -36,10 +36,10 @@ index 50867a4..6367788 100644
  		<link rel="stylesheet" href="/src/assets/stylesheets/global.scss" />
  	</head>
 diff --git a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
-index a669ece..2c44ccf 100644
+index cca7c17..c1896ca 100644
 --- a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
 +++ b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
-@@ -325,7 +325,7 @@ const messages = defineMessages({
+@@ -323,7 +323,7 @@ const messages = defineMessages({
  	},
  	appVersion: {
  		id: 'app.settings.app-version',
@@ -49,10 +49,10 @@ index a669ece..2c44ccf 100644
  	macos: {
  		id: 'app.settings.operating-system.macos',
 diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
-index 83bec8a..090e5b1 100644
+index 27cc914..026ee09 100644
 --- a/apps/app-frontend/src/locales/en-US/index.json
 +++ b/apps/app-frontend/src/locales/en-US/index.json
-@@ -1848,7 +1848,7 @@
+@@ -1851,7 +1851,7 @@
      "message": "Share servers with friends"
    },
    "app.settings.app-version": {
@@ -62,10 +62,10 @@ index 83bec8a..090e5b1 100644
    "app.settings.default-instance-options.environment-variables.description": {
      "message": "Environment variables set when launching an instance."
 diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
-index 20a8111..b09e2aa 100644
+index 4ab54b5..ff18c84 100644
 --- a/apps/app/tauri.conf.json
 +++ b/apps/app/tauri.conf.json
-@@ -55,9 +55,9 @@
+@@ -56,9 +56,9 @@
  			}
  		]
  	},
@@ -77,7 +77,7 @@ index 20a8111..b09e2aa 100644
  	"identifier": "ModrinthApp",
  	"plugins": {
  		"deep-link": {
-@@ -77,7 +77,7 @@
+@@ -78,7 +78,7 @@
  				"fullscreen": false,
  				"height": 800,
  				"resizable": true,

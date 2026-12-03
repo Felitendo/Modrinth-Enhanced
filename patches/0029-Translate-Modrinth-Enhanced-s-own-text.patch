@@ -47,7 +47,7 @@ first start as well.
  34 files changed, 12189 insertions(+)
 
 diff --git a/apps/app-frontend/src/locales/de-CH/index.json b/apps/app-frontend/src/locales/de-CH/index.json
-index f18c6c4..a7593d7 100644
+index 39bb829..45f2d68 100644
 --- a/apps/app-frontend/src/locales/de-CH/index.json
 +++ b/apps/app-frontend/src/locales/de-CH/index.json
 @@ -200,6 +200,66 @@
@@ -551,7 +551,7 @@ index f18c6c4..a7593d7 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Zusätzlicher Kontext"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "Konto hinzufügen"
    },
@@ -567,7 +567,7 @@ index f18c6c4..a7593d7 100644
    "app.nav.home": {
      "message": "Startseite"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "Screenshots"
    },
@@ -577,7 +577,7 @@ index f18c6c4..a7593d7 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Bei Modrinth anmelden"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "Weiter"
    },
@@ -608,7 +608,7 @@ index f18c6c4..a7593d7 100644
    "app.news.title": {
      "message": "Neuigkeiten"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "Warnung"
    },
@@ -633,7 +633,7 @@ index f18c6c4..a7593d7 100644
    "app.project.actions.label": {
      "message": "Projektaktionen"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Instanzaktionen"
    },
@@ -643,7 +643,7 @@ index f18c6c4..a7593d7 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Ziehen, um letzte Instanzen anzuzeigen"
    },
-@@ -3413,6 +3920,9 @@
+@@ -3404,6 +3911,9 @@
    "app.settings.tabs.resources": {
      "message": "Ressourcen"
    },
@@ -653,7 +653,7 @@ index f18c6c4..a7593d7 100644
    "app.settings.tabs.syncing": {
      "message": "Synchronisierung"
    },
-@@ -3467,6 +3977,30 @@
+@@ -3458,6 +3968,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Geteilte Instanz gesperrt"
    },
@@ -684,7 +684,7 @@ index f18c6c4..a7593d7 100644
    "app.sidebar.playing-as": {
      "message": "Du spielst als"
    },
-@@ -3479,6 +4013,90 @@
+@@ -3470,6 +4004,90 @@
    "app.skins.apply-button": {
      "message": "Anwenden"
    },
@@ -775,7 +775,7 @@ index f18c6c4..a7593d7 100644
    "app.skins.delete-button": {
      "message": "Skin löschen"
    },
-@@ -3509,6 +4127,45 @@
+@@ -3500,6 +4118,45 @@
    "app.skins.edit-button": {
      "message": "Skin bearbeiten"
    },
@@ -821,7 +821,7 @@ index f18c6c4..a7593d7 100644
    "app.skins.modal.add-skin-button": {
      "message": "Skin hinzufügen"
    },
-@@ -3530,6 +4187,9 @@
+@@ -3521,6 +4178,9 @@
    "app.skins.modal.cape-section": {
      "message": "Umhang"
    },
@@ -831,7 +831,7 @@ index f18c6c4..a7593d7 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Melde dich an, um Skins zu speichern."
    },
-@@ -3632,6 +4292,12 @@
+@@ -3623,6 +4283,12 @@
    "app.skins.sign-in.button": {
      "message": "Bei Microsoft anmelden"
    },
@@ -844,7 +844,7 @@ index f18c6c4..a7593d7 100644
    "app.skins.title": {
      "message": "Skin-Auswahl"
    },
-@@ -3749,6 +4415,9 @@
+@@ -3740,6 +4406,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} ist verfügbar. Benutze deinen Paketmanager zum aktualisieren, um die neusten Features und Bugfixes zu erhalten!"
    },
@@ -854,7 +854,7 @@ index f18c6c4..a7593d7 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} ist jetzt verfügbar! Da du in einem begrenzten Netzwerk bist, haben wir es nicht automatisch heruntergeladen."
    },
-@@ -3761,6 +4430,9 @@
+@@ -3752,6 +4421,9 @@
    "app.update-popup.download-complete": {
      "message": "Download abgeschlossen"
    },
@@ -864,7 +864,7 @@ index f18c6c4..a7593d7 100644
    "app.update-popup.reload": {
      "message": "Zum Aktualisieren neu laden"
    },
-@@ -4034,6 +4706,9 @@
+@@ -4025,6 +4697,9 @@
    "instance.action.open-folder": {
      "message": "Ordner öffnen"
    },
@@ -874,7 +874,7 @@ index f18c6c4..a7593d7 100644
    "instance.action.repair": {
      "message": "Reparieren"
    },
-@@ -4064,6 +4739,12 @@
+@@ -4055,6 +4730,12 @@
    "instance.add-server.title": {
      "message": "Einen Server hinzufügen"
    },
@@ -887,7 +887,7 @@ index f18c6c4..a7593d7 100644
    "instance.edit-server.title": {
      "message": "Server bearbeiten"
    },
-@@ -4586,12 +5267,27 @@
+@@ -4553,12 +5234,27 @@
    "minecraft-account.add-account": {
      "message": "Konto hinzufügen"
    },
@@ -915,7 +915,7 @@ index f18c6c4..a7593d7 100644
    "minecraft-account.remove-account": {
      "message": "Konto entfernen"
    },
-@@ -4601,6 +5297,18 @@
+@@ -4568,6 +5264,18 @@
    "minecraft-account.sign-in": {
      "message": "In Minecraft anmelden"
    },
@@ -934,7 +934,7 @@ index f18c6c4..a7593d7 100644
    "minecraft-required.description": {
      "message": "Du benötigst ein Microsoft-Konto, welches Minecraft besitzt, bevor du das Spiel starten und spielen kannst."
    },
-@@ -4619,6 +5327,9 @@
+@@ -4586,6 +5294,9 @@
    "minecraft-required.header": {
      "message": "Minecraft erforderlich"
    },
@@ -945,7 +945,7 @@ index f18c6c4..a7593d7 100644
      "message": "Bei Microsoft anmelden"
    },
 diff --git a/apps/app-frontend/src/locales/de-DE/index.json b/apps/app-frontend/src/locales/de-DE/index.json
-index 5401423..39ac3be 100644
+index 8aaceb1..91d1f9b 100644
 --- a/apps/app-frontend/src/locales/de-DE/index.json
 +++ b/apps/app-frontend/src/locales/de-DE/index.json
 @@ -200,6 +200,66 @@
@@ -1449,7 +1449,7 @@ index 5401423..39ac3be 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Zusätzlicher Kontext"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "Konto hinzufügen"
    },
@@ -1465,7 +1465,7 @@ index 5401423..39ac3be 100644
    "app.nav.home": {
      "message": "Startseite"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "Screenshots"
    },
@@ -1475,7 +1475,7 @@ index 5401423..39ac3be 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Bei Modrinth anmelden"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "Weiter"
    },
@@ -1506,7 +1506,7 @@ index 5401423..39ac3be 100644
    "app.news.title": {
      "message": "Neuigkeiten"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "Warnung"
    },
@@ -1531,7 +1531,7 @@ index 5401423..39ac3be 100644
    "app.project.actions.label": {
      "message": "Projektaktionen"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Instanzaktionen"
    },
@@ -1541,7 +1541,7 @@ index 5401423..39ac3be 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Ziehen, um letzte Instanzen anzuzeigen"
    },
-@@ -3413,6 +3920,9 @@
+@@ -3404,6 +3911,9 @@
    "app.settings.tabs.resources": {
      "message": "Ressourcen"
    },
@@ -1551,7 +1551,7 @@ index 5401423..39ac3be 100644
    "app.settings.tabs.syncing": {
      "message": "Synchronisierung"
    },
-@@ -3467,6 +3977,30 @@
+@@ -3458,6 +3968,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Geteilte Instanz gesperrt"
    },
@@ -1582,7 +1582,7 @@ index 5401423..39ac3be 100644
    "app.sidebar.playing-as": {
      "message": "Du spielst als"
    },
-@@ -3479,6 +4013,90 @@
+@@ -3470,6 +4004,90 @@
    "app.skins.apply-button": {
      "message": "Anwenden"
    },
@@ -1673,7 +1673,7 @@ index 5401423..39ac3be 100644
    "app.skins.delete-button": {
      "message": "Skin löschen"
    },
-@@ -3509,6 +4127,45 @@
+@@ -3500,6 +4118,45 @@
    "app.skins.edit-button": {
      "message": "Skin bearbeiten"
    },
@@ -1719,7 +1719,7 @@ index 5401423..39ac3be 100644
    "app.skins.modal.add-skin-button": {
      "message": "Skin hinzufügen"
    },
-@@ -3530,6 +4187,9 @@
+@@ -3521,6 +4178,9 @@
    "app.skins.modal.cape-section": {
      "message": "Umhang"
    },
@@ -1729,7 +1729,7 @@ index 5401423..39ac3be 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Melde dich an, um Skins zu speichern."
    },
-@@ -3632,6 +4292,12 @@
+@@ -3623,6 +4283,12 @@
    "app.skins.sign-in.button": {
      "message": "Bei Microsoft anmelden"
    },
@@ -1742,7 +1742,7 @@ index 5401423..39ac3be 100644
    "app.skins.title": {
      "message": "Skin-Auswahl"
    },
-@@ -3749,6 +4415,9 @@
+@@ -3740,6 +4406,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} ist verfügbar. Verwende deinen Paketmanager, um die neuesten Funktionen und Fehlerbehebungen zu installieren!"
    },
@@ -1752,7 +1752,7 @@ index 5401423..39ac3be 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} ist jetzt verfügbar! Da du ein getaktetes Netzwerk nutzt, haben wir den Download nicht automatisch gestartet."
    },
-@@ -3761,6 +4430,9 @@
+@@ -3752,6 +4421,9 @@
    "app.update-popup.download-complete": {
      "message": "Download abgeschlossen"
    },
@@ -1762,7 +1762,7 @@ index 5401423..39ac3be 100644
    "app.update-popup.reload": {
      "message": "Zum Aktualisieren neu laden"
    },
-@@ -4034,6 +4706,9 @@
+@@ -4025,6 +4697,9 @@
    "instance.action.open-folder": {
      "message": "Ordner öffnen"
    },
@@ -1772,7 +1772,7 @@ index 5401423..39ac3be 100644
    "instance.action.repair": {
      "message": "Reparieren"
    },
-@@ -4064,6 +4739,12 @@
+@@ -4055,6 +4730,12 @@
    "instance.add-server.title": {
      "message": "Server hinzufügen"
    },
@@ -1785,7 +1785,7 @@ index 5401423..39ac3be 100644
    "instance.edit-server.title": {
      "message": "Server bearbeiten"
    },
-@@ -4586,12 +5267,27 @@
+@@ -4553,12 +5234,27 @@
    "minecraft-account.add-account": {
      "message": "Konto hinzufügen"
    },
@@ -1813,7 +1813,7 @@ index 5401423..39ac3be 100644
    "minecraft-account.remove-account": {
      "message": "Konto entfernen"
    },
-@@ -4601,6 +5297,18 @@
+@@ -4568,6 +5264,18 @@
    "minecraft-account.sign-in": {
      "message": "Bei Minecraft anmelden"
    },
@@ -1832,7 +1832,7 @@ index 5401423..39ac3be 100644
    "minecraft-required.description": {
      "message": "Du benötigst ein Microsoft-Konto, welches Minecraft besitzt, bevor du das Spiel starten und spielen kannst."
    },
-@@ -4619,6 +5327,9 @@
+@@ -4586,6 +5294,9 @@
    "minecraft-required.header": {
      "message": "Minecraft erforderlich"
    },
@@ -1843,7 +1843,7 @@ index 5401423..39ac3be 100644
      "message": "Bei Microsoft anmelden"
    },
 diff --git a/apps/app-frontend/src/locales/es-419/index.json b/apps/app-frontend/src/locales/es-419/index.json
-index 33cccca..bcd7659 100644
+index 008e3b6..3eb9ff3 100644
 --- a/apps/app-frontend/src/locales/es-419/index.json
 +++ b/apps/app-frontend/src/locales/es-419/index.json
 @@ -200,6 +200,66 @@
@@ -2347,7 +2347,7 @@ index 33cccca..bcd7659 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Contexto adicional"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "Añadir una cuenta"
    },
@@ -2363,7 +2363,7 @@ index 33cccca..bcd7659 100644
    "app.nav.home": {
      "message": "Inicio"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "Screenshots"
    },
@@ -2373,7 +2373,7 @@ index 33cccca..bcd7659 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Inicia sesión en Modrinth"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "Avanzar"
    },
@@ -2404,7 +2404,7 @@ index 33cccca..bcd7659 100644
    "app.news.title": {
      "message": "Noticias"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "Advertencia"
    },
@@ -2429,7 +2429,7 @@ index 33cccca..bcd7659 100644
    "app.project.actions.label": {
      "message": "Acciones del proyecto"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Acciones de instancia"
    },
@@ -2439,7 +2439,7 @@ index 33cccca..bcd7659 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Arrastra para mostrar las instancias recientes"
    },
-@@ -3413,6 +3920,9 @@
+@@ -3404,6 +3911,9 @@
    "app.settings.tabs.resources": {
      "message": "Recursos"
    },
@@ -2449,7 +2449,7 @@ index 33cccca..bcd7659 100644
    "app.settings.tabs.syncing": {
      "message": "Sincronización"
    },
-@@ -3467,6 +3977,30 @@
+@@ -3458,6 +3968,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Instancia compartida bloqueada"
    },
@@ -2480,7 +2480,7 @@ index 33cccca..bcd7659 100644
    "app.sidebar.playing-as": {
      "message": "Jugando como"
    },
-@@ -3479,6 +4013,90 @@
+@@ -3470,6 +4004,90 @@
    "app.skins.apply-button": {
      "message": "Aplicar"
    },
@@ -2571,7 +2571,7 @@ index 33cccca..bcd7659 100644
    "app.skins.delete-button": {
      "message": "Eliminar skin"
    },
-@@ -3509,6 +4127,45 @@
+@@ -3500,6 +4118,45 @@
    "app.skins.edit-button": {
      "message": "Editar skin"
    },
@@ -2617,7 +2617,7 @@ index 33cccca..bcd7659 100644
    "app.skins.modal.add-skin-button": {
      "message": "Añadir skin"
    },
-@@ -3530,6 +4187,9 @@
+@@ -3521,6 +4178,9 @@
    "app.skins.modal.cape-section": {
      "message": "Capa"
    },
@@ -2627,7 +2627,7 @@ index 33cccca..bcd7659 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Inicia sesión para guardar skins."
    },
-@@ -3632,6 +4292,12 @@
+@@ -3623,6 +4283,12 @@
    "app.skins.sign-in.button": {
      "message": "Inicia sesión en Microsoft"
    },
@@ -2640,7 +2640,7 @@ index 33cccca..bcd7659 100644
    "app.skins.title": {
      "message": "Selector de skin"
    },
-@@ -3749,6 +4415,9 @@
+@@ -3740,6 +4406,9 @@
    "app.update-popup.body.linux": {
      "message": "La Modrinth App v{version} está disponible. ¡Usa tu gestor de paquetes para actualizarla y tener las últimas funciones y corrección de errores!"
    },
@@ -2650,7 +2650,7 @@ index 33cccca..bcd7659 100644
    "app.update-popup.body.metered": {
      "message": "¡La Modrinth App v{version} ya está disponible! Al estar usando una red de datos límitada, no la hemos descargado automáticamente."
    },
-@@ -3761,6 +4430,9 @@
+@@ -3752,6 +4421,9 @@
    "app.update-popup.download-complete": {
      "message": "Descarga completada"
    },
@@ -2660,7 +2660,7 @@ index 33cccca..bcd7659 100644
    "app.update-popup.reload": {
      "message": "Reinicia para actualizar"
    },
-@@ -4034,6 +4706,9 @@
+@@ -4025,6 +4697,9 @@
    "instance.action.open-folder": {
      "message": "Abrir carpeta"
    },
@@ -2670,7 +2670,7 @@ index 33cccca..bcd7659 100644
    "instance.action.repair": {
      "message": "Reparar"
    },
-@@ -4064,6 +4739,12 @@
+@@ -4055,6 +4730,12 @@
    "instance.add-server.title": {
      "message": "Añadir un servidor"
    },
@@ -2683,7 +2683,7 @@ index 33cccca..bcd7659 100644
    "instance.edit-server.title": {
      "message": "Editar servidor"
    },
-@@ -4586,12 +5267,27 @@
+@@ -4553,12 +5234,27 @@
    "minecraft-account.add-account": {
      "message": "Añadir cuenta"
    },
@@ -2711,7 +2711,7 @@ index 33cccca..bcd7659 100644
    "minecraft-account.remove-account": {
      "message": "Eliminar cuenta"
    },
-@@ -4601,6 +5297,18 @@
+@@ -4568,6 +5264,18 @@
    "minecraft-account.sign-in": {
      "message": "Inicia sesión en Minecraft"
    },
@@ -2730,7 +2730,7 @@ index 33cccca..bcd7659 100644
    "minecraft-required.description": {
      "message": "Necesitas una cuenta de Microsoft con Minecraft comprado para poder iniciar el juego."
    },
-@@ -4619,6 +5327,9 @@
+@@ -4586,6 +5294,9 @@
    "minecraft-required.header": {
      "message": "Minecraft requerido"
    },
@@ -2741,7 +2741,7 @@ index 33cccca..bcd7659 100644
      "message": "Inicia sesión en Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/es-ES/index.json b/apps/app-frontend/src/locales/es-ES/index.json
-index 1ee415c..521ea5f 100644
+index c982e0e..958edd3 100644
 --- a/apps/app-frontend/src/locales/es-ES/index.json
 +++ b/apps/app-frontend/src/locales/es-ES/index.json
 @@ -200,6 +200,66 @@
@@ -3245,7 +3245,7 @@ index 1ee415c..521ea5f 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Contexto adicional"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "Añadir cuenta"
    },
@@ -3261,7 +3261,7 @@ index 1ee415c..521ea5f 100644
    "app.nav.home": {
      "message": "Inicio"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "Capturas de pantalla"
    },
@@ -3271,7 +3271,7 @@ index 1ee415c..521ea5f 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Registrarse a Modrinth"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "Avanzar"
    },
@@ -3302,7 +3302,7 @@ index 1ee415c..521ea5f 100644
    "app.news.title": {
      "message": "Noticias"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "Advertencia"
    },
@@ -3327,7 +3327,7 @@ index 1ee415c..521ea5f 100644
    "app.project.actions.label": {
      "message": "Acciones del proyecto"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Acciones de la instancia"
    },
@@ -3337,7 +3337,7 @@ index 1ee415c..521ea5f 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Arrastra para mostrar instancias recientes"
    },
-@@ -3413,6 +3920,9 @@
+@@ -3404,6 +3911,9 @@
    "app.settings.tabs.resources": {
      "message": "Recursos"
    },
@@ -3347,7 +3347,7 @@ index 1ee415c..521ea5f 100644
    "app.settings.tabs.syncing": {
      "message": "Sincronizando"
    },
-@@ -3467,6 +3977,30 @@
+@@ -3458,6 +3968,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Instancia compartida bloqueada"
    },
@@ -3378,7 +3378,7 @@ index 1ee415c..521ea5f 100644
    "app.sidebar.playing-as": {
      "message": "Jugando como"
    },
-@@ -3479,6 +4013,90 @@
+@@ -3470,6 +4004,90 @@
    "app.skins.apply-button": {
      "message": "Aplicar"
    },
@@ -3469,7 +3469,7 @@ index 1ee415c..521ea5f 100644
    "app.skins.delete-button": {
      "message": "Borrar skin"
    },
-@@ -3509,6 +4127,45 @@
+@@ -3500,6 +4118,45 @@
    "app.skins.edit-button": {
      "message": "Editar skin"
    },
@@ -3515,7 +3515,7 @@ index 1ee415c..521ea5f 100644
    "app.skins.modal.add-skin-button": {
      "message": "Añadir skin"
    },
-@@ -3530,6 +4187,9 @@
+@@ -3521,6 +4178,9 @@
    "app.skins.modal.cape-section": {
      "message": "Capa"
    },
@@ -3525,7 +3525,7 @@ index 1ee415c..521ea5f 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Inicia sesión para guardar skins."
    },
-@@ -3632,6 +4292,12 @@
+@@ -3623,6 +4283,12 @@
    "app.skins.sign-in.button": {
      "message": "Iniciar sesión en Microsoft"
    },
@@ -3538,7 +3538,7 @@ index 1ee415c..521ea5f 100644
    "app.skins.title": {
      "message": "Selector de Skin"
    },
-@@ -3749,6 +4415,9 @@
+@@ -3740,6 +4406,9 @@
    "app.update-popup.body.linux": {
      "message": "Ya está disponible Modrinth App v{version}. ¡Utiliza tu gestor de paquetes para actualizarla y disfrutar de las últimas funciones y correcciones!"
    },
@@ -3548,7 +3548,7 @@ index 1ee415c..521ea5f 100644
    "app.update-popup.body.metered": {
      "message": "¡Modrinth App v{version} ya está disponible! Como estás conectado a una red con tarifa por datos, no la hemos descargado automáticamente."
    },
-@@ -3761,6 +4430,9 @@
+@@ -3752,6 +4421,9 @@
    "app.update-popup.download-complete": {
      "message": "Descarga completada"
    },
@@ -3558,7 +3558,7 @@ index 1ee415c..521ea5f 100644
    "app.update-popup.reload": {
      "message": "Recarga para actualizar"
    },
-@@ -4034,6 +4706,9 @@
+@@ -4025,6 +4697,9 @@
    "instance.action.open-folder": {
      "message": "Abrir carpeta"
    },
@@ -3568,7 +3568,7 @@ index 1ee415c..521ea5f 100644
    "instance.action.repair": {
      "message": "Reparar"
    },
-@@ -4064,6 +4739,12 @@
+@@ -4055,6 +4730,12 @@
    "instance.add-server.title": {
      "message": "Añadir un servidor"
    },
@@ -3581,7 +3581,7 @@ index 1ee415c..521ea5f 100644
    "instance.edit-server.title": {
      "message": "Editar servidor"
    },
-@@ -4583,12 +5264,27 @@
+@@ -4553,12 +5234,27 @@
    "minecraft-account.add-account": {
      "message": "Añadir cuenta"
    },
@@ -3609,7 +3609,7 @@ index 1ee415c..521ea5f 100644
    "minecraft-account.remove-account": {
      "message": "Eliminar cuenta"
    },
-@@ -4598,6 +5294,18 @@
+@@ -4568,6 +5264,18 @@
    "minecraft-account.sign-in": {
      "message": "Registrarse en Minecraft"
    },
@@ -3628,7 +3628,7 @@ index 1ee415c..521ea5f 100644
    "minecraft-required.description": {
      "message": "Necesitas una cuenta de Microsoft que posea Minecraft antes de poder lanzar y jugar."
    },
-@@ -4616,6 +5324,9 @@
+@@ -4586,6 +5294,9 @@
    "minecraft-required.header": {
      "message": "Minecraft requerido"
    },
@@ -3639,7 +3639,7 @@ index 1ee415c..521ea5f 100644
      "message": "Iniciar sesión en Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/fr-FR/index.json b/apps/app-frontend/src/locales/fr-FR/index.json
-index 623a2eb..5db5bed 100644
+index 3d3416d..bbda931 100644
 --- a/apps/app-frontend/src/locales/fr-FR/index.json
 +++ b/apps/app-frontend/src/locales/fr-FR/index.json
 @@ -200,6 +200,66 @@
@@ -4143,7 +4143,7 @@ index 623a2eb..5db5bed 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Contexte additionnel"
    },
-@@ -1556,9 +2015,15 @@
+@@ -1553,9 +2012,15 @@
    "app.nav.add-account": {
      "message": "Ajouter un compte"
    },
@@ -4159,7 +4159,7 @@ index 623a2eb..5db5bed 100644
    "app.nav.home": {
      "message": "Accueil"
    },
-@@ -1577,6 +2042,9 @@
+@@ -1574,6 +2039,9 @@
    "app.nav.screenshots": {
      "message": "Captures d'écran"
    },
@@ -4169,7 +4169,7 @@ index 623a2eb..5db5bed 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Se connecter à Modrinth"
    },
-@@ -1595,12 +2063,30 @@
+@@ -1592,12 +2060,30 @@
    "app.navigation.go-forward": {
      "message": "Suivant"
    },
@@ -4200,7 +4200,7 @@ index 623a2eb..5db5bed 100644
    "app.news.title": {
      "message": "Nouveautés"
    },
-@@ -1610,6 +2096,24 @@
+@@ -1607,6 +2093,24 @@
    "app.notification.warning": {
      "message": "Avertissement"
    },
@@ -4225,7 +4225,7 @@ index 623a2eb..5db5bed 100644
    "app.project.actions.label": {
      "message": "Actions du projet"
    },
-@@ -1658,6 +2162,9 @@
+@@ -1655,6 +2159,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Actions de l'instance"
    },
@@ -4235,7 +4235,7 @@ index 623a2eb..5db5bed 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Faites glisser pour montrer les instances récentes"
    },
-@@ -3383,6 +3890,9 @@
+@@ -3374,6 +3881,9 @@
    "app.settings.tabs.resources": {
      "message": "Ressources"
    },
@@ -4245,7 +4245,7 @@ index 623a2eb..5db5bed 100644
    "app.settings.tabs.syncing": {
      "message": "Synchronisation"
    },
-@@ -3437,6 +3947,30 @@
+@@ -3428,6 +3938,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Instance partagée verrouillée"
    },
@@ -4276,7 +4276,7 @@ index 623a2eb..5db5bed 100644
    "app.sidebar.playing-as": {
      "message": "Joue en tant que"
    },
-@@ -3449,6 +3983,90 @@
+@@ -3440,6 +3974,90 @@
    "app.skins.apply-button": {
      "message": "Appliquer"
    },
@@ -4367,7 +4367,7 @@ index 623a2eb..5db5bed 100644
    "app.skins.delete-button": {
      "message": "Supprimer le skin"
    },
-@@ -3479,6 +4097,45 @@
+@@ -3470,6 +4088,45 @@
    "app.skins.edit-button": {
      "message": "Modifier le skin"
    },
@@ -4413,7 +4413,7 @@ index 623a2eb..5db5bed 100644
    "app.skins.modal.add-skin-button": {
      "message": "Ajouter un skin"
    },
-@@ -3500,6 +4157,9 @@
+@@ -3491,6 +4148,9 @@
    "app.skins.modal.cape-section": {
      "message": "Cape"
    },
@@ -4423,7 +4423,7 @@ index 623a2eb..5db5bed 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Connectez-vous pour sauvegarder des skins."
    },
-@@ -3602,6 +4262,12 @@
+@@ -3593,6 +4253,12 @@
    "app.skins.sign-in.button": {
      "message": "Connectez-vous à Microsoft"
    },
@@ -4436,7 +4436,7 @@ index 623a2eb..5db5bed 100644
    "app.skins.title": {
      "message": "Sélecteur de skin"
    },
-@@ -3719,6 +4385,9 @@
+@@ -3710,6 +4376,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} est disponible. Utilisez votre gestionnaire de paquets pour profiter des dernières fonctionnalités et corrections !"
    },
@@ -4446,7 +4446,7 @@ index 623a2eb..5db5bed 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} est disponible maintenant ! Puisque vous êtes sur un réseau métré, nous ne l'avons pas téléchargé automatiquement."
    },
-@@ -3731,6 +4400,9 @@
+@@ -3722,6 +4391,9 @@
    "app.update-popup.download-complete": {
      "message": "Téléchargement terminé"
    },
@@ -4456,7 +4456,7 @@ index 623a2eb..5db5bed 100644
    "app.update-popup.reload": {
      "message": "Recharger pour mettre à jour"
    },
-@@ -4004,6 +4676,9 @@
+@@ -3995,6 +4667,9 @@
    "instance.action.open-folder": {
      "message": "Ouvrir le dossier"
    },
@@ -4466,7 +4466,7 @@ index 623a2eb..5db5bed 100644
    "instance.action.repair": {
      "message": "Réparer"
    },
-@@ -4034,6 +4709,12 @@
+@@ -4025,6 +4700,12 @@
    "instance.add-server.title": {
      "message": "Ajouter un serveur"
    },
@@ -4479,7 +4479,7 @@ index 623a2eb..5db5bed 100644
    "instance.edit-server.title": {
      "message": "Modifier le serveur"
    },
-@@ -4556,12 +5237,27 @@
+@@ -4523,12 +5204,27 @@
    "minecraft-account.add-account": {
      "message": "Ajouter un compte"
    },
@@ -4507,7 +4507,7 @@ index 623a2eb..5db5bed 100644
    "minecraft-account.remove-account": {
      "message": "Retirer le compte"
    },
-@@ -4571,6 +5267,18 @@
+@@ -4538,6 +5234,18 @@
    "minecraft-account.sign-in": {
      "message": "Se connecter à Minecraft"
    },
@@ -4526,7 +4526,7 @@ index 623a2eb..5db5bed 100644
    "minecraft-required.description": {
      "message": "Vous avez besoin d'un compte Microsoft qui possède Minecraft avant de jouer."
    },
-@@ -4589,6 +5297,9 @@
+@@ -4556,6 +5264,9 @@
    "minecraft-required.header": {
      "message": "Minecraft requis"
    },
@@ -4537,7 +4537,7 @@ index 623a2eb..5db5bed 100644
      "message": "Se connecter à Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/hu-HU/index.json b/apps/app-frontend/src/locales/hu-HU/index.json
-index bcc2bb8..b25b458 100644
+index 13396bd..6204736 100644
 --- a/apps/app-frontend/src/locales/hu-HU/index.json
 +++ b/apps/app-frontend/src/locales/hu-HU/index.json
 @@ -200,6 +200,66 @@
@@ -5041,7 +5041,7 @@ index bcc2bb8..b25b458 100644
    "app.modal.install-to-play.additional-context": {
      "message": "További kontextus"
    },
-@@ -1478,9 +1937,15 @@
+@@ -1475,9 +1934,15 @@
    "app.nav.add-account": {
      "message": "Fiók hozzáadása"
    },
@@ -5057,7 +5057,7 @@ index bcc2bb8..b25b458 100644
    "app.nav.home": {
      "message": "Kezdőlap"
    },
-@@ -1499,6 +1964,9 @@
+@@ -1496,6 +1961,9 @@
    "app.nav.screenshots": {
      "message": "Képernyőképek"
    },
@@ -5067,7 +5067,7 @@ index bcc2bb8..b25b458 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Bejelentkezés a Modrinthba"
    },
-@@ -1517,12 +1985,30 @@
+@@ -1514,12 +1982,30 @@
    "app.navigation.go-forward": {
      "message": "Előre"
    },
@@ -5098,7 +5098,7 @@ index bcc2bb8..b25b458 100644
    "app.news.title": {
      "message": "Hírek"
    },
-@@ -1532,6 +2018,24 @@
+@@ -1529,6 +2015,24 @@
    "app.notification.warning": {
      "message": "Figyelmeztetés"
    },
@@ -5123,7 +5123,7 @@ index bcc2bb8..b25b458 100644
    "app.project.actions.label": {
      "message": "Projektműveletek"
    },
-@@ -1580,6 +2084,9 @@
+@@ -1577,6 +2081,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Példány-műveletek"
    },
@@ -5133,7 +5133,7 @@ index bcc2bb8..b25b458 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Húzd el a legutóbbi példányok megjelenítéséhez"
    },
-@@ -3206,6 +3713,9 @@
+@@ -3197,6 +3704,9 @@
    "app.settings.tabs.resources": {
      "message": "Erőforrások"
    },
@@ -5143,7 +5143,7 @@ index bcc2bb8..b25b458 100644
    "app.settings.tabs.syncing": {
      "message": "Szinkronizálás"
    },
-@@ -3248,6 +3758,30 @@
+@@ -3239,6 +3749,30 @@
    "app.shared-instance-publish.uploading": {
      "message": "Frissítés közzététele…"
    },
@@ -5174,7 +5174,7 @@ index bcc2bb8..b25b458 100644
    "app.sidebar.playing-as": {
      "message": "Játékfiók"
    },
-@@ -3260,6 +3794,90 @@
+@@ -3251,6 +3785,90 @@
    "app.skins.apply-button": {
      "message": "Alkalmaz"
    },
@@ -5265,7 +5265,7 @@ index bcc2bb8..b25b458 100644
    "app.skins.delete-button": {
      "message": "Kinézet törlése"
    },
-@@ -3290,6 +3908,45 @@
+@@ -3281,6 +3899,45 @@
    "app.skins.edit-button": {
      "message": "Kinézet szerkesztése"
    },
@@ -5311,7 +5311,7 @@ index bcc2bb8..b25b458 100644
    "app.skins.modal.add-skin-button": {
      "message": "Kinézet hozzáadása"
    },
-@@ -3311,6 +3968,9 @@
+@@ -3302,6 +3959,9 @@
    "app.skins.modal.cape-section": {
      "message": "Köpeny"
    },
@@ -5321,7 +5321,7 @@ index bcc2bb8..b25b458 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Jelentkezz be a kinézetek mentéséhez."
    },
-@@ -3413,6 +4073,12 @@
+@@ -3404,6 +4064,12 @@
    "app.skins.sign-in.button": {
      "message": "Bejelentkezés Microsofttal"
    },
@@ -5334,7 +5334,7 @@ index bcc2bb8..b25b458 100644
    "app.skins.title": {
      "message": "Kinézetváltó"
    },
-@@ -3527,6 +4193,9 @@
+@@ -3518,6 +4184,9 @@
    "app.update-popup.body.linux": {
      "message": "A Modrinth App v{version} elérhető. A legújabb funkciókért és javításokért frissíts a csomagkezelőddel!"
    },
@@ -5344,7 +5344,7 @@ index bcc2bb8..b25b458 100644
    "app.update-popup.body.metered": {
      "message": "A Modrinth App v{version} már elérhető! Mivel korlátozott adatforgalmú hálózaton vagy, nem töltöttük le automatikusan."
    },
-@@ -3539,6 +4208,9 @@
+@@ -3530,6 +4199,9 @@
    "app.update-popup.download-complete": {
      "message": "Letöltés befejezve"
    },
@@ -5354,7 +5354,7 @@ index bcc2bb8..b25b458 100644
    "app.update-popup.reload": {
      "message": "Frissítés"
    },
-@@ -3734,6 +4406,9 @@
+@@ -3725,6 +4397,9 @@
    "instance.action.open-folder": {
      "message": "Mappa megnyitása"
    },
@@ -5364,7 +5364,7 @@ index bcc2bb8..b25b458 100644
    "instance.action.repair": {
      "message": "Javítás"
    },
-@@ -3764,6 +4439,12 @@
+@@ -3755,6 +4430,12 @@
    "instance.add-server.title": {
      "message": "Szerver hozzáadása"
    },
@@ -5377,7 +5377,7 @@ index bcc2bb8..b25b458 100644
    "instance.edit-server.title": {
      "message": "Szerver módosítása"
    },
-@@ -4235,12 +4916,27 @@
+@@ -4211,12 +4892,27 @@
    "minecraft-account.add-account": {
      "message": "Fiók hozzáadása"
    },
@@ -5405,7 +5405,7 @@ index bcc2bb8..b25b458 100644
    "minecraft-account.remove-account": {
      "message": "Fiók eltávolítása"
    },
-@@ -4250,6 +4946,18 @@
+@@ -4226,6 +4922,18 @@
    "minecraft-account.sign-in": {
      "message": "Bejelentkezés a Minecraftba"
    },
@@ -5424,7 +5424,7 @@ index bcc2bb8..b25b458 100644
    "minecraft-required.description": {
      "message": "A játék indítása és használata előtt rendelkezned kell egy Microsoft-fiókkal, amelyhez Minecraft tartozik."
    },
-@@ -4268,6 +4976,9 @@
+@@ -4244,6 +4952,9 @@
    "minecraft-required.header": {
      "message": "Minecraft szükséges"
    },
@@ -5435,7 +5435,7 @@ index bcc2bb8..b25b458 100644
      "message": "Bejelentkezés a Microsft-ba"
    },
 diff --git a/apps/app-frontend/src/locales/it-IT/index.json b/apps/app-frontend/src/locales/it-IT/index.json
-index 4b50f14..b51f0fd 100644
+index 08aaa45..4fbc48b 100644
 --- a/apps/app-frontend/src/locales/it-IT/index.json
 +++ b/apps/app-frontend/src/locales/it-IT/index.json
 @@ -200,6 +200,66 @@
@@ -5939,7 +5939,7 @@ index 4b50f14..b51f0fd 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Contesto aggiuntivo"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "Aggiungi account"
    },
@@ -5955,7 +5955,7 @@ index 4b50f14..b51f0fd 100644
    "app.nav.home": {
      "message": "Home"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "Schermate"
    },
@@ -5965,7 +5965,7 @@ index 4b50f14..b51f0fd 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Accedi a Modrinth"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "Vai avanti"
    },
@@ -5996,7 +5996,7 @@ index 4b50f14..b51f0fd 100644
    "app.news.title": {
      "message": "Notizie"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "Avviso"
    },
@@ -6021,7 +6021,7 @@ index 4b50f14..b51f0fd 100644
    "app.project.actions.label": {
      "message": "Azioni sul progetto"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Azioni sull'istanza"
    },
@@ -6031,7 +6031,7 @@ index 4b50f14..b51f0fd 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Espandi per mostrare le istanze recenti"
    },
-@@ -3413,6 +3920,9 @@
+@@ -3404,6 +3911,9 @@
    "app.settings.tabs.resources": {
      "message": "Risorse"
    },
@@ -6041,7 +6041,7 @@ index 4b50f14..b51f0fd 100644
    "app.settings.tabs.syncing": {
      "message": "Sincronizzazione"
    },
-@@ -3464,6 +3974,30 @@
+@@ -3455,6 +3965,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Istanza condivisa bloccata"
    },
@@ -6072,7 +6072,7 @@ index 4b50f14..b51f0fd 100644
    "app.sidebar.playing-as": {
      "message": "Accesso effettuato come"
    },
-@@ -3476,6 +4010,90 @@
+@@ -3467,6 +4001,90 @@
    "app.skins.apply-button": {
      "message": "Applica"
    },
@@ -6163,7 +6163,7 @@ index 4b50f14..b51f0fd 100644
    "app.skins.delete-button": {
      "message": "Elimina"
    },
-@@ -3506,6 +4124,45 @@
+@@ -3497,6 +4115,45 @@
    "app.skins.edit-button": {
      "message": "Modifica"
    },
@@ -6209,7 +6209,7 @@ index 4b50f14..b51f0fd 100644
    "app.skins.modal.add-skin-button": {
      "message": "Aggiungi"
    },
-@@ -3527,6 +4184,9 @@
+@@ -3518,6 +4175,9 @@
    "app.skins.modal.cape-section": {
      "message": "Mantello"
    },
@@ -6219,7 +6219,7 @@ index 4b50f14..b51f0fd 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Accedi per salvare le skin."
    },
-@@ -3629,6 +4289,12 @@
+@@ -3620,6 +4280,12 @@
    "app.skins.sign-in.button": {
      "message": "Accedi a Microsoft"
    },
@@ -6232,7 +6232,7 @@ index 4b50f14..b51f0fd 100644
    "app.skins.title": {
      "message": "Seleziona una skin"
    },
-@@ -3746,6 +4412,9 @@
+@@ -3737,6 +4403,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} è disponibile. Usa il tuo gestore di pacchetti per aggiornare e ricevere le novità più recenti!"
    },
@@ -6242,7 +6242,7 @@ index 4b50f14..b51f0fd 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} è ora disponibile! Poiché sei su una rete a consumo, non l'abbiamo scaricata automaticamente."
    },
-@@ -3758,6 +4427,9 @@
+@@ -3749,6 +4418,9 @@
    "app.update-popup.download-complete": {
      "message": "Download completato"
    },
@@ -6252,7 +6252,7 @@ index 4b50f14..b51f0fd 100644
    "app.update-popup.reload": {
      "message": "Riavvia"
    },
-@@ -4031,6 +4703,9 @@
+@@ -4022,6 +4694,9 @@
    "instance.action.open-folder": {
      "message": "Apri cartella"
    },
@@ -6262,7 +6262,7 @@ index 4b50f14..b51f0fd 100644
    "instance.action.repair": {
      "message": "Ripara"
    },
-@@ -4061,6 +4736,12 @@
+@@ -4052,6 +4727,12 @@
    "instance.add-server.title": {
      "message": "Aggiungi server"
    },
@@ -6275,7 +6275,7 @@ index 4b50f14..b51f0fd 100644
    "instance.edit-server.title": {
      "message": "Modifica server"
    },
-@@ -4583,12 +5264,27 @@
+@@ -4550,12 +5231,27 @@
    "minecraft-account.add-account": {
      "message": "Aggiungi account"
    },
@@ -6303,7 +6303,7 @@ index 4b50f14..b51f0fd 100644
    "minecraft-account.remove-account": {
      "message": "Rimuovi account"
    },
-@@ -4598,6 +5294,18 @@
+@@ -4565,6 +5261,18 @@
    "minecraft-account.sign-in": {
      "message": "Accedi a Minecraft"
    },
@@ -6322,7 +6322,7 @@ index 4b50f14..b51f0fd 100644
    "minecraft-required.description": {
      "message": "Devi disporre di una copia di Minecraft da un account Microsoft prima di poter giocare."
    },
-@@ -4616,6 +5324,9 @@
+@@ -4583,6 +5291,9 @@
    "minecraft-required.header": {
      "message": "Minecraft richiesto"
    },
@@ -6333,7 +6333,7 @@ index 4b50f14..b51f0fd 100644
      "message": "Accedi a Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/ja-JP/index.json b/apps/app-frontend/src/locales/ja-JP/index.json
-index ed56865..b010e1d 100644
+index 17c28d1..b420073 100644
 --- a/apps/app-frontend/src/locales/ja-JP/index.json
 +++ b/apps/app-frontend/src/locales/ja-JP/index.json
 @@ -200,6 +200,66 @@
@@ -6837,7 +6837,7 @@ index ed56865..b010e1d 100644
    "app.modal.install-to-play.additional-context": {
      "message": "追加のコンテンツ"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "アカウントを追加"
    },
@@ -6853,7 +6853,7 @@ index ed56865..b010e1d 100644
    "app.nav.home": {
      "message": "ホーム"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "スクリーンショット"
    },
@@ -6863,7 +6863,7 @@ index ed56865..b010e1d 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Modrinthへサインイン"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "進む"
    },
@@ -6894,7 +6894,7 @@ index ed56865..b010e1d 100644
    "app.news.title": {
      "message": "ニュース"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "警告"
    },
@@ -6919,7 +6919,7 @@ index ed56865..b010e1d 100644
    "app.project.actions.label": {
      "message": "プロジェクトの操作"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "インスタンスの操作"
    },
@@ -6929,7 +6929,7 @@ index ed56865..b010e1d 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "ドラッグして最近のインスタンスを表示"
    },
-@@ -3413,6 +3920,9 @@
+@@ -3404,6 +3911,9 @@
    "app.settings.tabs.resources": {
      "message": "リソース"
    },
@@ -6939,7 +6939,7 @@ index ed56865..b010e1d 100644
    "app.settings.tabs.syncing": {
      "message": "同期中"
    },
-@@ -3467,6 +3977,30 @@
+@@ -3458,6 +3968,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "共有インスタンスはロックされています"
    },
@@ -6970,7 +6970,7 @@ index ed56865..b010e1d 100644
    "app.sidebar.playing-as": {
      "message": "プレイ中のアカウント"
    },
-@@ -3479,6 +4013,90 @@
+@@ -3470,6 +4004,90 @@
    "app.skins.apply-button": {
      "message": "適用"
    },
@@ -7061,7 +7061,7 @@ index ed56865..b010e1d 100644
    "app.skins.delete-button": {
      "message": "スキンを削除"
    },
-@@ -3509,6 +4127,45 @@
+@@ -3500,6 +4118,45 @@
    "app.skins.edit-button": {
      "message": "スキンを編集"
    },
@@ -7107,7 +7107,7 @@ index ed56865..b010e1d 100644
    "app.skins.modal.add-skin-button": {
      "message": "スキンを追加"
    },
-@@ -3530,6 +4187,9 @@
+@@ -3521,6 +4178,9 @@
    "app.skins.modal.cape-section": {
      "message": "マント"
    },
@@ -7117,7 +7117,7 @@ index ed56865..b010e1d 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "スキンを保存するにはサインインしてください。"
    },
-@@ -3632,6 +4292,12 @@
+@@ -3623,6 +4283,12 @@
    "app.skins.sign-in.button": {
      "message": "Microsoftにサインイン"
    },
@@ -7130,7 +7130,7 @@ index ed56865..b010e1d 100644
    "app.skins.title": {
      "message": "スキンセレクター"
    },
-@@ -3749,6 +4415,9 @@
+@@ -3740,6 +4406,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} が利用可能です。最新の機能と修正プログラムを入手するには、パッケージマネージャーを使用して更新してください！"
    },
@@ -7140,7 +7140,7 @@ index ed56865..b010e1d 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} が利用可能になりました！お使いのネットワークが従量制のため、自動ダウンロードは行っておりません。"
    },
-@@ -3761,6 +4430,9 @@
+@@ -3752,6 +4421,9 @@
    "app.update-popup.download-complete": {
      "message": "ダウンロード完了"
    },
@@ -7150,7 +7150,7 @@ index ed56865..b010e1d 100644
    "app.update-popup.reload": {
      "message": "再読み込みして更新"
    },
-@@ -4034,6 +4706,9 @@
+@@ -4025,6 +4697,9 @@
    "instance.action.open-folder": {
      "message": "フォルダーを開く"
    },
@@ -7160,7 +7160,7 @@ index ed56865..b010e1d 100644
    "instance.action.repair": {
      "message": "修復"
    },
-@@ -4064,6 +4739,12 @@
+@@ -4055,6 +4730,12 @@
    "instance.add-server.title": {
      "message": "サーバーの追加"
    },
@@ -7173,7 +7173,7 @@ index ed56865..b010e1d 100644
    "instance.edit-server.title": {
      "message": "サーバーを編集する"
    },
-@@ -4586,12 +5267,27 @@
+@@ -4553,12 +5234,27 @@
    "minecraft-account.add-account": {
      "message": "アカウントを追加"
    },
@@ -7201,7 +7201,7 @@ index ed56865..b010e1d 100644
    "minecraft-account.remove-account": {
      "message": "アカウントを一覧から削除"
    },
-@@ -4601,6 +5297,18 @@
+@@ -4568,6 +5264,18 @@
    "minecraft-account.sign-in": {
      "message": "Minecraftにサインイン"
    },
@@ -7220,7 +7220,7 @@ index ed56865..b010e1d 100644
    "minecraft-required.description": {
      "message": "Minecraftを起動してプレイするには、Minecraftを所有しているMicrosoftアカウントが必要です。"
    },
-@@ -4619,6 +5327,9 @@
+@@ -4586,6 +5294,9 @@
    "minecraft-required.header": {
      "message": "Minecraftが必要です"
    },
@@ -7231,7 +7231,7 @@ index ed56865..b010e1d 100644
      "message": "Microsoftにサインイン"
    },
 diff --git a/apps/app-frontend/src/locales/nl-NL/index.json b/apps/app-frontend/src/locales/nl-NL/index.json
-index 6024502..261796e 100644
+index ad1e798..a28e2f2 100644
 --- a/apps/app-frontend/src/locales/nl-NL/index.json
 +++ b/apps/app-frontend/src/locales/nl-NL/index.json
 @@ -200,6 +200,66 @@
@@ -7735,7 +7735,7 @@ index 6024502..261796e 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Aanvullende context"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "Account toevoegen"
    },
@@ -7751,7 +7751,7 @@ index 6024502..261796e 100644
    "app.nav.home": {
      "message": "Start"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "Schermafbeeldingen"
    },
@@ -7761,7 +7761,7 @@ index 6024502..261796e 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Log in bij Modrinth"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "Volgende"
    },
@@ -7792,7 +7792,7 @@ index 6024502..261796e 100644
    "app.news.title": {
      "message": "Nieuws"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "Waarschuwing"
    },
@@ -7817,7 +7817,7 @@ index 6024502..261796e 100644
    "app.project.actions.label": {
      "message": "Projectacties"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Instellingen voor instantie"
    },
@@ -7827,7 +7827,7 @@ index 6024502..261796e 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Sleep om recente instanties weer te geven"
    },
-@@ -3380,6 +3887,9 @@
+@@ -3371,6 +3878,9 @@
    "app.settings.tabs.resources": {
      "message": "Bronnen"
    },
@@ -7837,7 +7837,7 @@ index 6024502..261796e 100644
    "app.settings.tabs.syncing": {
      "message": "Syncen"
    },
-@@ -3428,6 +3938,30 @@
+@@ -3419,6 +3929,30 @@
    "app.shared-instance.lock-notice.reason": {
      "message": "Reden"
    },
@@ -7868,7 +7868,7 @@ index 6024502..261796e 100644
    "app.sidebar.playing-as": {
      "message": "Spelen als"
    },
-@@ -3440,6 +3974,90 @@
+@@ -3431,6 +3965,90 @@
    "app.skins.apply-button": {
      "message": "Toepassen"
    },
@@ -7959,7 +7959,7 @@ index 6024502..261796e 100644
    "app.skins.delete-button": {
      "message": "Skin verwijderen"
    },
-@@ -3470,6 +4088,45 @@
+@@ -3461,6 +4079,45 @@
    "app.skins.edit-button": {
      "message": "Skin aanpassen"
    },
@@ -8005,7 +8005,7 @@ index 6024502..261796e 100644
    "app.skins.modal.add-skin-button": {
      "message": "Skin toevoegen"
    },
-@@ -3491,6 +4148,9 @@
+@@ -3482,6 +4139,9 @@
    "app.skins.modal.cape-section": {
      "message": "Cape"
    },
@@ -8015,7 +8015,7 @@ index 6024502..261796e 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Log in om skins toe te passen."
    },
-@@ -3593,6 +4253,12 @@
+@@ -3584,6 +4244,12 @@
    "app.skins.sign-in.button": {
      "message": "Aanmelden bij Microsoft"
    },
@@ -8028,7 +8028,7 @@ index 6024502..261796e 100644
    "app.skins.title": {
      "message": "Skinkiezer"
    },
-@@ -3707,6 +4373,9 @@
+@@ -3698,6 +4364,9 @@
    "app.update-popup.body.linux": {
      "message": "De Modrinth-app v{version} is beschikbaar. Gebruik je pakketbeheerder om bij te werken en zo de nieuwste functies en verbeteringen te krijgen!"
    },
@@ -8038,7 +8038,7 @@ index 6024502..261796e 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} is nu beschikbaar! Omdat je nu op een netwerk met datalimiet zit, is de download niet automatisch gestart."
    },
-@@ -3719,6 +4388,9 @@
+@@ -3710,6 +4379,9 @@
    "app.update-popup.download-complete": {
      "message": "Downloaden voltooid"
    },
@@ -8048,7 +8048,7 @@ index 6024502..261796e 100644
    "app.update-popup.reload": {
      "message": "Herladen om te updaten"
    },
-@@ -3938,6 +4610,9 @@
+@@ -3929,6 +4601,9 @@
    "instance.action.open-folder": {
      "message": "Map openen"
    },
@@ -8058,7 +8058,7 @@ index 6024502..261796e 100644
    "instance.action.repair": {
      "message": "Herstellen"
    },
-@@ -3968,6 +4643,12 @@
+@@ -3959,6 +4634,12 @@
    "instance.add-server.title": {
      "message": "Voeg een server toe"
    },
@@ -8071,7 +8071,7 @@ index 6024502..261796e 100644
    "instance.edit-server.title": {
      "message": "Server bewerken"
    },
-@@ -4460,12 +5141,27 @@
+@@ -4433,12 +5114,27 @@
    "minecraft-account.add-account": {
      "message": "Voeg account toe"
    },
@@ -8099,7 +8099,7 @@ index 6024502..261796e 100644
    "minecraft-account.remove-account": {
      "message": "Verwijder account"
    },
-@@ -4475,6 +5171,18 @@
+@@ -4448,6 +5144,18 @@
    "minecraft-account.sign-in": {
      "message": "Meld je aan bij Minecraft"
    },
@@ -8118,7 +8118,7 @@ index 6024502..261796e 100644
    "minecraft-required.description": {
      "message": "Je hebt een Microsoft-account nodig waarop Minecraft is geregistreerd voordat je het spel kunt starten en spelen."
    },
-@@ -4493,6 +5201,9 @@
+@@ -4466,6 +5174,9 @@
    "minecraft-required.header": {
      "message": "Minecraft vereist"
    },
@@ -8129,7 +8129,7 @@ index 6024502..261796e 100644
      "message": "Aanmelden bij Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/pl-PL/index.json b/apps/app-frontend/src/locales/pl-PL/index.json
-index 0cd06f1..095dd0e 100644
+index 8e240da..8195069 100644
 --- a/apps/app-frontend/src/locales/pl-PL/index.json
 +++ b/apps/app-frontend/src/locales/pl-PL/index.json
 @@ -200,6 +200,66 @@
@@ -8633,7 +8633,7 @@ index 0cd06f1..095dd0e 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Dodatkowy kontekst"
    },
-@@ -1547,9 +2006,15 @@
+@@ -1544,9 +2003,15 @@
    "app.nav.add-account": {
      "message": "Dodaj konto"
    },
@@ -8649,7 +8649,7 @@ index 0cd06f1..095dd0e 100644
    "app.nav.home": {
      "message": "Strona główna"
    },
-@@ -1568,6 +2033,9 @@
+@@ -1565,6 +2030,9 @@
    "app.nav.screenshots": {
      "message": "Zrzuty ekranu"
    },
@@ -8659,7 +8659,7 @@ index 0cd06f1..095dd0e 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Zaloguj się do Modrinth"
    },
-@@ -1586,12 +2054,30 @@
+@@ -1583,12 +2051,30 @@
    "app.navigation.go-forward": {
      "message": "Przejdź dalej"
    },
@@ -8690,7 +8690,7 @@ index 0cd06f1..095dd0e 100644
    "app.news.title": {
      "message": "Aktualności"
    },
-@@ -1601,6 +2087,24 @@
+@@ -1598,6 +2084,24 @@
    "app.notification.warning": {
      "message": "Ostrzeżenie"
    },
@@ -8715,7 +8715,7 @@ index 0cd06f1..095dd0e 100644
    "app.project.actions.label": {
      "message": "Akcje projektu"
    },
-@@ -1649,6 +2153,9 @@
+@@ -1646,6 +2150,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Opcje instancji"
    },
@@ -8725,7 +8725,7 @@ index 0cd06f1..095dd0e 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Przeciągnij, aby wyświetlić ostatnie instancje"
    },
-@@ -3401,6 +3908,9 @@
+@@ -3392,6 +3899,9 @@
    "app.settings.tabs.resources": {
      "message": "Zasoby"
    },
@@ -8735,7 +8735,7 @@ index 0cd06f1..095dd0e 100644
    "app.settings.tabs.syncing": {
      "message": "Synchronizacja"
    },
-@@ -3455,6 +3965,30 @@
+@@ -3446,6 +3956,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Zablokowana zawartość udostępnianej instancji"
    },
@@ -8766,7 +8766,7 @@ index 0cd06f1..095dd0e 100644
    "app.sidebar.playing-as": {
      "message": "Graj jako"
    },
-@@ -3467,6 +4001,90 @@
+@@ -3458,6 +3992,90 @@
    "app.skins.apply-button": {
      "message": "Zastosuj"
    },
@@ -8857,7 +8857,7 @@ index 0cd06f1..095dd0e 100644
    "app.skins.delete-button": {
      "message": "Usuń skórkę"
    },
-@@ -3497,6 +4115,45 @@
+@@ -3488,6 +4106,45 @@
    "app.skins.edit-button": {
      "message": "Edytuj skórkę"
    },
@@ -8903,7 +8903,7 @@ index 0cd06f1..095dd0e 100644
    "app.skins.modal.add-skin-button": {
      "message": "Dodaj skórkę"
    },
-@@ -3518,6 +4175,9 @@
+@@ -3509,6 +4166,9 @@
    "app.skins.modal.cape-section": {
      "message": "Peleryny"
    },
@@ -8913,7 +8913,7 @@ index 0cd06f1..095dd0e 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Zaloguj się, by móc zapisać skórki."
    },
-@@ -3620,6 +4280,12 @@
+@@ -3611,6 +4271,12 @@
    "app.skins.sign-in.button": {
      "message": "Zaloguj się do Microsoft"
    },
@@ -8926,7 +8926,7 @@ index 0cd06f1..095dd0e 100644
    "app.skins.title": {
      "message": "Wybór skórki"
    },
-@@ -3737,6 +4403,9 @@
+@@ -3728,6 +4394,9 @@
    "app.update-popup.body.linux": {
      "message": "Wersja Modrinth App v{version} jest dostępna. Pobierz aktualizację poprzez menedżer pakietów, by uzyskać najnowsze funkcje i poprawki!"
    },
@@ -8936,7 +8936,7 @@ index 0cd06f1..095dd0e 100644
    "app.update-popup.body.metered": {
      "message": "Wersja Modrinth App v{version} jest dostępna! Skoro korzystasz z sieci taryfowej, nie pobraliśmy jej automatycznie."
    },
-@@ -3749,6 +4418,9 @@
+@@ -3740,6 +4409,9 @@
    "app.update-popup.download-complete": {
      "message": "Pobieranie ukończone"
    },
@@ -8946,7 +8946,7 @@ index 0cd06f1..095dd0e 100644
    "app.update-popup.reload": {
      "message": "Załaduj ponownie, by zaktualizować"
    },
-@@ -4022,6 +4694,9 @@
+@@ -4013,6 +4685,9 @@
    "instance.action.open-folder": {
      "message": "Otwórz folder"
    },
@@ -8956,7 +8956,7 @@ index 0cd06f1..095dd0e 100644
    "instance.action.repair": {
      "message": "Napraw"
    },
-@@ -4052,6 +4727,12 @@
+@@ -4043,6 +4718,12 @@
    "instance.add-server.title": {
      "message": "Dodaj serwer"
    },
@@ -8969,7 +8969,7 @@ index 0cd06f1..095dd0e 100644
    "instance.edit-server.title": {
      "message": "Edytuj serwer"
    },
-@@ -4574,12 +5255,27 @@
+@@ -4541,12 +5222,27 @@
    "minecraft-account.add-account": {
      "message": "Dodaj konto"
    },
@@ -8997,7 +8997,7 @@ index 0cd06f1..095dd0e 100644
    "minecraft-account.remove-account": {
      "message": "Usuń konto"
    },
-@@ -4589,6 +5285,18 @@
+@@ -4556,6 +5252,18 @@
    "minecraft-account.sign-in": {
      "message": "Zaloguj się do Minecraft"
    },
@@ -9016,7 +9016,7 @@ index 0cd06f1..095dd0e 100644
    "minecraft-required.description": {
      "message": "Potrzebujesz konto Microsoft, które posiada Minecraft, zanim będziesz mógł włączyć i zacząć grać."
    },
-@@ -4607,6 +5315,9 @@
+@@ -4574,6 +5282,9 @@
    "minecraft-required.header": {
      "message": "Minecraft wymagany"
    },
@@ -9027,7 +9027,7 @@ index 0cd06f1..095dd0e 100644
      "message": "Zaloguj się do Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/pt-BR/index.json b/apps/app-frontend/src/locales/pt-BR/index.json
-index c03bd2e..018f17f 100644
+index 4830e99..8d47d6c 100644
 --- a/apps/app-frontend/src/locales/pt-BR/index.json
 +++ b/apps/app-frontend/src/locales/pt-BR/index.json
 @@ -200,6 +200,66 @@
@@ -9531,7 +9531,7 @@ index c03bd2e..018f17f 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Contexto adicional"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "Adicionar conta"
    },
@@ -9547,7 +9547,7 @@ index c03bd2e..018f17f 100644
    "app.nav.home": {
      "message": "Início"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "Capturas de tela"
    },
@@ -9557,7 +9557,7 @@ index c03bd2e..018f17f 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Conecte-se ao Modrinth"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "Avançar"
    },
@@ -9588,7 +9588,7 @@ index c03bd2e..018f17f 100644
    "app.news.title": {
      "message": "Notícias"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "Aviso"
    },
@@ -9613,7 +9613,7 @@ index c03bd2e..018f17f 100644
    "app.project.actions.label": {
      "message": "Ações do projeto"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Ações de instância"
    },
@@ -9623,7 +9623,7 @@ index c03bd2e..018f17f 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Arraste para exibir instâncias recentes"
    },
-@@ -3413,6 +3920,9 @@
+@@ -3404,6 +3911,9 @@
    "app.settings.tabs.resources": {
      "message": "Recursos"
    },
@@ -9633,7 +9633,7 @@ index c03bd2e..018f17f 100644
    "app.settings.tabs.syncing": {
      "message": "Sincronização"
    },
-@@ -3467,6 +3977,30 @@
+@@ -3458,6 +3968,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Instância compartilhada bloqueada"
    },
@@ -9664,7 +9664,7 @@ index c03bd2e..018f17f 100644
    "app.sidebar.playing-as": {
      "message": "Jogando como"
    },
-@@ -3479,6 +4013,90 @@
+@@ -3470,6 +4004,90 @@
    "app.skins.apply-button": {
      "message": "Aplicar"
    },
@@ -9755,7 +9755,7 @@ index c03bd2e..018f17f 100644
    "app.skins.delete-button": {
      "message": "Excluir skin"
    },
-@@ -3509,6 +4127,45 @@
+@@ -3500,6 +4118,45 @@
    "app.skins.edit-button": {
      "message": "Editar skin"
    },
@@ -9801,7 +9801,7 @@ index c03bd2e..018f17f 100644
    "app.skins.modal.add-skin-button": {
      "message": "Adicionar skin"
    },
-@@ -3530,6 +4187,9 @@
+@@ -3521,6 +4178,9 @@
    "app.skins.modal.cape-section": {
      "message": "Capas"
    },
@@ -9811,7 +9811,7 @@ index c03bd2e..018f17f 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Conecte-se para salvar skins."
    },
-@@ -3632,6 +4292,12 @@
+@@ -3623,6 +4283,12 @@
    "app.skins.sign-in.button": {
      "message": "Conecte-se à Microsoft"
    },
@@ -9824,7 +9824,7 @@ index c03bd2e..018f17f 100644
    "app.skins.title": {
      "message": "Seletor de skins"
    },
-@@ -3749,6 +4415,9 @@
+@@ -3740,6 +4406,9 @@
    "app.update-popup.body.linux": {
      "message": "O Modrinth App v{version} está disponível. Use o gerenciador de pacotes para atualizar para obter novos recursos e correções!"
    },
@@ -9834,7 +9834,7 @@ index c03bd2e..018f17f 100644
    "app.update-popup.body.metered": {
      "message": "O Modrinth App v{version} já está disponível! Já que sua rede é limitada, não a instalamos automaticamente."
    },
-@@ -3761,6 +4430,9 @@
+@@ -3752,6 +4421,9 @@
    "app.update-popup.download-complete": {
      "message": "Instalação concluída"
    },
@@ -9844,7 +9844,7 @@ index c03bd2e..018f17f 100644
    "app.update-popup.reload": {
      "message": "Recarregar para atualizar"
    },
-@@ -4034,6 +4706,9 @@
+@@ -4025,6 +4697,9 @@
    "instance.action.open-folder": {
      "message": "Abrir pasta"
    },
@@ -9854,7 +9854,7 @@ index c03bd2e..018f17f 100644
    "instance.action.repair": {
      "message": "Reparar"
    },
-@@ -4064,6 +4739,12 @@
+@@ -4055,6 +4730,12 @@
    "instance.add-server.title": {
      "message": "Adicionar um servidor"
    },
@@ -9867,7 +9867,7 @@ index c03bd2e..018f17f 100644
    "instance.edit-server.title": {
      "message": "Editar servidor"
    },
-@@ -4586,12 +5267,27 @@
+@@ -4553,12 +5234,27 @@
    "minecraft-account.add-account": {
      "message": "Adicionar conta"
    },
@@ -9895,7 +9895,7 @@ index c03bd2e..018f17f 100644
    "minecraft-account.remove-account": {
      "message": "Remover conta"
    },
-@@ -4601,6 +5297,18 @@
+@@ -4568,6 +5264,18 @@
    "minecraft-account.sign-in": {
      "message": "Conecte-se no Minecraft"
    },
@@ -9914,7 +9914,7 @@ index c03bd2e..018f17f 100644
    "minecraft-required.description": {
      "message": "Você precisa de uma conta Microsoft que possui o Minecraft antes de iniciar e jogar."
    },
-@@ -4619,6 +5327,9 @@
+@@ -4586,6 +5294,9 @@
    "minecraft-required.header": {
      "message": "Minecraft necessário"
    },
@@ -9925,7 +9925,7 @@ index c03bd2e..018f17f 100644
      "message": "Entrar na Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/ru-RU/index.json b/apps/app-frontend/src/locales/ru-RU/index.json
-index 278f01b..acd5b7e 100644
+index f8751b5..9c94f48 100644
 --- a/apps/app-frontend/src/locales/ru-RU/index.json
 +++ b/apps/app-frontend/src/locales/ru-RU/index.json
 @@ -200,6 +200,66 @@
@@ -10429,7 +10429,7 @@ index 278f01b..acd5b7e 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Подробности"
    },
-@@ -1547,9 +2006,15 @@
+@@ -1544,9 +2003,15 @@
    "app.nav.add-account": {
      "message": "Добавить аккаунт"
    },
@@ -10445,7 +10445,7 @@ index 278f01b..acd5b7e 100644
    "app.nav.home": {
      "message": "Главная"
    },
-@@ -1568,6 +2033,9 @@
+@@ -1565,6 +2030,9 @@
    "app.nav.screenshots": {
      "message": "Скриншоты"
    },
@@ -10455,7 +10455,7 @@ index 278f01b..acd5b7e 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Вход в Modrinth"
    },
-@@ -1586,12 +2054,30 @@
+@@ -1583,12 +2051,30 @@
    "app.navigation.go-forward": {
      "message": "Вперёд"
    },
@@ -10486,7 +10486,7 @@ index 278f01b..acd5b7e 100644
    "app.news.title": {
      "message": "Новости"
    },
-@@ -1601,6 +2087,24 @@
+@@ -1598,6 +2084,24 @@
    "app.notification.warning": {
      "message": "Внимание"
    },
@@ -10511,7 +10511,7 @@ index 278f01b..acd5b7e 100644
    "app.project.actions.label": {
      "message": "Действия с проектом"
    },
-@@ -1649,6 +2153,9 @@
+@@ -1646,6 +2150,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Действия со сборкой"
    },
@@ -10521,7 +10521,7 @@ index 278f01b..acd5b7e 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Потяните для показа недавних сборок"
    },
-@@ -3398,6 +3905,9 @@
+@@ -3389,6 +3896,9 @@
    "app.settings.tabs.resources": {
      "message": "Ресурсы"
    },
@@ -10531,7 +10531,7 @@ index 278f01b..acd5b7e 100644
    "app.settings.tabs.syncing": {
      "message": "Синхронизация"
    },
-@@ -3452,6 +3962,30 @@
+@@ -3443,6 +3953,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Совместная сборка заблокирована"
    },
@@ -10562,7 +10562,7 @@ index 278f01b..acd5b7e 100644
    "app.sidebar.playing-as": {
      "message": "Сейчас играет"
    },
-@@ -3464,6 +3998,90 @@
+@@ -3455,6 +3989,90 @@
    "app.skins.apply-button": {
      "message": "Применить"
    },
@@ -10653,7 +10653,7 @@ index 278f01b..acd5b7e 100644
    "app.skins.delete-button": {
      "message": "Удалить скин"
    },
-@@ -3494,6 +4112,45 @@
+@@ -3485,6 +4103,45 @@
    "app.skins.edit-button": {
      "message": "Изменить скин"
    },
@@ -10699,7 +10699,7 @@ index 278f01b..acd5b7e 100644
    "app.skins.modal.add-skin-button": {
      "message": "Добавить скин"
    },
-@@ -3515,6 +4172,9 @@
+@@ -3506,6 +4163,9 @@
    "app.skins.modal.cape-section": {
      "message": "Плащ"
    },
@@ -10709,7 +10709,7 @@ index 278f01b..acd5b7e 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Войдите, чтобы сохранять скины."
    },
-@@ -3617,6 +4277,12 @@
+@@ -3608,6 +4268,12 @@
    "app.skins.sign-in.button": {
      "message": "Войти в Microsoft"
    },
@@ -10722,7 +10722,7 @@ index 278f01b..acd5b7e 100644
    "app.skins.title": {
      "message": "Выбор скина"
    },
-@@ -3734,6 +4400,9 @@
+@@ -3725,6 +4391,9 @@
    "app.update-popup.body.linux": {
      "message": "Доступна версия Modrinth App {version}. Обновите приложение через менеджер пакетов, чтобы получить последние улучшения и исправления!"
    },
@@ -10732,7 +10732,7 @@ index 278f01b..acd5b7e 100644
    "app.update-popup.body.metered": {
      "message": "Версия Modrinth App {version} доступна для скачивания! Используется сеть с лимитным тарифным планом, поэтому скачивание не началось автоматически."
    },
-@@ -3746,6 +4415,9 @@
+@@ -3737,6 +4406,9 @@
    "app.update-popup.download-complete": {
      "message": "Скачивание завершено"
    },
@@ -10742,7 +10742,7 @@ index 278f01b..acd5b7e 100644
    "app.update-popup.reload": {
      "message": "Перезапустить"
    },
-@@ -4019,6 +4691,9 @@
+@@ -4010,6 +4682,9 @@
    "instance.action.open-folder": {
      "message": "Открыть папку"
    },
@@ -10752,7 +10752,7 @@ index 278f01b..acd5b7e 100644
    "instance.action.repair": {
      "message": "Исправить"
    },
-@@ -4049,6 +4724,12 @@
+@@ -4040,6 +4715,12 @@
    "instance.add-server.title": {
      "message": "Добавление сервера"
    },
@@ -10765,7 +10765,7 @@ index 278f01b..acd5b7e 100644
    "instance.edit-server.title": {
      "message": "Настройка сервера"
    },
-@@ -4568,12 +5249,27 @@
+@@ -4535,12 +5216,27 @@
    "minecraft-account.add-account": {
      "message": "Добавить аккаунт"
    },
@@ -10793,7 +10793,7 @@ index 278f01b..acd5b7e 100644
    "minecraft-account.remove-account": {
      "message": "Удалить аккаунт"
    },
-@@ -4583,6 +5279,18 @@
+@@ -4550,6 +5246,18 @@
    "minecraft-account.sign-in": {
      "message": "Войти в Minecraft"
    },
@@ -10812,7 +10812,7 @@ index 278f01b..acd5b7e 100644
    "minecraft-required.description": {
      "message": "Для запуска и игры требуется аккаунт Microsoft с приобретённым Minecraft."
    },
-@@ -4601,6 +5309,9 @@
+@@ -4568,6 +5276,9 @@
    "minecraft-required.header": {
      "message": "Требуется Minecraft"
    },
@@ -10823,7 +10823,7 @@ index 278f01b..acd5b7e 100644
      "message": "Войти в Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/sv-SE/index.json b/apps/app-frontend/src/locales/sv-SE/index.json
-index 994e7ec..7bb30a6 100644
+index ab89e77..419a592 100644
 --- a/apps/app-frontend/src/locales/sv-SE/index.json
 +++ b/apps/app-frontend/src/locales/sv-SE/index.json
 @@ -200,6 +200,66 @@
@@ -11327,7 +11327,7 @@ index 994e7ec..7bb30a6 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Ytterligare sammanhang"
    },
-@@ -1508,9 +1967,15 @@
+@@ -1505,9 +1964,15 @@
    "app.nav.add-account": {
      "message": "Lägg till konto"
    },
@@ -11343,7 +11343,7 @@ index 994e7ec..7bb30a6 100644
    "app.nav.home": {
      "message": "Hem"
    },
-@@ -1529,6 +1994,9 @@
+@@ -1526,6 +1991,9 @@
    "app.nav.screenshots": {
      "message": "Skärmdumpar"
    },
@@ -11353,7 +11353,7 @@ index 994e7ec..7bb30a6 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Logga in på Modrinth"
    },
-@@ -1547,12 +2015,30 @@
+@@ -1544,12 +2012,30 @@
    "app.navigation.go-forward": {
      "message": "Gå framåt"
    },
@@ -11384,7 +11384,7 @@ index 994e7ec..7bb30a6 100644
    "app.news.title": {
      "message": "Nyheter"
    },
-@@ -1562,6 +2048,24 @@
+@@ -1559,6 +2045,24 @@
    "app.notification.warning": {
      "message": "Varning"
    },
@@ -11409,7 +11409,7 @@ index 994e7ec..7bb30a6 100644
    "app.project.actions.label": {
      "message": "Projektåtgärder"
    },
-@@ -1610,6 +2114,9 @@
+@@ -1607,6 +2111,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Instansåtgärder"
    },
@@ -11419,7 +11419,7 @@ index 994e7ec..7bb30a6 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Dra för att visa de senaste instanserna"
    },
-@@ -3083,6 +3590,9 @@
+@@ -3077,6 +3584,9 @@
    "app.settings.tabs.resources": {
      "message": "Resurser"
    },
@@ -11429,7 +11429,7 @@ index 994e7ec..7bb30a6 100644
    "app.settings.tabs.syncing": {
      "message": "Synkronisering"
    },
-@@ -3128,6 +3638,30 @@
+@@ -3122,6 +3632,30 @@
    "app.shared-instance.lock-notice.reason": {
      "message": "Anledning"
    },
@@ -11460,7 +11460,7 @@ index 994e7ec..7bb30a6 100644
    "app.sidebar.playing-as": {
      "message": "Spelar som"
    },
-@@ -3140,6 +3674,90 @@
+@@ -3134,6 +3668,90 @@
    "app.skins.apply-button": {
      "message": "Tillämpa"
    },
@@ -11551,7 +11551,7 @@ index 994e7ec..7bb30a6 100644
    "app.skins.delete-button": {
      "message": "Ta bort utseende"
    },
-@@ -3170,6 +3788,45 @@
+@@ -3164,6 +3782,45 @@
    "app.skins.edit-button": {
      "message": "Ändra utseende"
    },
@@ -11597,7 +11597,7 @@ index 994e7ec..7bb30a6 100644
    "app.skins.modal.add-skin-button": {
      "message": "Lägg till utseende"
    },
-@@ -3191,6 +3848,9 @@
+@@ -3185,6 +3842,9 @@
    "app.skins.modal.cape-section": {
      "message": "Mantel"
    },
@@ -11607,7 +11607,7 @@ index 994e7ec..7bb30a6 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Logga in för att spara utseenden."
    },
-@@ -3284,6 +3944,12 @@
+@@ -3278,6 +3938,12 @@
    "app.skins.sign-in.button": {
      "message": "Logga in på Microsoft"
    },
@@ -11620,7 +11620,7 @@ index 994e7ec..7bb30a6 100644
    "app.skins.title": {
      "message": "Byt utseende"
    },
-@@ -3374,6 +4040,9 @@
+@@ -3368,6 +4034,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} är tillgänglig. Använd din pakethanterare för att uppdatera och få tillgång till de senaste funktionerna och buggfixarna!"
    },
@@ -11630,7 +11630,7 @@ index 994e7ec..7bb30a6 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} är nu tillgänglig! Eftersom du använder ett nätverk med datatrafikbegränsningar har vi inte laddat ner det automatiskt."
    },
-@@ -3386,6 +4055,9 @@
+@@ -3380,6 +4049,9 @@
    "app.update-popup.download-complete": {
      "message": "Nedladdning slutförd"
    },
@@ -11640,7 +11640,7 @@ index 994e7ec..7bb30a6 100644
    "app.update-popup.reload": {
      "message": "Ladda om för att uppdatera"
    },
-@@ -3575,6 +4247,9 @@
+@@ -3569,6 +4241,9 @@
    "instance.action.open-folder": {
      "message": "Öppna mapp"
    },
@@ -11650,7 +11650,7 @@ index 994e7ec..7bb30a6 100644
    "instance.action.repair": {
      "message": "Reparera"
    },
-@@ -3605,6 +4280,12 @@
+@@ -3599,6 +4274,12 @@
    "instance.add-server.title": {
      "message": "Lägg till en server"
    },
@@ -11663,7 +11663,7 @@ index 994e7ec..7bb30a6 100644
    "instance.edit-server.title": {
      "message": "Redigera server"
    },
-@@ -4016,12 +4697,27 @@
+@@ -4007,12 +4688,27 @@
    "minecraft-account.add-account": {
      "message": "Lägg till konto"
    },
@@ -11691,7 +11691,7 @@ index 994e7ec..7bb30a6 100644
    "minecraft-account.remove-account": {
      "message": "Ta bort konto"
    },
-@@ -4031,6 +4727,18 @@
+@@ -4022,6 +4718,18 @@
    "minecraft-account.sign-in": {
      "message": "Logga in till Minecraft"
    },
@@ -11710,7 +11710,7 @@ index 994e7ec..7bb30a6 100644
    "minecraft-required.description": {
      "message": "Du behöver ett Microsoft-konto som äger Minecraft innan du kan köra och spela."
    },
-@@ -4049,6 +4757,9 @@
+@@ -4040,6 +4748,9 @@
    "minecraft-required.header": {
      "message": "Minecraft krävs"
    },
@@ -11721,7 +11721,7 @@ index 994e7ec..7bb30a6 100644
      "message": "Logga in på Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/tr-TR/index.json b/apps/app-frontend/src/locales/tr-TR/index.json
-index bd3570b..0f5aa2d 100644
+index 20a4a75..2c41794 100644
 --- a/apps/app-frontend/src/locales/tr-TR/index.json
 +++ b/apps/app-frontend/src/locales/tr-TR/index.json
 @@ -197,6 +197,66 @@
@@ -12225,7 +12225,7 @@ index bd3570b..0f5aa2d 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Ek bağlam"
    },
-@@ -1550,9 +2009,15 @@
+@@ -1547,9 +2006,15 @@
    "app.nav.add-account": {
      "message": "Hesap ekle"
    },
@@ -12241,7 +12241,7 @@ index bd3570b..0f5aa2d 100644
    "app.nav.home": {
      "message": "Ana Sayfa"
    },
-@@ -1571,6 +2036,9 @@
+@@ -1568,6 +2033,9 @@
    "app.nav.screenshots": {
      "message": "Ekran görüntüleri"
    },
@@ -12251,7 +12251,7 @@ index bd3570b..0f5aa2d 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Modrinth'e giriş yapın"
    },
-@@ -1589,12 +2057,30 @@
+@@ -1586,12 +2054,30 @@
    "app.navigation.go-forward": {
      "message": "İleri git"
    },
@@ -12282,7 +12282,7 @@ index bd3570b..0f5aa2d 100644
    "app.news.title": {
      "message": "Haberler"
    },
-@@ -1604,6 +2090,24 @@
+@@ -1601,6 +2087,24 @@
    "app.notification.warning": {
      "message": "Uyarı"
    },
@@ -12307,7 +12307,7 @@ index bd3570b..0f5aa2d 100644
    "app.project.actions.label": {
      "message": "Proje eylemleri"
    },
-@@ -1652,6 +2156,9 @@
+@@ -1649,6 +2153,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Kurulum eylemleri"
    },
@@ -12317,7 +12317,7 @@ index bd3570b..0f5aa2d 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Güncel örnekleri görmek için sürükle"
    },
-@@ -2987,6 +3494,33 @@
+@@ -2984,6 +3491,33 @@
    "app.settings.tabs.privacy": {
      "message": "Gizlilik"
    },
@@ -12351,7 +12351,7 @@ index bd3570b..0f5aa2d 100644
    "app.sidebar.playing-as": {
      "message": "Şu olarak oynuyor"
    },
-@@ -2999,6 +3533,90 @@
+@@ -2996,6 +3530,90 @@
    "app.skins.apply-button": {
      "message": "Uygula"
    },
@@ -12442,7 +12442,7 @@ index bd3570b..0f5aa2d 100644
    "app.skins.delete-button": {
      "message": "Dış görünümü sil"
    },
-@@ -3029,6 +3647,45 @@
+@@ -3026,6 +3644,45 @@
    "app.skins.edit-button": {
      "message": "Dış görünümü düzenle"
    },
@@ -12488,7 +12488,7 @@ index bd3570b..0f5aa2d 100644
    "app.skins.modal.add-skin-button": {
      "message": "Dış görünüm ekle"
    },
-@@ -3050,6 +3707,9 @@
+@@ -3047,6 +3704,9 @@
    "app.skins.modal.cape-section": {
      "message": "Pelerin"
    },
@@ -12498,7 +12498,7 @@ index bd3570b..0f5aa2d 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Dış görünüşünü kaydetmek için giriş yap."
    },
-@@ -3143,6 +3803,12 @@
+@@ -3140,6 +3800,12 @@
    "app.skins.sign-in.button": {
      "message": "Microsoft'a giriş yap"
    },
@@ -12511,7 +12511,7 @@ index bd3570b..0f5aa2d 100644
    "app.skins.title": {
      "message": "Dış görünüm seçici"
    },
-@@ -3173,6 +3839,9 @@
+@@ -3170,6 +3836,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} yayımlandı. En yeni özellikler ve hata düzeltmeleri için paket yöneticin üzerinden güncelle!"
    },
@@ -12521,7 +12521,7 @@ index bd3570b..0f5aa2d 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} mevcut! Kısıtlı bağlantıda olduğunuzdan otomatik olarak indirmedik."
    },
-@@ -3185,6 +3854,9 @@
+@@ -3182,6 +3851,9 @@
    "app.update-popup.download-complete": {
      "message": "İndirme tamamlandı"
    },
@@ -12531,7 +12531,7 @@ index bd3570b..0f5aa2d 100644
    "app.update-popup.reload": {
      "message": "Güncellemek için yeniden yükle"
    },
-@@ -3380,6 +4052,9 @@
+@@ -3377,6 +4049,9 @@
    "instance.action.open-folder": {
      "message": "Klasörü aç"
    },
@@ -12541,7 +12541,7 @@ index bd3570b..0f5aa2d 100644
    "instance.action.repair": {
      "message": "Onar"
    },
-@@ -3410,6 +4085,12 @@
+@@ -3407,6 +4082,12 @@
    "instance.add-server.title": {
      "message": "Sunucu ekle"
    },
@@ -12554,7 +12554,7 @@ index bd3570b..0f5aa2d 100644
    "instance.edit-server.title": {
      "message": "Sunucuyu düzenle"
    },
-@@ -3806,12 +4487,27 @@
+@@ -3800,12 +4481,27 @@
    "minecraft-account.add-account": {
      "message": "Hesap ekle"
    },
@@ -12582,7 +12582,7 @@ index bd3570b..0f5aa2d 100644
    "minecraft-account.remove-account": {
      "message": "Hesabı kaldır"
    },
-@@ -3821,6 +4517,18 @@
+@@ -3815,6 +4511,18 @@
    "minecraft-account.sign-in": {
      "message": "Minecraft'a giriş yapın"
    },
@@ -12601,7 +12601,7 @@ index bd3570b..0f5aa2d 100644
    "minecraft-required.description": {
      "message": "Oyunu başlatmak ve oynamak için Minecraft'a sahip olan bir Microsoft hesabına ihtiyaç vardır."
    },
-@@ -3839,6 +4547,9 @@
+@@ -3833,6 +4541,9 @@
    "minecraft-required.header": {
      "message": "Minecraft gereklidir"
    },
@@ -12612,7 +12612,7 @@ index bd3570b..0f5aa2d 100644
      "message": "Microsoft'a giriş yap"
    },
 diff --git a/apps/app-frontend/src/locales/uk-UA/index.json b/apps/app-frontend/src/locales/uk-UA/index.json
-index bd34eb8..376b02d 100644
+index f63954e..dc1781f 100644
 --- a/apps/app-frontend/src/locales/uk-UA/index.json
 +++ b/apps/app-frontend/src/locales/uk-UA/index.json
 @@ -200,6 +200,66 @@
@@ -13116,7 +13116,7 @@ index bd34eb8..376b02d 100644
    "app.modal.install-to-play.additional-context": {
      "message": "Додатковий контекст"
    },
-@@ -1550,9 +2009,15 @@
+@@ -1547,9 +2006,15 @@
    "app.nav.add-account": {
      "message": "Додати обліковий запис"
    },
@@ -13132,7 +13132,7 @@ index bd34eb8..376b02d 100644
    "app.nav.home": {
      "message": "Головна"
    },
-@@ -1571,6 +2036,9 @@
+@@ -1568,6 +2033,9 @@
    "app.nav.screenshots": {
      "message": "Знятки"
    },
@@ -13142,7 +13142,7 @@ index bd34eb8..376b02d 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "Увійти до Modrinth"
    },
-@@ -1589,12 +2057,30 @@
+@@ -1586,12 +2054,30 @@
    "app.navigation.go-forward": {
      "message": "Перейти далі"
    },
@@ -13173,7 +13173,7 @@ index bd34eb8..376b02d 100644
    "app.news.title": {
      "message": "Новини"
    },
-@@ -1604,6 +2090,24 @@
+@@ -1601,6 +2087,24 @@
    "app.notification.warning": {
      "message": "Попередження"
    },
@@ -13198,7 +13198,7 @@ index bd34eb8..376b02d 100644
    "app.project.actions.label": {
      "message": "Дії з проєктом"
    },
-@@ -1652,6 +2156,9 @@
+@@ -1649,6 +2153,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "Дії з примірником"
    },
@@ -13208,7 +13208,7 @@ index bd34eb8..376b02d 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "Перетягніть, щоб показати нещодавні примірники"
    },
-@@ -3404,6 +3911,9 @@
+@@ -3395,6 +3902,9 @@
    "app.settings.tabs.resources": {
      "message": "Ресурси"
    },
@@ -13218,7 +13218,7 @@ index bd34eb8..376b02d 100644
    "app.settings.tabs.syncing": {
      "message": "Синхронізація"
    },
-@@ -3458,6 +3968,30 @@
+@@ -3449,6 +3959,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "Спільний примірник заблоковано"
    },
@@ -13249,7 +13249,7 @@ index bd34eb8..376b02d 100644
    "app.sidebar.playing-as": {
      "message": "Ігровий профіль"
    },
-@@ -3470,6 +4004,90 @@
+@@ -3461,6 +3995,90 @@
    "app.skins.apply-button": {
      "message": "Застосувати"
    },
@@ -13340,7 +13340,7 @@ index bd34eb8..376b02d 100644
    "app.skins.delete-button": {
      "message": "Видалити скін"
    },
-@@ -3500,6 +4118,45 @@
+@@ -3491,6 +4109,45 @@
    "app.skins.edit-button": {
      "message": "Редагувати скін"
    },
@@ -13386,7 +13386,7 @@ index bd34eb8..376b02d 100644
    "app.skins.modal.add-skin-button": {
      "message": "Додати скін"
    },
-@@ -3521,6 +4178,9 @@
+@@ -3512,6 +4169,9 @@
    "app.skins.modal.cape-section": {
      "message": "Плащ"
    },
@@ -13396,7 +13396,7 @@ index bd34eb8..376b02d 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "Увійдіть, щоб зберігати скіни."
    },
-@@ -3623,6 +4283,12 @@
+@@ -3614,6 +4274,12 @@
    "app.skins.sign-in.button": {
      "message": "Увійти в Microsoft"
    },
@@ -13409,7 +13409,7 @@ index bd34eb8..376b02d 100644
    "app.skins.title": {
      "message": "Вибір скіна"
    },
-@@ -3740,6 +4406,9 @@
+@@ -3731,6 +4397,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} вже доступно. Скористайтеся менеджером пакетів, щоб отримати найновіші функції та виправлення!"
    },
@@ -13419,7 +13419,7 @@ index bd34eb8..376b02d 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} вже доступно! Оскільки ви використовуєте лімітне підключення, ми не завантажили його автоматично."
    },
-@@ -3752,6 +4421,9 @@
+@@ -3743,6 +4412,9 @@
    "app.update-popup.download-complete": {
      "message": "Завантаження завершено"
    },
@@ -13429,7 +13429,7 @@ index bd34eb8..376b02d 100644
    "app.update-popup.reload": {
      "message": "Перезавантаження для оновлення"
    },
-@@ -4025,6 +4697,9 @@
+@@ -4016,6 +4688,9 @@
    "instance.action.open-folder": {
      "message": "Відкрити теку"
    },
@@ -13439,7 +13439,7 @@ index bd34eb8..376b02d 100644
    "instance.action.repair": {
      "message": "Виправити"
    },
-@@ -4055,6 +4730,12 @@
+@@ -4046,6 +4721,12 @@
    "instance.add-server.title": {
      "message": "Додавання сервера"
    },
@@ -13452,7 +13452,7 @@ index bd34eb8..376b02d 100644
    "instance.edit-server.title": {
      "message": "Редагувати сервер"
    },
-@@ -4577,12 +5258,27 @@
+@@ -4544,12 +5225,27 @@
    "minecraft-account.add-account": {
      "message": "Додати обліковий запис"
    },
@@ -13480,7 +13480,7 @@ index bd34eb8..376b02d 100644
    "minecraft-account.remove-account": {
      "message": "Видалити обліковий запис"
    },
-@@ -4592,6 +5288,18 @@
+@@ -4559,6 +5255,18 @@
    "minecraft-account.sign-in": {
      "message": "Увійти в Minecraft"
    },
@@ -13499,7 +13499,7 @@ index bd34eb8..376b02d 100644
    "minecraft-required.description": {
      "message": "Ви повинні мати обліковий запис Microsoft із придбаним Minecraft, перш ніж запускати ігри."
    },
-@@ -4610,6 +5318,9 @@
+@@ -4577,6 +5285,9 @@
    "minecraft-required.header": {
      "message": "Потрібний Minecraft"
    },
@@ -13510,7 +13510,7 @@ index bd34eb8..376b02d 100644
      "message": "Увійти в Microsoft"
    },
 diff --git a/apps/app-frontend/src/locales/zh-CN/index.json b/apps/app-frontend/src/locales/zh-CN/index.json
-index 21812f6..9630b4d 100644
+index 0e5f77c..e6eb3f9 100644
 --- a/apps/app-frontend/src/locales/zh-CN/index.json
 +++ b/apps/app-frontend/src/locales/zh-CN/index.json
 @@ -200,6 +200,66 @@
@@ -14014,7 +14014,7 @@ index 21812f6..9630b4d 100644
    "app.modal.install-to-play.additional-context": {
      "message": "补充说明"
    },
-@@ -1559,9 +2018,15 @@
+@@ -1556,9 +2015,15 @@
    "app.nav.add-account": {
      "message": "添加账户"
    },
@@ -14030,7 +14030,7 @@ index 21812f6..9630b4d 100644
    "app.nav.home": {
      "message": "首页"
    },
-@@ -1580,6 +2045,9 @@
+@@ -1577,6 +2042,9 @@
    "app.nav.screenshots": {
      "message": "截图"
    },
@@ -14040,7 +14040,7 @@ index 21812f6..9630b4d 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "登录到 Modrinth"
    },
-@@ -1598,12 +2066,30 @@
+@@ -1595,12 +2063,30 @@
    "app.navigation.go-forward": {
      "message": "前进"
    },
@@ -14071,7 +14071,7 @@ index 21812f6..9630b4d 100644
    "app.news.title": {
      "message": "新闻"
    },
-@@ -1613,6 +2099,24 @@
+@@ -1610,6 +2096,24 @@
    "app.notification.warning": {
      "message": "警告"
    },
@@ -14096,7 +14096,7 @@ index 21812f6..9630b4d 100644
    "app.project.actions.label": {
      "message": "项目操作"
    },
-@@ -1661,6 +2165,9 @@
+@@ -1658,6 +2162,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "实例操作"
    },
@@ -14106,7 +14106,7 @@ index 21812f6..9630b4d 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "拖动以显示最近的实例"
    },
-@@ -3413,6 +3920,9 @@
+@@ -3404,6 +3911,9 @@
    "app.settings.tabs.resources": {
      "message": "资源"
    },
@@ -14116,7 +14116,7 @@ index 21812f6..9630b4d 100644
    "app.settings.tabs.syncing": {
      "message": "同步"
    },
-@@ -3467,6 +3977,30 @@
+@@ -3458,6 +3968,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "已锁定共享实例"
    },
@@ -14147,7 +14147,7 @@ index 21812f6..9630b4d 100644
    "app.sidebar.playing-as": {
      "message": "游玩账户"
    },
-@@ -3479,6 +4013,90 @@
+@@ -3470,6 +4004,90 @@
    "app.skins.apply-button": {
      "message": "应用"
    },
@@ -14238,7 +14238,7 @@ index 21812f6..9630b4d 100644
    "app.skins.delete-button": {
      "message": "删除皮肤"
    },
-@@ -3509,6 +4127,45 @@
+@@ -3500,6 +4118,45 @@
    "app.skins.edit-button": {
      "message": "编辑皮肤"
    },
@@ -14284,7 +14284,7 @@ index 21812f6..9630b4d 100644
    "app.skins.modal.add-skin-button": {
      "message": "添加皮肤"
    },
-@@ -3530,6 +4187,9 @@
+@@ -3521,6 +4178,9 @@
    "app.skins.modal.cape-section": {
      "message": "披风"
    },
@@ -14294,7 +14294,7 @@ index 21812f6..9630b4d 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "登录后才能保存皮肤。"
    },
-@@ -3632,6 +4292,12 @@
+@@ -3623,6 +4283,12 @@
    "app.skins.sign-in.button": {
      "message": "登录 Minecraft"
    },
@@ -14307,7 +14307,7 @@ index 21812f6..9630b4d 100644
    "app.skins.title": {
      "message": "皮肤选择器"
    },
-@@ -3749,6 +4415,9 @@
+@@ -3740,6 +4406,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} 现已发布。请使用你的软件包管理器进行更新，获取最新功能与修复！"
    },
@@ -14317,7 +14317,7 @@ index 21812f6..9630b4d 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} 现已发布！由于你正在使用按流量计费的网络，该更新未自动下载。"
    },
-@@ -3761,6 +4430,9 @@
+@@ -3752,6 +4421,9 @@
    "app.update-popup.download-complete": {
      "message": "下载完成"
    },
@@ -14327,7 +14327,7 @@ index 21812f6..9630b4d 100644
    "app.update-popup.reload": {
      "message": "重新加载以更新"
    },
-@@ -4034,6 +4706,9 @@
+@@ -4025,6 +4697,9 @@
    "instance.action.open-folder": {
      "message": "打开文件夹"
    },
@@ -14337,7 +14337,7 @@ index 21812f6..9630b4d 100644
    "instance.action.repair": {
      "message": "修复"
    },
-@@ -4064,6 +4739,12 @@
+@@ -4055,6 +4730,12 @@
    "instance.add-server.title": {
      "message": "添加服务器"
    },
@@ -14350,7 +14350,7 @@ index 21812f6..9630b4d 100644
    "instance.edit-server.title": {
      "message": "编辑服务器"
    },
-@@ -4586,12 +5267,27 @@
+@@ -4553,12 +5234,27 @@
    "minecraft-account.add-account": {
      "message": "添加账户"
    },
@@ -14378,7 +14378,7 @@ index 21812f6..9630b4d 100644
    "minecraft-account.remove-account": {
      "message": "移除账户"
    },
-@@ -4601,6 +5297,18 @@
+@@ -4568,6 +5264,18 @@
    "minecraft-account.sign-in": {
      "message": "登录 Minecraft"
    },
@@ -14397,7 +14397,7 @@ index 21812f6..9630b4d 100644
    "minecraft-required.description": {
      "message": "你需要先登录拥有 Minecraft 的 Microsoft 账户，然后才能启动游戏。"
    },
-@@ -4619,6 +5327,9 @@
+@@ -4586,6 +5294,9 @@
    "minecraft-required.header": {
      "message": "需要 Minecraft"
    },
@@ -14408,7 +14408,7 @@ index 21812f6..9630b4d 100644
      "message": "登录 Microsoft 账户"
    },
 diff --git a/apps/app-frontend/src/locales/zh-TW/index.json b/apps/app-frontend/src/locales/zh-TW/index.json
-index a61ba22..a7df3b8 100644
+index d7fb583..778d32a 100644
 --- a/apps/app-frontend/src/locales/zh-TW/index.json
 +++ b/apps/app-frontend/src/locales/zh-TW/index.json
 @@ -200,6 +200,66 @@
@@ -14912,7 +14912,7 @@ index a61ba22..a7df3b8 100644
    "app.modal.install-to-play.additional-context": {
      "message": "補充說明"
    },
-@@ -1547,9 +2006,15 @@
+@@ -1544,9 +2003,15 @@
    "app.nav.add-account": {
      "message": "新增帳號"
    },
@@ -14928,7 +14928,7 @@ index a61ba22..a7df3b8 100644
    "app.nav.home": {
      "message": "首頁"
    },
-@@ -1568,6 +2033,9 @@
+@@ -1565,6 +2030,9 @@
    "app.nav.screenshots": {
      "message": "螢幕擷取畫面"
    },
@@ -14938,7 +14938,7 @@ index a61ba22..a7df3b8 100644
    "app.nav.sign-in-to-modrinth-account": {
      "message": "登入 Modrinth"
    },
-@@ -1586,12 +2054,30 @@
+@@ -1583,12 +2051,30 @@
    "app.navigation.go-forward": {
      "message": "下一頁"
    },
@@ -14969,7 +14969,7 @@ index a61ba22..a7df3b8 100644
    "app.news.title": {
      "message": "新聞"
    },
-@@ -1601,6 +2087,24 @@
+@@ -1598,6 +2084,24 @@
    "app.notification.warning": {
      "message": "警告"
    },
@@ -14994,7 +14994,7 @@ index a61ba22..a7df3b8 100644
    "app.project.actions.label": {
      "message": "專案動作"
    },
-@@ -1649,6 +2153,9 @@
+@@ -1646,6 +2150,9 @@
    "app.quick-instance-switcher.actions.label": {
      "message": "實例動作"
    },
@@ -15004,7 +15004,7 @@ index a61ba22..a7df3b8 100644
    "app.quick-instance-switcher.drag-show-tooltip": {
      "message": "拖曳顯示最近遊玩的實例"
    },
-@@ -3374,6 +3881,9 @@
+@@ -3365,6 +3872,9 @@
    "app.settings.tabs.resources": {
      "message": "資源"
    },
@@ -15014,7 +15014,7 @@ index a61ba22..a7df3b8 100644
    "app.settings.tabs.syncing": {
      "message": "同步"
    },
-@@ -3428,6 +3938,30 @@
+@@ -3419,6 +3929,30 @@
    "app.shared-instance.lock-notice.title": {
      "message": "共用實例已鎖定"
    },
@@ -15045,7 +15045,7 @@ index a61ba22..a7df3b8 100644
    "app.sidebar.playing-as": {
      "message": "目前遊玩帳號"
    },
-@@ -3440,6 +3974,90 @@
+@@ -3431,6 +3965,90 @@
    "app.skins.apply-button": {
      "message": "套用"
    },
@@ -15136,7 +15136,7 @@ index a61ba22..a7df3b8 100644
    "app.skins.delete-button": {
      "message": "刪除外觀"
    },
-@@ -3470,6 +4088,45 @@
+@@ -3461,6 +4079,45 @@
    "app.skins.edit-button": {
      "message": "編輯外觀"
    },
@@ -15182,7 +15182,7 @@ index a61ba22..a7df3b8 100644
    "app.skins.modal.add-skin-button": {
      "message": "新增外觀"
    },
-@@ -3491,6 +4148,9 @@
+@@ -3482,6 +4139,9 @@
    "app.skins.modal.cape-section": {
      "message": "披風"
    },
@@ -15192,7 +15192,7 @@ index a61ba22..a7df3b8 100644
    "app.skins.modal.demo-save-tooltip": {
      "message": "登入即可儲存外觀。"
    },
-@@ -3593,6 +4253,12 @@
+@@ -3584,6 +4244,12 @@
    "app.skins.sign-in.button": {
      "message": "登入 Microsoft"
    },
@@ -15205,7 +15205,7 @@ index a61ba22..a7df3b8 100644
    "app.skins.title": {
      "message": "外觀選擇工具"
    },
-@@ -3710,6 +4376,9 @@
+@@ -3701,6 +4367,9 @@
    "app.update-popup.body.linux": {
      "message": "Modrinth App v{version} 現已推出。請使用軟體包管理員進行更新，以取得最新的功能與修正！"
    },
@@ -15215,7 +15215,7 @@ index a61ba22..a7df3b8 100644
    "app.update-popup.body.metered": {
      "message": "Modrinth App v{version} 現已推出！由於你目前使用的是計量付費網路，我們並未自動下載更新。"
    },
-@@ -3722,6 +4391,9 @@
+@@ -3713,6 +4382,9 @@
    "app.update-popup.download-complete": {
      "message": "下載完成"
    },
@@ -15225,7 +15225,7 @@ index a61ba22..a7df3b8 100644
    "app.update-popup.reload": {
      "message": "重新載入即可更新"
    },
-@@ -3995,6 +4667,9 @@
+@@ -3986,6 +4658,9 @@
    "instance.action.open-folder": {
      "message": "開啟資料夾"
    },
@@ -15235,7 +15235,7 @@ index a61ba22..a7df3b8 100644
    "instance.action.repair": {
      "message": "修復"
    },
-@@ -4025,6 +4700,12 @@
+@@ -4016,6 +4691,12 @@
    "instance.add-server.title": {
      "message": "新增伺服器"
    },
@@ -15248,7 +15248,7 @@ index a61ba22..a7df3b8 100644
    "instance.edit-server.title": {
      "message": "編輯伺服器"
    },
-@@ -4547,12 +5228,27 @@
+@@ -4514,12 +5195,27 @@
    "minecraft-account.add-account": {
      "message": "新增帳號"
    },
@@ -15276,7 +15276,7 @@ index a61ba22..a7df3b8 100644
    "minecraft-account.remove-account": {
      "message": "移除帳號"
    },
-@@ -4562,6 +5258,18 @@
+@@ -4529,6 +5225,18 @@
    "minecraft-account.sign-in": {
      "message": "登入 Minecraft"
    },
@@ -15295,7 +15295,7 @@ index a61ba22..a7df3b8 100644
    "minecraft-required.description": {
      "message": "你需要登入擁有 Minecraft 的 Microsoft 帳號才能啟動遊戲。"
    },
-@@ -4580,6 +5288,9 @@
+@@ -4547,6 +5255,9 @@
    "minecraft-required.header": {
      "message": "需要 Minecraft"
    },

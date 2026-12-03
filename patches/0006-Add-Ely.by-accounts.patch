@@ -35,11 +35,11 @@ Modrinth Enhanced yet.
  apps/app/build.rs                             |   1 +
  apps/app/src/api/auth.rs                      |  10 +
  packages/app-lib/src/api/minecraft_auth.rs    |  34 +++
- packages/app-lib/src/launcher/mod.rs          |  16 ++
+ packages/app-lib/src/launcher/mod.rs          |  18 +-
  packages/app-lib/src/state/minecraft_auth.rs  | 208 +++++++++++++++++-
  packages/app-lib/src/util/authlib_injector.rs |  75 +++++++
  packages/app-lib/src/util/mod.rs              |   1 +
- 13 files changed, 576 insertions(+), 13 deletions(-)
+ 13 files changed, 577 insertions(+), 14 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/ElyAccountModal.vue
  create mode 100644 packages/app-lib/src/util/authlib_injector.rs
 
@@ -429,7 +429,7 @@ index cb7319a..57580ff 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 351b539..6f8a403 100644
+index a166245..c5ac607 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -15,6 +15,7 @@ fn main() {
@@ -514,12 +514,21 @@ index d4dde83..3da6322 100644
  pub async fn get_default_user() -> crate::Result<Option<uuid::Uuid>> {
      let state = State::get().await?;
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index 550f86c..ec95dfb 100644
+index b15bdd1..d2f1ea0 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -1235,6 +1235,22 @@ pub async fn launch_minecraft(
-         command.arg("--add-opens=jdk.internal/jdk.internal.misc=ALL-UNNAMED");
-     }
+@@ -1225,7 +1225,7 @@ pub async fn launch_minecraft(
+         &java_version.architecture,
+         minecraft_updated,
+     )?);
+-    let jvm_args = args::get_jvm_arguments(
++    let mut jvm_args = args::get_jvm_arguments(
+         args.get(&d::minecraft::ArgumentType::Jvm)
+             .map(|x| x.as_slice()),
+         &natives_dir,
+@@ -1239,6 +1239,22 @@ pub async fn launch_minecraft(
+         quick_play_version,
+     )?;
  
 +    // Minecraft asks Mojang who the player is, and an Ely.by account is not a
 +    // Mojang account. authlib-injector is a Java agent that points those calls
@@ -530,16 +539,16 @@ index 550f86c..ec95dfb 100644
 +        )
 +        .await?;
 +
-+        command.arg(format!(
++        jvm_args.push(format!(
 +            "-javaagent:{}={}",
 +            injector.to_string_lossy(),
 +            crate::state::ELY_API_ROOT
 +        ));
 +    }
 +
-     command
-         .arg("com.modrinth.theseus.MinecraftLaunch")
-         .arg(version_info.main_class.clone())
+     if let Err(error) =
+         crate::api::instance::reconcile_synced_packs(&instance.id).await
+     {
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
 index 77ce9d0..3d5cccf 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
@@ -862,12 +871,12 @@ index 0000000..98930d6
 +    Ok(jar)
 +}
 diff --git a/packages/app-lib/src/util/mod.rs b/packages/app-lib/src/util/mod.rs
-index 3fa7b83..b98117e 100644
+index e5daab3..01d8635 100644
 --- a/packages/app-lib/src/util/mod.rs
 +++ b/packages/app-lib/src/util/mod.rs
 @@ -1,4 +1,5 @@
  //! Theseus utility functions
 +pub mod authlib_injector;
+ #[cfg(windows)]
+ pub(crate) mod blocking_reader;
  pub(crate) mod content_hash;
- pub mod fetch;
- pub mod io;

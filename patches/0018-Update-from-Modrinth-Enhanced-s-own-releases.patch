@@ -19,7 +19,7 @@ get a notice with a button to the release on GitHub.
  3 files changed, 76 insertions(+), 21 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 7d73b8f..4861f98 100644
+index c6a361f..ffd3d61 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -1640,9 +1640,13 @@ const updatePopupMessages = defineMessages({
@@ -105,7 +105,7 @@ index 7d73b8f..4861f98 100644
  	} catch (e) {
  		console.error('Failed to check for updates:', e)
 diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
-index 254a367..b07837c 100644
+index cd0cc70..085eddc 100644
 --- a/apps/app/src/main.rs
 +++ b/apps/app/src/main.rs
 @@ -86,6 +86,25 @@ fn is_dev() -> bool {
@@ -134,7 +134,7 @@ index 254a367..b07837c 100644
  }
  
  #[cfg(feature = "updater")]
-@@ -203,6 +222,17 @@ fn main() {
+@@ -212,6 +231,17 @@ fn main() {
                      HeaderValue::from_str(&launcher_user_agent()).unwrap(),
                  )
                  .unwrap()
@@ -152,7 +152,7 @@ index 254a367..b07837c 100644
                  .build(),
          );
      }
-@@ -370,6 +400,8 @@ fn main() {
+@@ -379,6 +409,8 @@ fn main() {
              initialize_state,
              is_dev,
              are_updates_enabled,
@@ -162,10 +162,10 @@ index 254a367..b07837c 100644
              enqueue_update_for_installation,
              remove_enqueued_update,
 diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
-index b204c07..f7bac4b 100644
+index 57ee92a..7643b63 100644
 --- a/apps/app/tauri.conf.json
 +++ b/apps/app/tauri.conf.json
-@@ -102,7 +102,7 @@
+@@ -103,7 +103,7 @@
  			"capabilities": ["ads", "core", "plugins"],
  			"csp": {
  				"default-src": "'self' customprotocol: asset:",

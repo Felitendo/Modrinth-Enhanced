@@ -34,13 +34,13 @@ bar button - so nothing there promises anything.
  .../src/app/shell/title-bar/index.vue         | 89 ++++++++++++++++---
  .../src/composables/use-app-settings.ts       |  4 +
  .../src/features/news/news-sidebar.vue        | 46 ++++++++--
- .../settings/display/behavior-settings.vue    | 18 ----
- .../settings/display/features-settings.vue    | 38 +++++++-
+ .../settings/display/behavior-settings.vue    | 22 -----
+ .../settings/display/features-settings.vue    | 45 +++++++++-
  packages/app-lib/src/state/settings.rs        |  4 +
- 7 files changed, 231 insertions(+), 42 deletions(-)
+ 7 files changed, 238 insertions(+), 46 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 4ed3706..2cbeee2 100644
+index 69dfb64..ae6746a 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -2,6 +2,7 @@
@@ -304,13 +304,13 @@ index 9a31844..e6a645d 100644
 +}
  </style>
 diff --git a/apps/app-frontend/src/composables/use-app-settings.ts b/apps/app-frontend/src/composables/use-app-settings.ts
-index ac5ee55..a0949de 100644
+index 611868b..3150dfe 100644
 --- a/apps/app-frontend/src/composables/use-app-settings.ts
 +++ b/apps/app-frontend/src/composables/use-app-settings.ts
-@@ -10,6 +10,10 @@ export const DEFAULT_FEATURE_FLAGS = {
- 	pride_fundraiser: true,
+@@ -11,6 +11,10 @@ export const DEFAULT_FEATURE_FLAGS = {
  	i18n_debug: false,
  	localhost_sign_in: false,
+ 	sandbox_install_ctas: false,
 +	show_hosting_in_sidebar: true,
 +	news_collapsed: false,
 +	sidebar_fold_explained: false,
@@ -391,10 +391,10 @@ index 17b82dc..76c7e8b 100644
  			<ButtonLink
  				type="colored"
 diff --git a/apps/app-frontend/src/features/settings/display/behavior-settings.vue b/apps/app-frontend/src/features/settings/display/behavior-settings.vue
-index f644181..a817cbd 100644
+index a3464b3..e147e0b 100644
 --- a/apps/app-frontend/src/features/settings/display/behavior-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/behavior-settings.vue
-@@ -80,14 +80,6 @@ const messages = defineMessages({
+@@ -77,14 +77,6 @@ const messages = defineMessages({
  		id: 'app.appearance-settings.default-landing-page.library',
  		defaultMessage: 'Library',
  	},
@@ -409,8 +409,8 @@ index f644181..a817cbd 100644
  	compactModeTitle: {
  		id: 'app.appearance-settings.compact-mode.title',
  		defaultMessage: 'Compact mode',
-@@ -299,16 +291,6 @@ onBeforeUnmount(() => {
- 					aria-describedby="refocus-on-game-close-description"
+@@ -275,20 +267,6 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
+ 					@update:model-value="updateSetting('refocus_on_game_close', $event)"
  				/>
  			</div>
 -
@@ -421,18 +421,22 @@ index f644181..a817cbd 100644
 -					</h3>
 -					<p class="m-0 mt-1">{{ formatMessage(messages.toggleSidebarDescription) }}</p>
 -				</div>
--				<Toggle id="toggle-sidebar" v-model="current.hideRightSidebar" />
+-				<Toggle
+-					id="toggle-sidebar"
+-					:model-value="settings.toggle_sidebar"
+-					@update:model-value="updateSetting('toggle_sidebar', $event)"
+-				/>
 -			</div>
  		</div>
  	</section>
  
 diff --git a/apps/app-frontend/src/features/settings/display/features-settings.vue b/apps/app-frontend/src/features/settings/display/features-settings.vue
-index 8ad37cf..b974c00 100644
+index 562e262..bd74480 100644
 --- a/apps/app-frontend/src/features/settings/display/features-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/features-settings.vue
-@@ -12,7 +12,11 @@ import {
- import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
- import { onBeforeUnmount, onMounted } from 'vue'
+@@ -12,7 +12,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
+ import { useDebounceFn } from '@vueuse/core'
+ import { computed, onBeforeUnmount, ref } from 'vue'
  
 -import { useAppSettings } from '@/composables/use-app-settings.ts'
 +import {
@@ -443,7 +447,7 @@ index 8ad37cf..b974c00 100644
  import {
  	QUICK_INSTANCE_LIMIT_MAX,
  	useQuickInstanceLimit,
-@@ -38,6 +42,8 @@ const settingsModal = injectAppSettingsModal()
+@@ -36,6 +40,8 @@ const { updatePreferences } = injectUserPreferences()
  const quickInstances = useQuickInstanceLimit()
  const queryClient = useQueryClient()
  
@@ -452,7 +456,7 @@ index 8ad37cf..b974c00 100644
  const messages = defineMessages({
  	syncAcrossDevicesTitle: {
  		id: 'app.features-settings.sync-across-devices.title',
-@@ -89,6 +95,15 @@ const messages = defineMessages({
+@@ -87,6 +93,15 @@ const messages = defineMessages({
  		id: 'app.features-settings.show-skin-selector.description',
  		defaultMessage: 'Show a button in the left sidebar to open the skin selector.',
  	},
@@ -468,42 +472,48 @@ index 8ad37cf..b974c00 100644
  	quickInstancesTitle: {
  		id: 'app.features-settings.quick-instances.title',
  		defaultMessage: 'Quick instances in sidebar',
-@@ -119,6 +134,7 @@ type FeaturesSettingsState = {
- 	showScreenshotsTab: boolean
- 	showAllScreenshots: boolean
- 	showSkinSelector: boolean
-+	showHosting: boolean
- 	quickInstanceCount: number
- 	showJumpIn: boolean
+@@ -117,6 +132,7 @@ type FeatureSettingKey =
+ 	| 'show_screenshots_tab_in_instances'
+ 	| 'show_skin_selector_in_sidebar'
+ 	| 'show_jump_in'
++	| 'feature_flags'
+ 
+ type FeaturesSettingsPatch = {
+ 	settings?: Partial<Pick<AppSettings, FeatureSettingKey>>
+@@ -130,6 +146,11 @@ await Promise.all([settingsQuery.suspense(), globalOptionsQuery.suspense()])
+ 
+ const settings = computed(() => settingsQuery.data.value!)
+ const showAllScreenshots = computed(() => globalOptionsQuery.data.value!.screenshots)
++const showHosting = computed(() => showHostingOf(settings.value))
++
++function showHostingOf(value: AppSettings): boolean {
++	return value.feature_flags[showHostingFlag] ?? DEFAULT_FEATURE_FLAGS[showHostingFlag]
++}
+ 
+ const pendingQuickInstanceCount = ref<number | null>(null)
+ const quickInstanceCount = computed(
+@@ -143,6 +164,7 @@ function applyFeatureSettings(value: AppSettings): void {
+ 	appSettings.showScreenshotsTabInInstances = value.show_screenshots_tab_in_instances
+ 	appSettings.showSkinSelectorInSidebar = value.show_skin_selector_in_sidebar
+ 	appSettings.showJumpIn = value.show_jump_in
++	appSettings.featureFlags[showHostingFlag] = showHostingOf(value)
  }
-@@ -138,6 +154,7 @@ function getFeaturesSettingsState(
- 		showScreenshotsTab: settings.show_screenshots_tab_in_instances,
- 		showAllScreenshots: globalSyncedOptions.screenshots,
- 		showSkinSelector: settings.show_skin_selector_in_sidebar,
-+		showHosting: settings.feature_flags[showHostingFlag] ?? DEFAULT_FEATURE_FLAGS[showHostingFlag],
- 		quickInstanceCount: quickInstances.limit.value ?? QUICK_INSTANCE_LIMIT_MAX,
- 		showJumpIn: settings.show_jump_in,
- 	}
-@@ -176,6 +193,10 @@ const settingsMutation = useMutation({
- 			show_screenshots_tab_in_instances: value.showScreenshotsTab,
- 			show_skin_selector_in_sidebar: value.showSkinSelector,
- 			show_jump_in: value.showJumpIn,
-+			feature_flags: {
-+				...latestSettings.feature_flags,
-+				[showHostingFlag]: value.showHosting,
-+			},
- 		}
  
- 		const screenshotsChanged =
-@@ -197,6 +218,7 @@ const settingsMutation = useMutation({
- 		appSettings.showScreenshotsTabInInstances = value.showScreenshotsTab
- 		appSettings.showSkinSelectorInSidebar = value.showSkinSelector
- 		appSettings.showJumpIn = value.showJumpIn
-+		appSettings.featureFlags[showHostingFlag] = value.showHosting
+ const settingsMutation = useMutation({
+@@ -232,6 +254,12 @@ function updateSetting<K extends FeatureSettingKey>(key: K, value: AppSettings[K
+ 	settingsMutation.mutate({ settings: { [key]: value } as Pick<AppSettings, K> })
+ }
  
- 		if (updateQuickInstanceCount) {
- 			quickInstances.setLimit(value.quickInstanceCount)
-@@ -357,6 +379,20 @@ onBeforeUnmount(() => {
++function updateShowHosting(enabled: boolean): void {
++	settingsMutation.mutate({
++		settings: { feature_flags: { ...settings.value.feature_flags, [showHostingFlag]: enabled } },
++	})
++}
++
+ function updateShowAllScreenshots(enabled: boolean): void {
+ 	settingsMutation.mutate({ showAllScreenshots: enabled })
+ }
+@@ -367,6 +395,21 @@ onBeforeUnmount(flushQuickInstanceCount)
  				/>
  			</div>
  
@@ -516,8 +526,9 @@ index 8ad37cf..b974c00 100644
 +				</div>
 +				<Toggle
 +					id="show-hosting-in-sidebar"
-+					v-model="current.showHosting"
++					:model-value="showHosting"
 +					:aria-label="formatMessage(messages.showHostingTitle)"
++					@update:model-value="updateShowHosting"
 +				/>
 +			</div>
 +
@@ -525,10 +536,10 @@ index 8ad37cf..b974c00 100644
  				<h3 class="m-0 text-lg font-semibold text-contrast">
  					{{ formatMessage(messages.quickInstancesTitle) }}
 diff --git a/packages/app-lib/src/state/settings.rs b/packages/app-lib/src/state/settings.rs
-index 08c9738..da9a404 100644
+index 13b63dd..e1ed55f 100644
 --- a/packages/app-lib/src/state/settings.rs
 +++ b/packages/app-lib/src/state/settings.rs
-@@ -105,6 +105,10 @@ pub enum FeatureFlag {
+@@ -107,6 +107,10 @@ pub enum FeatureFlag {
      ServerProjectQa,
      I18nDebug,
      LocalhostSignIn,

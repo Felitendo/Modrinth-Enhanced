@@ -977,7 +977,7 @@ index 86b35fa..64426cc 100644
  	</div>
  
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 7967939..1599e63 100644
+index 92f0242..86ead50 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -44,6 +44,19 @@ fn main() {
@@ -1152,10 +1152,10 @@ index 0000000..90d1682
 +    anyhow::anyhow!(message.to_string()).into()
 +}
 diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
-index ed3457c..fac1655 100644
+index 4b9ea12..d515b9c 100644
 --- a/apps/app/src/main.rs
 +++ b/apps/app/src/main.rs
-@@ -318,6 +318,7 @@ fn main() {
+@@ -327,6 +327,7 @@ fn main() {
          .plugin(api::auth::init())
          .plugin(api::ely_skins::init())
          .plugin(api::crash_analysis::init())
@@ -1164,7 +1164,7 @@ index ed3457c..fac1655 100644
          .plugin(api::onboarding_checklist::init())
          .plugin(api::import::init())
 diff --git a/packages/app-lib/src/api/mod.rs b/packages/app-lib/src/api/mod.rs
-index 0952f9d..6b3085b 100644
+index 96ee281..13884d2 100644
 --- a/packages/app-lib/src/api/mod.rs
 +++ b/packages/app-lib/src/api/mod.rs
 @@ -19,6 +19,7 @@ pub mod process;

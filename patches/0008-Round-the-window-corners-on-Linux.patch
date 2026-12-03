@@ -11,7 +11,7 @@ Subject: [PATCH] Round the window corners on Linux
  4 files changed, 53 insertions(+), 1 deletion(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 2cbeee2..a4fbf44 100644
+index ae6746a..757a20b 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -495,6 +495,16 @@ watch([os, isFullscreen], ([osName, fullscreen]) => {

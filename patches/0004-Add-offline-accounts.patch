@@ -53,22 +53,22 @@ which offered Microsoft and nothing else:
  create mode 100644 apps/app-frontend/src/components/ui/OfflineAccountModal.vue
 
 diff --git a/Cargo.lock b/Cargo.lock
-index dc91824..609d679 100644
+index d913ec7..c465541 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -14445,6 +14445,7 @@ dependencies = [
+@@ -14592,6 +14592,7 @@ dependencies = [
+  "infer 0.22.0",
   "itertools 0.15.0",
   "json5",
-  "libc",
 + "md5",
   "minecraft-meta-manifest",
   "modrinth-app-analytics-sdk",
   "modrinth-content-management",
 diff --git a/Cargo.toml b/Cargo.toml
-index 3e43a98..01a66f3 100644
+index 428610c..bc7f2f8 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -150,6 +150,7 @@ lz4_flex = { version = "0.14.0", default-features = false, features = [
+@@ -159,6 +159,7 @@ lz4_flex = { version = "0.14.0", default-features = false, features = [
    "safe-encode",
    "std",
  ] }
@@ -77,7 +77,7 @@ index 3e43a98..01a66f3 100644
  minecraft-meta-model = { path = "packages/minecraft-meta-model" }
  modrinth-app-analytics-sdk = { path = "packages/modrinth-app-analytics-sdk" }
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index b9ff513..4ed3706 100644
+index 2d2084f..69dfb64 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -2209,6 +2209,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
@@ -491,7 +491,7 @@ index 94bd13e..cb7319a 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 737bee7..351b539 100644
+index dae9f52..a166245 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -14,6 +14,7 @@ fn main() {
@@ -528,7 +528,7 @@ index b9a2cf5..f006eba 100644
  pub async fn remove_user(user: uuid::Uuid) -> Result<()> {
      Ok(minecraft_auth::remove_user(user).await?)
 diff --git a/packages/app-lib/Cargo.toml b/packages/app-lib/Cargo.toml
-index e1204ff..27bf36b 100644
+index f6f9932..b0917dd 100644
 --- a/packages/app-lib/Cargo.toml
 +++ b/packages/app-lib/Cargo.toml
 @@ -45,6 +45,7 @@ indicatif = { workspace = true, optional = true }

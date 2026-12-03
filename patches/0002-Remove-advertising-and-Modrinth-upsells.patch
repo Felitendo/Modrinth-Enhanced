@@ -29,7 +29,7 @@ ads and these prompts were shown, and nothing more.
  3 files changed, 27 insertions(+), 111 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 560969d..b9ff513 100644
+index d8da362..2d2084f 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -1,7 +1,6 @@

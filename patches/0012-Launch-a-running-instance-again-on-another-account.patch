@@ -20,7 +20,7 @@ The app event bindings are regenerated for the new log event field.
 
 Adapted from Noctrinth (https://github.com/Everelsu/Noctrinth).
 ---
- .../src/components/ui/ProcessConsole.vue      |  92 +++++++++++++
+ .../src/components/ui/ProcessConsole.vue      |  92 ++++++++++++
  .../src/composables/useInstanceConsole.ts     |  33 ++++-
  .../src/generated/app-events/LogPayload.ts    |   6 +-
  .../generated/app-events/postcard/index.d.ts  |   2 +-
@@ -29,18 +29,19 @@ Adapted from Noctrinth (https://github.com/Everelsu/Noctrinth).
  apps/app-frontend/src/helpers/logs.js         |  10 ++
  .../instance/components/page-header/index.vue |  18 +++
  .../src/pages/instance/layout.vue             |  19 +++
- .../src/pages/instance/logs/index.vue         |  30 ++++-
+ .../src/pages/instance/logs/index.vue         |  30 +++-
  .../src/providers/setup/app-event-codec.ts    |   2 +-
  apps/app/build.rs                             |   2 +
  apps/app/src/api/instance.rs                  |   9 +-
  apps/app/src/api/logs.rs                      |  19 +++
  packages/app-lib/src/api/instance.rs          |   3 +-
  packages/app-lib/src/api/instance/run.rs      |  24 +++-
- packages/app-lib/src/api/logs.rs              |  23 +++-
+ packages/app-lib/src/api/logs.rs              |  23 ++-
  packages/app-lib/src/event/mod.rs             |   2 +
  packages/app-lib/src/launcher/mod.rs          |  18 ++-
- packages/app-lib/src/state/process.rs         | 123 ++++++++++++++----
- 20 files changed, 400 insertions(+), 40 deletions(-)
+ packages/app-lib/src/state/process.rs         | 132 ++++++++++++++----
+ packages/app-lib/src/util/io.rs               |  13 +-
+ 21 files changed, 419 insertions(+), 43 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/ProcessConsole.vue
 
 diff --git a/apps/app-frontend/src/components/ui/ProcessConsole.vue b/apps/app-frontend/src/components/ui/ProcessConsole.vue
@@ -434,7 +435,7 @@ index 0294be9..12c6008 100644
  
  function normalizeInstallProgress(value: unknown): WireObject {
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 1ccb6df..ed68658 100644
+index 155e6fd..aa50eeb 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -110,8 +110,10 @@ fn main() {
@@ -449,10 +450,10 @@ index 1ccb6df..ed68658 100644
                      .default_permission(
                          DefaultPermissionRule::AllowAllCommands,
 diff --git a/apps/app/src/api/instance.rs b/apps/app/src/api/instance.rs
-index 1c05ba7..cca7088 100644
+index 18eeba0..7d66038 100644
 --- a/apps/app/src/api/instance.rs
 +++ b/apps/app/src/api/instance.rs
-@@ -1352,12 +1352,19 @@ pub async fn instance_get_pack_export_candidates(
+@@ -1359,12 +1359,19 @@ pub async fn instance_get_pack_export_candidates(
  pub async fn instance_run(
      instance_id: &str,
      server_address: Option<String>,
@@ -530,7 +531,7 @@ index 3c373f1..a8603a8 100644
  pub use self::screenshot_groups::{
      ScreenshotGroup, ScreenshotGroupImport, ScreenshotGroupMembershipUpdate,
 diff --git a/packages/app-lib/src/api/instance/run.rs b/packages/app-lib/src/api/instance/run.rs
-index 744afe1..344822d 100644
+index 6016998..0439187 100644
 --- a/packages/app-lib/src/api/instance/run.rs
 +++ b/packages/app-lib/src/api/instance/run.rs
 @@ -39,6 +39,25 @@ async fn ensure_launch_allowed(
@@ -577,7 +578,7 @@ index 744afe1..344822d 100644
  ) -> crate::Result<ProcessMetadata> {
      let state = State::get().await?;
      let settings = Settings::get(&state.pool).await?;
-@@ -247,6 +268,7 @@ async fn run_credentials(
+@@ -250,6 +271,7 @@ async fn run_credentials(
          &context,
          quick_play_type,
          &state,
@@ -645,10 +646,10 @@ index 4e8eb05..6ba09bb 100644
          #[cfg_attr(feature = "export-ts", ts(flatten))]
          pub event: LogEvent,
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index e0f61fe..d8d097a 100644
+index 24bbdbb..3c41c4d 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -978,6 +978,9 @@ pub async fn launch_minecraft(
+@@ -991,6 +991,9 @@ pub async fn launch_minecraft(
      context: &InstanceLaunchContext,
      mut quick_play_type: QuickPlayType,
      state: &Arc<State>,
@@ -658,7 +659,7 @@ index e0f61fe..d8d097a 100644
  ) -> crate::Result<ProcessMetadata> {
      let instance = &context.instance;
      let content_set = &context.applied_content_set;
-@@ -1111,8 +1114,12 @@ pub async fn launch_minecraft(
+@@ -1121,8 +1124,12 @@ pub async fn launch_minecraft(
  
      let env_args = Vec::from(env_args);
  
@@ -673,7 +674,7 @@ index e0f61fe..d8d097a 100644
          bail!(ErrorKind::LauncherError(format!(
              "instance {} is already running",
              instance.id
-@@ -1362,7 +1369,10 @@ pub async fn launch_minecraft(
+@@ -1332,7 +1339,10 @@ pub async fn launch_minecraft(
          .recover(Some(&instance.id))
          .await
          .context("recovering interrupted content changes")?;
@@ -685,20 +686,20 @@ index e0f61fe..d8d097a 100644
          bail!(ErrorKind::LauncherError(format!(
              "instance {} is already running",
              instance.id
-@@ -1410,6 +1420,8 @@ pub async fn launch_minecraft(
-             &instance.id,
+@@ -1447,6 +1457,8 @@ pub async fn launch_minecraft(
              &instance.path,
              &instance.name,
+             &sandbox_env,
 +            &credentials.offline_profile.name,
 +            additional,
              command,
+             wrapper,
              post_exit_hook,
-             env_args,
 diff --git a/packages/app-lib/src/state/process.rs b/packages/app-lib/src/state/process.rs
-index 5e94281..46778bd 100644
+index 8bded90..da623e1 100644
 --- a/packages/app-lib/src/state/process.rs
 +++ b/packages/app-lib/src/state/process.rs
-@@ -55,37 +55,74 @@ impl LogRingBuffer {
+@@ -57,37 +57,74 @@ impl LogRingBuffer {
      fn get_all(&self) -> Vec<String> {
          self.lines.iter().cloned().collect()
      }
@@ -787,49 +788,50 @@ index 5e94281..46778bd 100644
  }
  
  async fn clear_persisted_process(
-@@ -209,6 +246,10 @@ impl ProcessManager {
-         instance_id: &str,
+@@ -212,6 +249,10 @@ impl ProcessManager {
          instance_path: &str,
          instance_name: &str,
+         sandbox_env: &SandboxEnv,
 +        account_name: &str,
 +        // Whether the instance is already running and this is another copy of
 +        // it, whose log joins the one already being written.
 +        additional: bool,
-         mut mc_command: Command,
+         mc_command: MinecraftCommand,
+         wrapper: Option<Vec<String>>,
          post_exit_command: Option<String>,
-         post_exit_env_vars: Vec<(String, String)>,
-@@ -239,13 +280,17 @@ impl ProcessManager {
- 
-         let log_path = logs_folder.join(LAUNCHER_LOG_PATH);
+@@ -235,16 +276,27 @@ impl ProcessManager {
+         let relative_log_path = PathBuf::from_iter(LAUNCHER_LOG_PATH);
+         let log_path = instance_dir.join(&relative_log_path);
  
 -        clear_log_buffer(instance_id);
 +        let process_uuid = Uuid::new_v4();
 +        note_new_process(instance_id, process_uuid, additional);
  
-         {
-+            // One log file per instance: another copy appends to it rather than
-+            // wiping what the running one is still writing.
-             let mut log_file = OpenOptions::new()
-                 .write(true)
-                 .create(true)
--                .truncate(true)
-+                .append(additional)
-+                .truncate(!additional)
-                 .open(&log_path)
-                 .map_err(|e| IOError::with_path(e, &log_path))?;
- 
-@@ -258,6 +303,10 @@ impl ProcessManager {
-             .map_err(|e| IOError::with_path(e, &log_path))?;
-             writeln!(log_file, "# Instance: {instance_path} \n")
-                 .map_err(|e| IOError::with_path(e, &log_path))?;
+-        let log_header = format!(
+-            "# Minecraft launcher log started at {}\n# Instance: {instance_path} \n\n\n",
++        let mut log_header = format!(
++            "# Minecraft launcher log started at {}\n# Instance: {instance_path} \n\n",
+             chrono::Local::now().format("%Y-%m-%d %H:%M:%S")
+         );
++        if additional {
++            log_header.push_str(&format!("# Another copy, as {account_name}\n"));
++        }
++        log_header.push('\n');
++        // One log file per instance: another copy appends to it rather than
++        // wiping what the running one is still writing.
+         let log_file = open_no_follow(
+             &instance_dir,
+             &relative_log_path,
+-            OpenMode::Truncate,
 +            if additional {
-+                writeln!(log_file, "# Another copy, as {account_name}")
-+                    .map_err(|e| IOError::with_path(e, &log_path))?;
-+            }
-             writeln!(log_file).map_err(|e| IOError::with_path(e, &log_path))?;
-         }
- 
-@@ -269,11 +318,12 @@ impl ProcessManager {
++                OpenMode::Append
++            } else {
++                OpenMode::Truncate
++            },
+         )
+         .and_then(|mut file| {
+             file.write_all(log_header.as_bytes())?;
+@@ -324,11 +376,12 @@ impl ProcessManager {
  
          let mut process = Process {
              metadata: ProcessMetadata {
@@ -843,7 +845,35 @@ index 5e94281..46778bd 100644
              },
              child: mc_proc,
              rpc_server,
-@@ -375,7 +425,7 @@ impl ProcessManager {
+@@ -339,11 +392,13 @@ impl ProcessManager {
+             let log_file = log_file.clone();
+             let instance_id = metadata.instance_id.clone();
+             let instance_path = metadata.instance_path.clone();
++            let process_uuid = metadata.uuid;
+             let pool = state.pool.clone();
+             tokio::spawn(async move {
+                 Process::process_output(
+                     &instance_id,
+                     &instance_path,
++                    process_uuid,
+                     stdout,
+                     log_file,
+                     xml_logging,
+@@ -357,11 +412,13 @@ impl ProcessManager {
+             let log_file = log_file.clone();
+             let instance_id = metadata.instance_id.clone();
+             let instance_path = metadata.instance_path.clone();
++            let process_uuid = metadata.uuid;
+             let pool = state.pool.clone();
+             tokio::spawn(async move {
+                 Process::process_output(
+                     &instance_id,
+                     &instance_path,
++                    process_uuid,
+                     stderr,
+                     log_file,
+                     xml_logging,
+@@ -477,7 +534,7 @@ impl ProcessManager {
                  tracing::warn!("Failed to write exit status to log file: {e}");
              }
  
@@ -852,7 +882,7 @@ index 5e94281..46778bd 100644
              let output_tail = output
                  .iter()
                  .skip(output.len().saturating_sub(LAUNCH_FAILURE_OUTPUT_LINES))
-@@ -467,6 +517,10 @@ pub struct ProcessMetadata {
+@@ -580,6 +637,10 @@ pub struct ProcessMetadata {
      pub instance_id: String,
      pub instance_path: String,
      pub instance_name: String,
@@ -863,29 +893,15 @@ index 5e94281..46778bd 100644
      pub start_time: DateTime<Utc>,
  }
  
-@@ -506,11 +560,13 @@ impl Process {
-         let instance_id = metadata.instance_id.clone();
-         let instance_path = metadata.instance_path.clone();
-         let log_path = log_path.to_path_buf();
-+        let process_uuid = metadata.uuid;
-         let pool = pool.clone();
-         tokio::spawn(async move {
-             Process::process_output(
-                 &instance_id,
-                 &instance_path,
-+                process_uuid,
-                 reader,
-                 log_path,
-                 xml_logging,
-@@ -523,6 +579,7 @@ impl Process {
+@@ -608,6 +669,7 @@ impl Process {
      async fn process_output<R>(
          instance_id: &str,
          _instance_path: &str,
 +        process_uuid: Uuid,
          reader: R,
-         log_path: impl AsRef<Path>,
+         log_file: Option<Arc<File>>,
          xml_logging: bool,
-@@ -645,6 +702,7 @@ impl Process {
+@@ -731,6 +793,7 @@ impl Process {
  
                                  Self::emit_log4j_event(
                                      instance_id,
@@ -893,7 +909,7 @@ index 5e94281..46778bd 100644
                                      &current_event,
                                  );
                              }
-@@ -690,6 +748,7 @@ impl Process {
+@@ -776,6 +839,7 @@ impl Process {
  
                                      Self::emit_log4j_event(
                                          instance_id,
@@ -901,7 +917,7 @@ index 5e94281..46778bd 100644
                                          &current_event,
                                      );
                                  }
-@@ -715,7 +774,11 @@ impl Process {
+@@ -801,7 +865,11 @@ impl Process {
                                      e
                                  );
                              }
@@ -914,8 +930,8 @@ index 5e94281..46778bd 100644
                          }
                      }
                      Ok(Event::CData(e)) if in_message || in_throwable => {
-@@ -739,7 +802,11 @@ impl Process {
-                     if let Err(e) = Self::append_to_log_file(&log_path, &line) {
+@@ -827,7 +895,11 @@ impl Process {
+                     {
                          tracing::warn!("Failed to write to log file: {}", e);
                      }
 -                    Self::emit_legacy_log(instance_id, line.trim_ascii_end());
@@ -927,7 +943,7 @@ index 5e94281..46778bd 100644
                      if let Err(e) = Self::maybe_handle_old_server_join_logging(
                          instance_id,
                          line.trim_ascii_end(),
-@@ -799,13 +866,17 @@ impl Process {
+@@ -887,13 +959,17 @@ impl Process {
          ))
      }
  
@@ -948,7 +964,7 @@ index 5e94281..46778bd 100644
              }
          }
  
-@@ -814,6 +885,7 @@ impl Process {
+@@ -902,6 +978,7 @@ impl Process {
              let event_state = crate::EventState::get();
              let _ = event_state.send(crate::event::AppEvent::Log(LogPayload {
                  instance_id: instance_id.to_string(),
@@ -956,7 +972,7 @@ index 5e94281..46778bd 100644
                  event: LogEvent::Log4j(event.clone()),
              }));
          }
-@@ -823,14 +895,15 @@ impl Process {
+@@ -911,14 +988,15 @@ impl Process {
          }
      }
  
@@ -974,3 +990,41 @@ index 5e94281..46778bd 100644
                  event: LogEvent::Legacy {
                      message: message.to_string(),
                  },
+diff --git a/packages/app-lib/src/util/io.rs b/packages/app-lib/src/util/io.rs
+index ca9b604..408f6b2 100644
+--- a/packages/app-lib/src/util/io.rs
++++ b/packages/app-lib/src/util/io.rs
+@@ -153,6 +153,8 @@ pub enum OpenMode {
+     Read,
+     /// Empties the file, and opens it for appending.
+     Truncate,
++    /// Opens the file for appending, keeping what is in it.
++    Append,
+ }
+ 
+ /// Opens a file in a folder which can be modified by the game, such as an instance.
+@@ -195,7 +197,7 @@ pub fn open_no_follow(
+ 
+     let (flags, create_mode) = match mode {
+         OpenMode::Read => (OFlags::RDONLY, Mode::empty()),
+-        OpenMode::Truncate => (
++        OpenMode::Truncate | OpenMode::Append => (
+             OFlags::WRONLY | OFlags::APPEND | OFlags::CREATE,
+             Mode::from_raw_mode(0o666),
+         ),
+@@ -307,6 +309,15 @@ pub fn open_no_follow(
+             std::fs::File::create(&path)?;
+             std::fs::OpenOptions::new().append(true).open(path)
+         }
++        OpenMode::Append => {
++            if let Some(parent) = path.parent() {
++                std::fs::create_dir_all(parent)?;
++            }
++            std::fs::OpenOptions::new()
++                .create(true)
++                .append(true)
++                .open(path)
++        }
+     }
+ }
+ 

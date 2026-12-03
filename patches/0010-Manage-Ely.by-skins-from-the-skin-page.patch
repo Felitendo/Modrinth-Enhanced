@@ -845,7 +845,7 @@ index 6e13999..86b35fa 100644
  	<div v-if="!currentUser" class="sticky w-full bottom-0 z-20 p-4 pt-0">
  		<div
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index b8947a6..7be6b32 100644
+index ff98fb0..d7fa6c0 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -27,6 +27,23 @@ fn main() {
@@ -1276,10 +1276,10 @@ index 90b0f62..998045a 100644
  pub mod install;
  pub mod instance;
 diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
-index 40ee8dd..8d43efb 100644
+index 2fe2cc2..ba75d3d 100644
 --- a/apps/app/src/main.rs
 +++ b/apps/app/src/main.rs
-@@ -316,6 +316,7 @@ fn main() {
+@@ -325,6 +325,7 @@ fn main() {
  
      builder = builder
          .plugin(api::auth::init())
@@ -1432,7 +1432,7 @@ index 0000000..7536cae
 +    Ok(bytes.to_vec())
 +}
 diff --git a/packages/app-lib/src/api/mod.rs b/packages/app-lib/src/api/mod.rs
-index 20faa82..c0260ad 100644
+index c9c02bd..a7fd193 100644
 --- a/packages/app-lib/src/api/mod.rs
 +++ b/packages/app-lib/src/api/mod.rs
 @@ -2,6 +2,7 @@

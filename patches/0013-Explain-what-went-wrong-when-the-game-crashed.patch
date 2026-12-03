@@ -880,7 +880,7 @@ index fd29e3a..9040012 100644
  })
  </script>
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index ed68658..7967939 100644
+index aa50eeb..92f0242 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -44,6 +44,17 @@ fn main() {
@@ -970,10 +970,10 @@ index 998045a..a9d0aa3 100644
  pub mod import;
  pub mod install;
 diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
-index 8d43efb..ed3457c 100644
+index ba75d3d..4b9ea12 100644
 --- a/apps/app/src/main.rs
 +++ b/apps/app/src/main.rs
-@@ -317,6 +317,7 @@ fn main() {
+@@ -326,6 +326,7 @@ fn main() {
      builder = builder
          .plugin(api::auth::init())
          .plugin(api::ely_skins::init())
@@ -2075,7 +2075,7 @@ index 0000000..9a6f7e8
 +    }
 +}
 diff --git a/packages/app-lib/src/api/mod.rs b/packages/app-lib/src/api/mod.rs
-index c0260ad..0952f9d 100644
+index a7fd193..96ee281 100644
 --- a/packages/app-lib/src/api/mod.rs
 +++ b/packages/app-lib/src/api/mod.rs
 @@ -1,6 +1,7 @@

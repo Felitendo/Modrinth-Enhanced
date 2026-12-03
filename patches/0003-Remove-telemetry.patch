@@ -304,10 +304,10 @@ index bb20aa9..46a9749 100644
 +	void router
  }
 diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
-index 090e5b1..82d6c91 100644
+index 026ee09..1832b3c 100644
 --- a/apps/app-frontend/src/locales/en-US/index.json
 +++ b/apps/app-frontend/src/locales/en-US/index.json
-@@ -2967,22 +2967,7 @@
+@@ -2970,22 +2970,7 @@
      "message": "Discord Rich Presence"
    },
    "app.settings.privacy.telemetry.description": {
@@ -332,10 +332,10 @@ index 090e5b1..82d6c91 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetry"
 diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
-index b09e2aa..b204c07 100644
+index ff18c84..57ee92a 100644
 --- a/apps/app/tauri.conf.json
 +++ b/apps/app/tauri.conf.json
-@@ -102,12 +102,12 @@
+@@ -103,12 +103,12 @@
  			"capabilities": ["ads", "core", "plugins"],
  			"csp": {
  				"default-src": "'self' customprotocol: asset:",
@@ -352,7 +352,7 @@ index b09e2aa..b204c07 100644
  			}
  		}
 diff --git a/packages/app-lib/src/api/instance/run.rs b/packages/app-lib/src/api/instance/run.rs
-index 16f406b..744afe1 100644
+index ae704b0..6016998 100644
 --- a/packages/app-lib/src/api/instance/run.rs
 +++ b/packages/app-lib/src/api/instance/run.rs
 @@ -6,14 +6,11 @@ use crate::state::{
@@ -370,7 +370,7 @@ index 16f406b..744afe1 100644
  
  #[derive(Debug, Clone)]
  pub enum QuickPlayType {
-@@ -226,54 +223,10 @@ async fn run_credentials(
+@@ -228,54 +225,10 @@ async fn run_credentials(
          mc_set_options.push(("fullscreen".to_string(), "true".to_string()));
      }
  
@@ -429,7 +429,7 @@ index 16f406b..744afe1 100644
  
      let analytics_source = match quick_play_type {
          QuickPlayType::None => "Instance",
-@@ -307,21 +260,6 @@ async fn run_credentials(
+@@ -310,21 +263,6 @@ async fn run_credentials(
      Ok(process)
  }
  
@@ -451,7 +451,7 @@ index 16f406b..744afe1 100644
  pub async fn kill(instance_id: &str) -> crate::Result<()> {
      let state = State::get().await?;
      let processes =
-@@ -381,13 +319,12 @@ pub async fn try_update_playtime_by_instance_id(
+@@ -384,13 +322,12 @@ pub async fn try_update_playtime_by_instance_id(
              }
          }
  

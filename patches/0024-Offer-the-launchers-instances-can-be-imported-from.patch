@@ -61,10 +61,10 @@ index 34cf250..bfc728e 100644
  /// null if it can't be found or doesn't exist
  /// eg: get_default_launcher_path("MultiMC")
 diff --git a/apps/app-frontend/src/providers/setup/creation-modal.ts b/apps/app-frontend/src/providers/setup/creation-modal.ts
-index 3c4dde4..63f2b8e 100644
+index 31fa643..f85436b 100644
 --- a/apps/app-frontend/src/providers/setup/creation-modal.ts
 +++ b/apps/app-frontend/src/providers/setup/creation-modal.ts
-@@ -111,7 +111,12 @@ export function setupCreationModal(
+@@ -112,7 +112,12 @@ export function setupCreationModal(
  					if (!launcher || instanceSet.size === 0) continue
  					for (const name of instanceSet) {
  						importCount += 1
@@ -135,7 +135,7 @@ index 851e44d..752832c 100644
  			return (await get_importable_instances(launcherName, path)) ?? []
  		},
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 859086a..7d30d90 100644
+index 06bdbcb..1181e94 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -108,6 +108,7 @@ fn main() {

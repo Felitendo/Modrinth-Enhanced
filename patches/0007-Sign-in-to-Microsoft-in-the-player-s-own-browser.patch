@@ -26,9 +26,9 @@ modal for anyone the browser does not work out for.
  apps/app/build.rs                             |   2 +
  apps/app/src/api/auth.rs                      |  57 +++++
  packages/app-lib/src/api/minecraft_auth.rs    |  30 +++
- packages/app-lib/src/api/mod.rs               |   7 +-
+ packages/app-lib/src/api/mod.rs               |  12 +-
  packages/app-lib/src/state/minecraft_auth.rs  | 150 +++++++++++-
- 10 files changed, 495 insertions(+), 42 deletions(-)
+ 10 files changed, 497 insertions(+), 45 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue
 
 diff --git a/apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue b/apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue
@@ -430,7 +430,7 @@ index 57580ff..9b2408e 100644
   * Adds an offline account with the given username and makes it the active one.
   *
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 6f8a403..b8947a6 100644
+index c5ac607..ff98fb0 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -14,6 +14,8 @@ fn main() {
@@ -566,23 +566,28 @@ index 3da6322..d23ac26 100644
  /// makes it the active account.
  ///
 diff --git a/packages/app-lib/src/api/mod.rs b/packages/app-lib/src/api/mod.rs
-index 33b12d1..20faa82 100644
+index 9308475..c9c02bd 100644
 --- a/packages/app-lib/src/api/mod.rs
 +++ b/packages/app-lib/src/api/mod.rs
-@@ -32,9 +32,10 @@ pub mod data {
+@@ -32,12 +32,12 @@ pub mod data {
          InstanceInstallTarget, InstanceLaunchOverridesPatch, InstanceLink,
          InstanceMetadata, InstanceSyncedOption, InstanceSyncedOptions,
          InstanceTabVisibility, JavaVersion, LinkedModpackInfo, MemorySettings,
 -        ModLoader, ModrinthCredentials, OnboardingChecklist, Organization,
 -        OwnerType, ProcessMetadata, Project, ProjectType, ProjectV3,
--        SearchResult, SearchResults, SearchResultsV3, Settings,
+-        SandboxMode, SandboxOverrides, SandboxSettings, SearchResult,
+-        SearchResults, SearchResultsV3, Settings, SharedInstanceAttachment,
+-        SharedInstanceRole, TeamMember, Theme, User, UserFriend, Version,
+-        WindowSize,
 +        MinecraftDeviceCode, MinecraftLoginFlow, ModLoader, ModrinthCredentials,
 +        OnboardingChecklist, Organization, OwnerType, ProcessMetadata, Project,
-+        ProjectType, ProjectV3, SearchResult, SearchResults, SearchResultsV3,
-+        Settings,
-         SharedInstanceAttachment, SharedInstanceRole, TeamMember, Theme, User,
-         UserFriend, Version, WindowSize,
++        ProjectType, ProjectV3, SandboxMode, SandboxOverrides, SandboxSettings,
++        SearchResult, SearchResults, SearchResultsV3, Settings,
++        SharedInstanceAttachment, SharedInstanceRole, TeamMember, Theme, User,
++        UserFriend, Version, WindowSize,
      };
+     pub use ariadne::users::UserStatus;
+     pub use modrinth_content_management::{
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
 index 3d5cccf..2379041 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs

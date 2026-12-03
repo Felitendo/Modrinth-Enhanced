@@ -8,10 +8,10 @@ Subject: [PATCH] Stay behind the game while another instance is running
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/packages/app-lib/src/state/process.rs b/packages/app-lib/src/state/process.rs
-index 46778bd..f6ed7ad 100644
+index da623e1..b2ab544 100644
 --- a/packages/app-lib/src/state/process.rs
 +++ b/packages/app-lib/src/state/process.rs
-@@ -1165,8 +1165,11 @@ impl Process {
+@@ -1254,8 +1254,11 @@ impl Process {
  
          let _ = state.presence.friends_socket.update_status(None).await;
  

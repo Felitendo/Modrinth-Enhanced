@@ -21,7 +21,7 @@ migration and does not sync to Modrinth.
 The agent code comes from Noctrinth (https://github.com/Everelsu/Noctrinth).
 ---
  .../src/composables/use-app-settings.ts       |   1 +
- .../settings/display/features-settings.vue    |  69 ++
+ .../settings/display/features-settings.vue    |  81 +-
  apps/app-frontend/src/helpers/utils.js        |   4 +
  apps/app/build.rs                             |   1 +
  apps/app/src/api/utils.rs                     |  14 +
@@ -35,12 +35,12 @@ The agent code comes from Noctrinth (https://github.com/Everelsu/Noctrinth).
  .../theseus/agent/skins/SkinSource.java       | 706 ++++++++++++++++++
  .../theseus/agent/skins/SkinSystemSource.java |  27 +
  .../SessionServiceTransformer.java            | 258 +++++++
- packages/app-lib/src/launcher/args.rs         |  32 +-
+ packages/app-lib/src/launcher/args.rs         |  30 +
  packages/app-lib/src/launcher/mod.rs          |  23 +
  packages/app-lib/src/state/dirs.rs            |   8 +
  .../src/state/dirs/move_app_directory.rs      |   3 +-
  packages/app-lib/src/state/settings.rs        |   1 +
- 20 files changed, 2251 insertions(+), 2 deletions(-)
+ 20 files changed, 2255 insertions(+), 8 deletions(-)
  create mode 100644 packages/app-lib/java/src/main/java/com/modrinth/theseus/agent/skins/Http.java
  create mode 100644 packages/app-lib/java/src/main/java/com/modrinth/theseus/agent/skins/LocalSource.java
  create mode 100644 packages/app-lib/java/src/main/java/com/modrinth/theseus/agent/skins/LocalTextures.java
@@ -52,10 +52,10 @@ The agent code comes from Noctrinth (https://github.com/Everelsu/Noctrinth).
  create mode 100644 packages/app-lib/java/src/main/java/com/modrinth/theseus/agent/transformers/SessionServiceTransformer.java
 
 diff --git a/apps/app-frontend/src/composables/use-app-settings.ts b/apps/app-frontend/src/composables/use-app-settings.ts
-index a0949de..1c9c711 100644
+index 3150dfe..afa1f36 100644
 --- a/apps/app-frontend/src/composables/use-app-settings.ts
 +++ b/apps/app-frontend/src/composables/use-app-settings.ts
-@@ -14,6 +14,7 @@ export const DEFAULT_FEATURE_FLAGS = {
+@@ -15,6 +15,7 @@ export const DEFAULT_FEATURE_FLAGS = {
  	news_collapsed: false,
  	sidebar_fold_explained: false,
  	right_sidebar_collapsed: false,
@@ -64,7 +64,7 @@ index a0949de..1c9c711 100644
  
  export type FeatureFlag = keyof typeof DEFAULT_FEATURE_FLAGS
 diff --git a/apps/app-frontend/src/features/settings/display/features-settings.vue b/apps/app-frontend/src/features/settings/display/features-settings.vue
-index b974c00..85e32a8 100644
+index bd74480..45e76d7 100644
 --- a/apps/app-frontend/src/features/settings/display/features-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/features-settings.vue
 @@ -1,5 +1,7 @@
@@ -75,7 +75,7 @@ index b974c00..85e32a8 100644
  	defineMessages,
  	injectAuth,
  	injectNotificationManager,
-@@ -31,6 +33,7 @@ import {
+@@ -30,6 +32,7 @@ import {
  	set,
  } from '@/helpers/settings.ts'
  import { globalSyncedOptionsQueryOptions, syncedOptionsKeys } from '@/helpers/synced-options'
@@ -83,7 +83,7 @@ index b974c00..85e32a8 100644
  import { screenshotKeys } from '@/pages/instance/query-options.ts'
  
  const appSettings = useAppSettings()
-@@ -43,6 +46,7 @@ const quickInstances = useQuickInstanceLimit()
+@@ -41,6 +44,7 @@ const quickInstances = useQuickInstanceLimit()
  const queryClient = useQueryClient()
  
  const showHostingFlag: FeatureFlag = 'show_hosting_in_sidebar'
@@ -91,7 +91,7 @@ index b974c00..85e32a8 100644
  
  const messages = defineMessages({
  	syncAcrossDevicesTitle: {
-@@ -125,6 +129,32 @@ const messages = defineMessages({
+@@ -123,6 +127,32 @@ const messages = defineMessages({
  		id: 'app.features-settings.show-jump-in.description',
  		defaultMessage: 'Show recently played worlds and instances at the top of the Play page.',
  	},
@@ -123,41 +123,54 @@ index b974c00..85e32a8 100644
 +	},
  })
  
- type FeaturesSettingsState = {
-@@ -135,6 +165,7 @@ type FeaturesSettingsState = {
- 	showAllScreenshots: boolean
- 	showSkinSelector: boolean
- 	showHosting: boolean
-+	universalSkins: boolean
- 	quickInstanceCount: number
- 	showJumpIn: boolean
+ type FeatureSettingKey =
+@@ -146,10 +176,11 @@ await Promise.all([settingsQuery.suspense(), globalOptionsQuery.suspense()])
+ 
+ const settings = computed(() => settingsQuery.data.value!)
+ const showAllScreenshots = computed(() => globalOptionsQuery.data.value!.screenshots)
+-const showHosting = computed(() => showHostingOf(settings.value))
++const showHosting = computed(() => flagOf(settings.value, showHostingFlag))
++const universalSkins = computed(() => flagOf(settings.value, universalSkinsFlag))
+ 
+-function showHostingOf(value: AppSettings): boolean {
+-	return value.feature_flags[showHostingFlag] ?? DEFAULT_FEATURE_FLAGS[showHostingFlag]
++function flagOf(value: AppSettings, flag: FeatureFlag): boolean {
++	return value.feature_flags[flag] ?? DEFAULT_FEATURE_FLAGS[flag]
  }
-@@ -155,6 +186,8 @@ function getFeaturesSettingsState(
- 		showAllScreenshots: globalSyncedOptions.screenshots,
- 		showSkinSelector: settings.show_skin_selector_in_sidebar,
- 		showHosting: settings.feature_flags[showHostingFlag] ?? DEFAULT_FEATURE_FLAGS[showHostingFlag],
-+		universalSkins:
-+			settings.feature_flags[universalSkinsFlag] ?? DEFAULT_FEATURE_FLAGS[universalSkinsFlag],
- 		quickInstanceCount: quickInstances.limit.value ?? QUICK_INSTANCE_LIMIT_MAX,
- 		showJumpIn: settings.show_jump_in,
- 	}
-@@ -196,6 +229,7 @@ const settingsMutation = useMutation({
- 			feature_flags: {
- 				...latestSettings.feature_flags,
- 				[showHostingFlag]: value.showHosting,
-+				[universalSkinsFlag]: value.universalSkins,
- 			},
- 		}
  
-@@ -219,6 +253,7 @@ const settingsMutation = useMutation({
- 		appSettings.showSkinSelectorInSidebar = value.showSkinSelector
- 		appSettings.showJumpIn = value.showJumpIn
- 		appSettings.featureFlags[showHostingFlag] = value.showHosting
-+		appSettings.featureFlags[universalSkinsFlag] = value.universalSkins
+ const pendingQuickInstanceCount = ref<number | null>(null)
+@@ -164,7 +195,8 @@ function applyFeatureSettings(value: AppSettings): void {
+ 	appSettings.showScreenshotsTabInInstances = value.show_screenshots_tab_in_instances
+ 	appSettings.showSkinSelectorInSidebar = value.show_skin_selector_in_sidebar
+ 	appSettings.showJumpIn = value.show_jump_in
+-	appSettings.featureFlags[showHostingFlag] = showHostingOf(value)
++	appSettings.featureFlags[showHostingFlag] = flagOf(value, showHostingFlag)
++	appSettings.featureFlags[universalSkinsFlag] = flagOf(value, universalSkinsFlag)
+ }
  
- 		if (updateQuickInstanceCount) {
- 			quickInstances.setLimit(value.quickInstanceCount)
-@@ -412,6 +447,40 @@ onBeforeUnmount(() => {
+ const settingsMutation = useMutation({
+@@ -254,9 +286,9 @@ function updateSetting<K extends FeatureSettingKey>(key: K, value: AppSettings[K
+ 	settingsMutation.mutate({ settings: { [key]: value } as Pick<AppSettings, K> })
+ }
+ 
+-function updateShowHosting(enabled: boolean): void {
++function updateFeatureFlag(flag: FeatureFlag, enabled: boolean): void {
+ 	settingsMutation.mutate({
+-		settings: { feature_flags: { ...settings.value.feature_flags, [showHostingFlag]: enabled } },
++		settings: { feature_flags: { ...settings.value.feature_flags, [flag]: enabled } },
+ 	})
+ }
+ 
+@@ -406,7 +438,7 @@ onBeforeUnmount(flushQuickInstanceCount)
+ 					id="show-hosting-in-sidebar"
+ 					:model-value="showHosting"
+ 					:aria-label="formatMessage(messages.showHostingTitle)"
+-					@update:model-value="updateShowHosting"
++					@update:model-value="updateFeatureFlag(showHostingFlag, $event)"
+ 				/>
+ 			</div>
+ 
+@@ -430,6 +462,41 @@ onBeforeUnmount(flushQuickInstanceCount)
  		</div>
  	</section>
  
@@ -175,8 +188,9 @@ index b974c00..85e32a8 100644
 +				</div>
 +				<Toggle
 +					id="universal-skins"
-+					v-model="current.universalSkins"
++					:model-value="universalSkins"
 +					:aria-label="formatMessage(messages.universalSkinsTitle)"
++					@update:model-value="updateFeatureFlag(universalSkinsFlag, $event)"
 +				/>
 +			</div>
 +
@@ -214,10 +228,10 @@ index f6e99d3..f06e812 100644
  export async function showInstanceInFolder(instanceId) {
  	const fullPath = await get_full_path(instanceId)
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 7be6b32..1ccb6df 100644
+index d7fa6c0..155e6fd 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
-@@ -429,6 +429,7 @@ fn main() {
+@@ -430,6 +430,7 @@ fn main() {
                          "show_app_db_backups_folder",
                          "export_debug_info",
                          "cancel_debug_info_export",
@@ -2428,19 +2442,12 @@ index 0000000..b64057e
 +    }
 +}
 diff --git a/packages/app-lib/src/launcher/args.rs b/packages/app-lib/src/launcher/args.rs
-index a59dcc7..0f1a4ad 100644
+index 548d84d..5be66f4 100644
 --- a/packages/app-lib/src/launcher/args.rs
 +++ b/packages/app-lib/src/launcher/args.rs
-@@ -19,12 +19,31 @@ use minecraft_meta_manifest::{
- };
- use std::io::{BufRead, BufReader, ErrorKind};
- use std::net::SocketAddr;
--use std::path::Path;
-+use std::path::{Path, PathBuf};
- use uuid::Uuid;
- 
- // Replaces the space separator with a newline character, as to not split the arguments
- const TEMPORARY_REPLACE_CHAR: &str = "\n";
+@@ -30,6 +30,25 @@ const LAUNCHER_MANAGED_JVM_ARGUMENTS: &[&str] = &[
+     "-Dmodrinth.internal.ipc.port",
+ ];
  
 +/// Where the agent in `theseus.jar` looks a skin up when the server sent none.
 +///
@@ -2464,15 +2471,15 @@ index a59dcc7..0f1a4ad 100644
  pub fn get_class_paths(
      libraries_path: &Path,
      libraries: &[Library],
-@@ -119,6 +138,7 @@ pub fn get_jvm_arguments(
+@@ -109,6 +128,7 @@ pub fn get_jvm_arguments(
+     java_major_version: u32,
+     quick_play_type: &QuickPlayType,
      quick_play_version: QuickPlayVersion,
-     log_config: Option<&LoggingConfiguration>,
-     ipc_addr: SocketAddr,
 +    skins: Option<&SkinLookup>,
  ) -> crate::Result<Vec<String>> {
      let mut parsed_arguments = Vec::new();
  
-@@ -201,6 +221,16 @@ pub fn get_jvm_arguments(
+@@ -157,6 +177,16 @@ pub fn get_jvm_arguments(
          parsed_arguments.push(DISABLE_BASE64_INTRINSICS.to_string());
      }
  
@@ -2486,14 +2493,14 @@ index a59dcc7..0f1a4ad 100644
 +        ]);
 +    }
 +
-     for arg in custom_args {
-         if !arg.is_empty() {
-             parsed_arguments.push(arg);
+     for argument in custom_args {
+         if argument.is_empty() {
+             continue;
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index ec95dfb..e0f61fe 100644
+index d2f1ea0..24bbdbb 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -1193,6 +1193,28 @@ pub async fn launch_minecraft(
+@@ -1217,6 +1217,28 @@ pub async fn launch_minecraft(
  
      let rpc_server = RpcServerBuilder::new().launch().await?;
  
@@ -2519,22 +2526,22 @@ index ec95dfb..e0f61fe 100644
 +        None
 +    };
 +
-     command.args(
-         args::get_jvm_arguments(
-             args.get(&d::minecraft::ArgumentType::Jvm)
-@@ -1220,6 +1242,7 @@ pub async fn launch_minecraft(
-                 .as_ref()
-                 .and_then(|x| x.get(&LoggingSide::Client)),
-             rpc_server.address(),
-+            skins.as_ref(),
-         )?
-         .into_iter(),
-     );
+     let libraries_dir = state.directories.libraries_dir();
+     let mut classpath = vec![client_path];
+     classpath.extend(args::get_class_paths(
+@@ -1237,6 +1259,7 @@ pub async fn launch_minecraft(
+         java_version.parsed_version,
+         &quick_play_type,
+         quick_play_version,
++        skins.as_ref(),
+     )?;
+ 
+     // Minecraft asks Mojang who the player is, and an Ely.by account is not a
 diff --git a/packages/app-lib/src/state/dirs.rs b/packages/app-lib/src/state/dirs.rs
-index 99f5aae..5ff0b15 100644
+index ac69301..102e44e 100644
 --- a/packages/app-lib/src/state/dirs.rs
 +++ b/packages/app-lib/src/state/dirs.rs
-@@ -13,6 +13,7 @@ pub const INSTANCES_FOLDER_NAME: &str = "profiles";
+@@ -14,6 +14,7 @@ pub const INSTANCE_DATA_FOLDER_NAME: &str = "instance-data";
  pub const METADATA_FOLDER_NAME: &str = "meta";
  pub const SYNCED_OPTIONS_FOLDER_NAME: &str = "synced-options";
  pub const STORE_FOLDER_NAME: &str = "store";
@@ -2542,7 +2549,7 @@ index 99f5aae..5ff0b15 100644
  
  #[derive(Clone, Debug)]
  pub struct DirectoryInfo {
-@@ -175,6 +176,13 @@ impl DirectoryInfo {
+@@ -192,6 +193,13 @@ impl DirectoryInfo {
          self.config_dir.join(SYNCED_OPTIONS_FOLDER_NAME)
      }
  
@@ -2557,7 +2564,7 @@ index 99f5aae..5ff0b15 100644
      #[inline]
      pub fn instance_logs_dir(&self, instance_path: &str) -> PathBuf {
 diff --git a/packages/app-lib/src/state/dirs/move_app_directory.rs b/packages/app-lib/src/state/dirs/move_app_directory.rs
-index b7abaa1..a5ff79a 100644
+index b7af402..72161d7 100644
 --- a/packages/app-lib/src/state/dirs/move_app_directory.rs
 +++ b/packages/app-lib/src/state/dirs/move_app_directory.rs
 @@ -78,13 +78,14 @@ const PROTECTED_TARGETS_KEY: &str = "store_directory_move_protected";
@@ -2577,10 +2584,10 @@ index b7abaa1..a5ff79a 100644
  pub(crate) async fn relocate_tree(from: &Path, to: &Path) -> crate::Result<()> {
      if !fs::try_exists(from).await? {
 diff --git a/packages/app-lib/src/state/settings.rs b/packages/app-lib/src/state/settings.rs
-index da9a404..a8ac389 100644
+index e1ed55f..a253d3b 100644
 --- a/packages/app-lib/src/state/settings.rs
 +++ b/packages/app-lib/src/state/settings.rs
-@@ -109,6 +109,7 @@ pub enum FeatureFlag {
+@@ -111,6 +111,7 @@ pub enum FeatureFlag {
      NewsCollapsed,
      SidebarFoldExplained,
      RightSidebarCollapsed,
