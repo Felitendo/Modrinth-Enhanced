@@ -1444,10 +1444,10 @@ index c9c02bd..a7fd193 100644
  pub mod handler;
  pub mod instance;
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 2379041..14d60cc 100644
+index b27863e..374941b 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -1139,12 +1139,14 @@ impl Serialize for Credentials {
+@@ -1222,12 +1222,14 @@ impl Serialize for Credentials {
                  ),
          };
  

@@ -475,7 +475,7 @@ index 0825ed6..7908f8b 100644
      server: AuthServer,
      username: &str,
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 30e76fb..17ca6a5 100644
+index a2a1639..b772af9 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
 @@ -1,5 +1,6 @@
@@ -486,7 +486,7 @@ index 30e76fb..17ca6a5 100644
  use anyhow::Context;
  use base64::Engine;
  use base64::prelude::{BASE64_STANDARD, BASE64_URL_SAFE_NO_PAD};
-@@ -443,6 +444,294 @@ const ELY_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:ely:";
+@@ -454,6 +455,294 @@ const ELY_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:ely:";
  /// holds a bare space, so the two always split apart again.
  const AUTHLIB_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:authlib:";
  
@@ -781,7 +781,7 @@ index 30e76fb..17ca6a5 100644
  /// Ely.by's Yggdrasil endpoints.
  const ELY_AUTHSERVER: &str = "https://authserver.ely.by/auth";
  
-@@ -853,12 +1142,27 @@ impl Credentials {
+@@ -892,12 +1181,27 @@ impl Credentials {
          self.yggdrasil().map(|(server, _)| server)
      }
  
@@ -812,7 +812,7 @@ index 30e76fb..17ca6a5 100644
          }
  
          let (root, client_token) = self
-@@ -868,7 +1172,7 @@ impl Credentials {
+@@ -907,7 +1211,7 @@ impl Credentials {
  
          Some((
              AuthServer::Authlib(root.to_owned()),
@@ -821,7 +821,7 @@ index 30e76fb..17ca6a5 100644
          ))
      }
  
-@@ -1027,6 +1331,59 @@ impl Credentials {
+@@ -1066,6 +1370,59 @@ impl Credentials {
          Ok(true)
      }
  
@@ -881,7 +881,7 @@ index 30e76fb..17ca6a5 100644
      /// Whether the server still accepts this account's access token.
      async fn yggdrasil_token_is_valid(&self, server: &AuthServer) -> bool {
          let response = server
-@@ -1061,17 +1418,30 @@ impl Credentials {
+@@ -1097,17 +1454,30 @@ impl Credentials {
  
          // Yggdrasil servers issue their own tokens and renew them at their own
          // endpoints, so Microsoft is not involved at any point below.

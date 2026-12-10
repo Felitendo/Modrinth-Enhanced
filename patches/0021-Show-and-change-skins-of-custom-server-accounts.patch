@@ -191,10 +191,10 @@ index 822bf33..455ac49 100644
          .iter()
          .find(|skin| {
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 5b8249e..30e76fb 100644
+index 00d3cbd..a2a1639 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -446,6 +446,10 @@ const AUTHLIB_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:authlib:";
+@@ -457,6 +457,10 @@ const AUTHLIB_REFRESH_TOKEN_PREFIX: &str = "modrinth-enhanced:authlib:";
  /// Ely.by's Yggdrasil endpoints.
  const ELY_AUTHSERVER: &str = "https://authserver.ely.by/auth";
  
@@ -205,7 +205,7 @@ index 5b8249e..30e76fb 100644
  /// An account server that speaks Yggdrasil, the protocol Mojang's own used to,
  /// and that authlib-injector can point the game at.
  #[derive(Debug, Clone)]
-@@ -490,6 +494,191 @@ impl AuthServer {
+@@ -501,6 +505,191 @@ impl AuthServer {
          INSECURE_REQWEST_CLIENT.post(url).json(&body).send().await
      }
  
@@ -397,7 +397,7 @@ index 5b8249e..30e76fb 100644
      fn refresh_token(&self, client_token: &str) -> String {
          match self {
              Self::Ely => format!("{ELY_REFRESH_TOKEN_PREFIX}{client_token}"),
-@@ -960,10 +1149,10 @@ impl Credentials {
+@@ -1046,10 +1235,10 @@ impl Credentials {
          &self,
          cache_intent: OnlineProfileCacheIntent,
      ) -> Option<Arc<MinecraftProfile>> {
@@ -412,7 +412,7 @@ index 5b8249e..30e76fb 100644
              return None;
          }
  
-@@ -1013,7 +1202,15 @@ impl Credentials {
+@@ -1099,7 +1288,15 @@ impl Credentials {
              stale_profile
          };
  
@@ -429,7 +429,7 @@ index 5b8249e..30e76fb 100644
              Ok(profile) => {
                  let profile = Arc::new(profile);
                  let cache_entry = ProfileCacheEntry::Hit(Arc::clone(&profile));
-@@ -2103,6 +2300,37 @@ impl Deref for MaybeOnlineMinecraftProfile<'_> {
+@@ -2186,6 +2383,37 @@ impl Deref for MaybeOnlineMinecraftProfile<'_> {
      }
  }
  

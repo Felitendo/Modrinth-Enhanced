@@ -514,10 +514,10 @@ index d4dde83..3da6322 100644
  pub async fn get_default_user() -> crate::Result<Option<uuid::Uuid>> {
      let state = State::get().await?;
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index b15bdd1..d2f1ea0 100644
+index 2539d9b..4a70b17 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -1225,7 +1225,7 @@ pub async fn launch_minecraft(
+@@ -1242,7 +1242,7 @@ pub async fn launch_minecraft(
          &java_version.architecture,
          minecraft_updated,
      )?);
@@ -526,7 +526,7 @@ index b15bdd1..d2f1ea0 100644
          args.get(&d::minecraft::ArgumentType::Jvm)
              .map(|x| x.as_slice()),
          &natives_dir,
-@@ -1239,6 +1239,22 @@ pub async fn launch_minecraft(
+@@ -1256,6 +1256,22 @@ pub async fn launch_minecraft(
          quick_play_version,
      )?;
  
@@ -550,10 +550,10 @@ index b15bdd1..d2f1ea0 100644
          crate::api::instance::reconcile_synced_packs(&instance.id).await
      {
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 77ce9d0..3d5cccf 100644
+index 55c8e88..25068d4 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -392,6 +392,66 @@ pub fn offline_uuid(username: &str) -> Uuid {
+@@ -403,6 +403,66 @@ pub fn offline_uuid(username: &str) -> Uuid {
      Uuid::from_bytes(bytes)
  }
  
@@ -620,7 +620,7 @@ index 77ce9d0..3d5cccf 100644
  /// An entry in the player profile cache, keyed by player UUID.
  pub(super) enum ProfileCacheEntry {
      /// A cached profile that is valid, even though it may be stale.
-@@ -472,6 +532,133 @@ impl Credentials {
+@@ -511,6 +571,133 @@ impl Credentials {
          self.refresh_token == OFFLINE_REFRESH_TOKEN
      }
  
@@ -754,7 +754,7 @@ index 77ce9d0..3d5cccf 100644
      /// Refreshes the authentication tokens for this user if they are expired, or
      /// very close to expiration.
      async fn refresh(
-@@ -491,6 +678,20 @@ impl Credentials {
+@@ -527,6 +714,20 @@ impl Credentials {
              return Ok(());
          }
  
@@ -772,10 +772,10 @@ index 77ce9d0..3d5cccf 100644
 +            return Ok(());
 +        }
 +
-         let oauth_token = oauth_refresh(&self.refresh_token).await?;
-         let (pair, current_date) =
-             DeviceTokenPair::refresh_and_get_device_token(
-@@ -564,9 +765,10 @@ impl Credentials {
+         let state = Arc::clone(
+             REFRESH_STATES
+                 .lock()
+@@ -650,9 +851,10 @@ impl Credentials {
          &self,
          cache_intent: OnlineProfileCacheIntent,
      ) -> Option<Arc<MinecraftProfile>> {

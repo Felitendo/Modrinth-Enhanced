@@ -589,7 +589,7 @@ index 9308475..c9c02bd 100644
      pub use ariadne::users::UserStatus;
      pub use modrinth_content_management::{
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 3d5cccf..2379041 100644
+index 25068d4..b27863e 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
 @@ -41,6 +41,7 @@ use uuid::Uuid;
@@ -612,7 +612,7 @@ index 3d5cccf..2379041 100644
              MinecraftAuthStep::RefreshOAuthToken => Self::RefreshOAuthToken,
              MinecraftAuthStep::SisuAuthorize => Self::SisuAuthorize,
              MinecraftAuthStep::XstsAuthorize => Self::XstsAuthorize,
-@@ -260,6 +264,16 @@ pub struct MinecraftLoginFlow {
+@@ -271,6 +275,16 @@ pub struct MinecraftLoginFlow {
      pub auth_request_uri: String,
  }
  
@@ -629,7 +629,7 @@ index 3d5cccf..2379041 100644
  #[tracing::instrument]
  pub async fn login_begin(
      exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
-@@ -296,13 +310,37 @@ pub async fn login_finish(
+@@ -307,13 +321,37 @@ pub async fn login_finish(
      code: &str,
      flow: MinecraftLoginFlow,
      exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
@@ -669,7 +669,7 @@ index 3d5cccf..2379041 100644
          &oauth_token.value.access_token,
          &pair.token.token,
          &pair.key,
-@@ -1417,6 +1455,112 @@ async fn oauth_token(
+@@ -1500,6 +1538,112 @@ async fn oauth_token(
      })
  }
  

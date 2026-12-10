@@ -590,10 +590,10 @@ index d7d4696..d4dde83 100644
  pub async fn get_default_user() -> crate::Result<Option<uuid::Uuid>> {
      let state = State::get().await?;
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 968a37f..77ce9d0 100644
+index b3d0efc..55c8e88 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -365,6 +365,33 @@ pub struct Credentials {
+@@ -376,6 +376,33 @@ pub struct Credentials {
      pub active: bool,
  }
  
@@ -627,7 +627,7 @@ index 968a37f..77ce9d0 100644
  /// An entry in the player profile cache, keyed by player UUID.
  pub(super) enum ProfileCacheEntry {
      /// A cached profile that is valid, even though it may be stale.
-@@ -418,12 +445,45 @@ impl OnlineProfileCacheIntent {
+@@ -457,12 +484,45 @@ fn needs_refresh(expires: DateTime<Utc>) -> bool {
  }
  
  impl Credentials {
@@ -670,10 +670,10 @@ index 968a37f..77ce9d0 100644
 +            return Ok(());
 +        }
 +
-         // Use a margin of 5 minutes to give e.g. Minecraft and potentially
-         // other operations that depend on a fresh token 5 minutes to complete
-         // from now, and deal with some classes of clock skew
-@@ -504,6 +564,12 @@ impl Credentials {
+         if !needs_refresh(self.expires) {
+             return Ok(());
+         }
+@@ -590,6 +650,12 @@ impl Credentials {
          &self,
          cache_intent: OnlineProfileCacheIntent,
      ) -> Option<Arc<MinecraftProfile>> {

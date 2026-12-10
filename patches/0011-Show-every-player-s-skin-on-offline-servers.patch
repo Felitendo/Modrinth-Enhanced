@@ -2442,7 +2442,7 @@ index 0000000..b64057e
 +    }
 +}
 diff --git a/packages/app-lib/src/launcher/args.rs b/packages/app-lib/src/launcher/args.rs
-index 548d84d..5be66f4 100644
+index 5363864..5e36689 100644
 --- a/packages/app-lib/src/launcher/args.rs
 +++ b/packages/app-lib/src/launcher/args.rs
 @@ -30,6 +30,25 @@ const LAUNCHER_MANAGED_JVM_ARGUMENTS: &[&str] = &[
@@ -2479,7 +2479,7 @@ index 548d84d..5be66f4 100644
  ) -> crate::Result<Vec<String>> {
      let mut parsed_arguments = Vec::new();
  
-@@ -157,6 +177,16 @@ pub fn get_jvm_arguments(
+@@ -160,6 +180,16 @@ pub fn get_jvm_arguments(
          parsed_arguments.push(DISABLE_BASE64_INTRINSICS.to_string());
      }
  
@@ -2497,10 +2497,10 @@ index 548d84d..5be66f4 100644
          if argument.is_empty() {
              continue;
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index d2f1ea0..24bbdbb 100644
+index 4a70b17..05577db 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -1217,6 +1217,28 @@ pub async fn launch_minecraft(
+@@ -1234,6 +1234,28 @@ pub async fn launch_minecraft(
  
      let rpc_server = RpcServerBuilder::new().launch().await?;
  
@@ -2529,7 +2529,7 @@ index d2f1ea0..24bbdbb 100644
      let libraries_dir = state.directories.libraries_dir();
      let mut classpath = vec![client_path];
      classpath.extend(args::get_class_paths(
-@@ -1237,6 +1259,7 @@ pub async fn launch_minecraft(
+@@ -1254,6 +1276,7 @@ pub async fn launch_minecraft(
          java_version.parsed_version,
          &quick_play_type,
          quick_play_version,

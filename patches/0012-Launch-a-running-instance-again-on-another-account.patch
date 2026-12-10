@@ -646,10 +646,10 @@ index 4e8eb05..6ba09bb 100644
          #[cfg_attr(feature = "export-ts", ts(flatten))]
          pub event: LogEvent,
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index 24bbdbb..3c41c4d 100644
+index 05577db..7d4ca99 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -991,6 +991,9 @@ pub async fn launch_minecraft(
+@@ -1013,6 +1013,9 @@ pub async fn launch_minecraft(
      context: &InstanceLaunchContext,
      mut quick_play_type: QuickPlayType,
      state: &Arc<State>,
@@ -659,7 +659,7 @@ index 24bbdbb..3c41c4d 100644
  ) -> crate::Result<ProcessMetadata> {
      let instance = &context.instance;
      let content_set = &context.applied_content_set;
-@@ -1121,8 +1124,12 @@ pub async fn launch_minecraft(
+@@ -1143,8 +1146,12 @@ pub async fn launch_minecraft(
  
      let env_args = Vec::from(env_args);
  
@@ -674,7 +674,7 @@ index 24bbdbb..3c41c4d 100644
          bail!(ErrorKind::LauncherError(format!(
              "instance {} is already running",
              instance.id
-@@ -1332,7 +1339,10 @@ pub async fn launch_minecraft(
+@@ -1349,7 +1356,10 @@ pub async fn launch_minecraft(
          .recover(Some(&instance.id))
          .await
          .context("recovering interrupted content changes")?;
@@ -686,7 +686,7 @@ index 24bbdbb..3c41c4d 100644
          bail!(ErrorKind::LauncherError(format!(
              "instance {} is already running",
              instance.id
-@@ -1447,6 +1457,8 @@ pub async fn launch_minecraft(
+@@ -1464,6 +1474,8 @@ pub async fn launch_minecraft(
              &instance.path,
              &instance.name,
              &sandbox_env,

@@ -1038,10 +1038,10 @@ index d23ac26..0825ed6 100644
  
  #[tracing::instrument]
 diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
-index 3c41c4d..d16ff54 100644
+index 7d4ca99..599737e 100644
 --- a/packages/app-lib/src/launcher/mod.rs
 +++ b/packages/app-lib/src/launcher/mod.rs
-@@ -1269,10 +1269,11 @@ pub async fn launch_minecraft(
+@@ -1286,10 +1286,11 @@ pub async fn launch_minecraft(
          skins.as_ref(),
      )?;
  
@@ -1057,7 +1057,7 @@ index 3c41c4d..d16ff54 100644
          let injector = crate::util::authlib_injector::get_authlib_injector(
              &state.directories,
          )
-@@ -1281,7 +1282,7 @@ pub async fn launch_minecraft(
+@@ -1298,7 +1299,7 @@ pub async fn launch_minecraft(
          jvm_args.push(format!(
              "-javaagent:{}={}",
              injector.to_string_lossy(),
@@ -1067,10 +1067,10 @@ index 3c41c4d..d16ff54 100644
      }
  
 diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
-index 14d60cc..5b8249e 100644
+index 374941b..00d3cbd 100644
 --- a/packages/app-lib/src/state/minecraft_auth.rs
 +++ b/packages/app-lib/src/state/minecraft_auth.rs
-@@ -432,62 +432,145 @@ pub fn offline_uuid(username: &str) -> Uuid {
+@@ -443,62 +443,145 @@ pub fn offline_uuid(username: &str) -> Uuid {
  
  /// Marker stored in front of an Ely.by account's client token.
  ///
@@ -1257,7 +1257,7 @@ index 14d60cc..5b8249e 100644
  }
  
  /// An entry in the player profile cache, keyed by player UUID.
-@@ -575,88 +658,163 @@ impl Credentials {
+@@ -614,88 +697,163 @@ impl Credentials {
          self.refresh_token.starts_with(ELY_REFRESH_TOKEN_PREFIX)
      }
  
@@ -1480,7 +1480,7 @@ index 14d60cc..5b8249e 100644
                  return Ok(true);
              }
          };
-@@ -669,30 +827,26 @@ impl Credentials {
+@@ -708,30 +866,26 @@ impl Credentials {
              return Ok(false);
          }
  
@@ -1522,7 +1522,7 @@ index 14d60cc..5b8249e 100644
              Err(_) => true,
          }
      }
-@@ -716,12 +870,15 @@ impl Credentials {
+@@ -752,12 +906,15 @@ impl Credentials {
              return Ok(());
          }
  
@@ -1543,7 +1543,7 @@ index 14d60cc..5b8249e 100644
                  ));
              }
  
-@@ -803,10 +960,10 @@ impl Credentials {
+@@ -889,10 +1046,10 @@ impl Credentials {
          &self,
          cache_intent: OnlineProfileCacheIntent,
      ) -> Option<Arc<MinecraftProfile>> {
@@ -1556,7 +1556,7 @@ index 14d60cc..5b8249e 100644
              return None;
          }
  
-@@ -1139,7 +1296,7 @@ impl Serialize for Credentials {
+@@ -1222,7 +1379,7 @@ impl Serialize for Credentials {
                  ),
          };
  
@@ -1565,7 +1565,7 @@ index 14d60cc..5b8249e 100644
          ser.serialize_field("profile", &*profile)?;
          ser.serialize_field("access_token", &self.access_token)?;
          ser.serialize_field("refresh_token", &self.refresh_token)?;
-@@ -1147,6 +1304,11 @@ impl Serialize for Credentials {
+@@ -1230,6 +1387,11 @@ impl Serialize for Credentials {
          ser.serialize_field("active", &self.active)?;
          // So the skin page can manage an Ely.by account's skins on Ely.by.
          ser.serialize_field("ely", &self.is_ely())?;
