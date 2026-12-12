@@ -177,7 +177,9 @@ check "they can be arranged in the settings" \
 check "right-clicking one hides it" \
 	contains "$WORKTREE/apps/app-frontend/src/App.vue" 'openSidebarMenu'
 check "an instance can be deleted from the sidebar" \
-	contains "$WORKTREE/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue" 'askToDelete'
+	contains "$WORKTREE/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue" 'getInstanceOptions({'
+check "but only once it is stopped" \
+	contains "$WORKTREE/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue" "option.id === 'delete' && playing"
 check "the library's free space offers a new group" \
 	contains "$WORKTREE/apps/app-frontend/src/pages/Index.vue" 'openNewGroupModal()'
 check "the news section can be collapsed" \
