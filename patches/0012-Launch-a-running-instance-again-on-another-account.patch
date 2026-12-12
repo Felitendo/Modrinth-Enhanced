@@ -269,7 +269,7 @@ index 843e572..44d07d5 100644
 +	return await invoke('plugin:logs|logs_clear_live_log_buffer_for_process', { processUuid })
 +}
 diff --git a/apps/app-frontend/src/pages/instance/components/page-header/index.vue b/apps/app-frontend/src/pages/instance/components/page-header/index.vue
-index ea68317..a44ac3e 100644
+index 8d3ce44..0e01641 100644
 --- a/apps/app-frontend/src/pages/instance/components/page-header/index.vue
 +++ b/apps/app-frontend/src/pages/instance/components/page-header/index.vue
 @@ -148,6 +148,19 @@
@@ -292,7 +292,7 @@ index ea68317..a44ac3e 100644
  				<IconButton
  					v-tooltip="formatMessage(messages.instanceSettings)"
  					size="xl"
-@@ -263,6 +276,10 @@ const messages = defineMessages({
+@@ -251,6 +264,10 @@ const messages = defineMessages({
  		id: 'instance.action.stopping',
  		defaultMessage: 'Stopping...',
  	},
@@ -303,7 +303,7 @@ index ea68317..a44ac3e 100644
  	sharedInstanceTooltip: {
  		id: 'instance.shared-instance.tooltip',
  		defaultMessage: "This instance's content is being managed by someone else.",
-@@ -315,6 +332,7 @@ const emit = defineEmits<{
+@@ -299,6 +316,7 @@ const emit = defineEmits<{
  	repair: []
  	stop: []
  	play: []
@@ -312,18 +312,18 @@ index ea68317..a44ac3e 100644
  	settings: []
  	openFolder: []
 diff --git a/apps/app-frontend/src/pages/instance/layout.vue b/apps/app-frontend/src/pages/instance/layout.vue
-index 137b610..8e5eabd 100644
+index 88ecc11..40e760f 100644
 --- a/apps/app-frontend/src/pages/instance/layout.vue
 +++ b/apps/app-frontend/src/pages/instance/layout.vue
-@@ -59,6 +59,7 @@
+@@ -50,6 +50,7 @@
  				@repair="() => repairInstance()"
  				@stop="() => stopInstance()"
  				@play="() => startInstance()"
 +				@play-again="() => launchAnotherCopy()"
  				@play-server="() => handlePlayServer()"
- 				@settings="() => settingsModal?.show()"
+ 				@settings="() => openSettings()"
  				@open-folder="() => instance && showInstanceInFolder(instance.id)"
-@@ -649,6 +650,24 @@ const launchInstance = async (address?: string) => {
+@@ -612,6 +613,24 @@ const launchInstance = async (address?: string) => {
  	loading.value = false
  }
  

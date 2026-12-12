@@ -16,10 +16,10 @@ and never over a language that was picked in the settings.
  create mode 100644 apps/app-frontend/src/helpers/system-locale.ts
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index b3dcf1a..4d88026 100644
+index f609395..ff9fd62 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -162,6 +162,7 @@ import {
+@@ -163,6 +163,7 @@ import {
  	syncedServersQueryOptions,
  } from '@/helpers/synced-options'
  import { syncedPackQueryOptions } from '@/helpers/synced-packs'
@@ -27,7 +27,7 @@ index b3dcf1a..4d88026 100644
  import { get_user_preferences } from '@/helpers/user-preferences.ts'
  import { parse_modrinth_user_link } from '@/helpers/users'
  import {
-@@ -864,9 +865,19 @@ async function setupApp() {
+@@ -867,9 +868,19 @@ async function setupApp() {
  		pending_update_toast_for_version,
  	} = await traceStartupStep('Read startup settings', getSettings)
  
@@ -49,7 +49,7 @@ index b3dcf1a..4d88026 100644
 +			.catch(handleError)
  	}
  
- 	Object.assign(appSettings.featureFlags, feature_flags)
+ 	appSettings.appZoom = app_zoom
 diff --git a/apps/app-frontend/src/helpers/system-locale.ts b/apps/app-frontend/src/helpers/system-locale.ts
 new file mode 100644
 index 0000000..2e98fa7

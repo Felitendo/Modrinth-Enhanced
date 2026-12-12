@@ -26,7 +26,7 @@ where they belong; only the number of instances stays there.
  create mode 100644 apps/app-frontend/src/features/settings/display/sidebar-settings.vue
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index ffd3d61..b3dcf1a 100644
+index c2e9575..f609395 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -4,6 +4,7 @@ import {
@@ -45,7 +45,7 @@ index ffd3d61..b3dcf1a 100644
  	createServerInviteHandoff,
  	createServerOnboardingFlow,
  	CreationFlowModal,
-@@ -98,6 +100,7 @@ import { useAppSettings } from '@/composables/use-app-settings.ts'
+@@ -99,6 +101,7 @@ import { useAppSettings } from '@/composables/use-app-settings.ts'
  import { useError } from '@/composables/use-error.js'
  import { useInstanceMetadataRefresh } from '@/composables/use-instance-metadata-refresh'
  import { useQuickInstanceLimit } from '@/composables/use-quick-instance-limit.ts'
@@ -53,7 +53,7 @@ index ffd3d61..b3dcf1a 100644
  import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
  import { config } from '@/config'
  import ServerPlayHandler from '@/features/hosting/play-handler.vue'
-@@ -241,6 +244,73 @@ const INTERCOM_BUBBLE_DEFAULT_PADDING = 20
+@@ -242,6 +245,73 @@ const INTERCOM_BUBBLE_DEFAULT_PADDING = 20
  const credentials = ref()
  const storedModrinthAccounts = ref([])
  let credentialsRefreshId = 0
@@ -127,7 +127,7 @@ index ffd3d61..b3dcf1a 100644
  const sidebarToggled = ref(true)
  // Whether the right sidebar is folded away, remembered across restarts in the
  // feature flags. The title bar's fold button is the only thing that sets it:
-@@ -654,6 +724,18 @@ const messages = defineMessages({
+@@ -656,6 +726,18 @@ const messages = defineMessages({
  		id: 'app.nav.screenshots',
  		defaultMessage: 'Screenshots',
  	},
@@ -146,7 +146,7 @@ index ffd3d61..b3dcf1a 100644
  	createNewInstance: {
  		id: 'app.nav.create-new-instance',
  		defaultMessage: 'Create new instance',
-@@ -2091,52 +2173,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2095,52 +2177,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			class="app-grid-navbar bg-bg-raised flex flex-col p-[0.5rem] pt-0 gap-[0.25rem] w-[--left-bar-width]"
  		>
  			<NavButton
@@ -207,7 +207,7 @@ index ffd3d61..b3dcf1a 100644
  			</NavButton>
  			<suspense>
  				<QuickInstanceSwitcher>
-@@ -2220,6 +2265,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2224,6 +2269,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  				<LogInIcon class="text-brand" />
  			</NavButton>
  		</div>
@@ -362,7 +362,7 @@ index c1896ca..6dcc346 100644
  const { progress, version: downloadingVersion } = injectAppUpdateDownloadProgress()
  
 diff --git a/apps/app-frontend/src/features/settings/display/features-settings.vue b/apps/app-frontend/src/features/settings/display/features-settings.vue
-index 45e76d7..de234ce 100644
+index 7c747a6..1fe4121 100644
 --- a/apps/app-frontend/src/features/settings/display/features-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/features-settings.vue
 @@ -43,7 +43,6 @@ const { updatePreferences } = injectUserPreferences()

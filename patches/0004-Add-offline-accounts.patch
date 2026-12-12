@@ -77,10 +77,10 @@ index 428610c..bc7f2f8 100644
  minecraft-meta-model = { path = "packages/minecraft-meta-model" }
  modrinth-app-analytics-sdk = { path = "packages/modrinth-app-analytics-sdk" }
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 2d2084f..69dfb64 100644
+index 2d27d8f..6f9a486 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -2209,6 +2209,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2213,6 +2213,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			:visible="sidebarVisible"
  			:request-sign-in="() => requestSignIn()"
  			@create-instance="installationModal?.show()"
@@ -360,7 +360,7 @@ index c2d2112..4c4ddf3 100644
  	show,
  })
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index d73d789..0624c29 100644
+index 5a1031a..3d728b9 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 @@ -9,6 +9,10 @@

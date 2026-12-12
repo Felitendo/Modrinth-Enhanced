@@ -24,10 +24,10 @@ menu closing.
  create mode 100644 apps/app-frontend/src/app/shell/title-bar/account-switcher.vue
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 1e0f3ce..c6a361f 100644
+index e146629..eb9a3ef 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -2204,6 +2204,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2208,6 +2208,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			:sidebar-toggled="sidebarToggled"
  			:sidebar-visible="sidebarVisible"
  			:sidebar-saved="sidebarSaved"
@@ -256,7 +256,7 @@ index e6a645d..ef33bc3 100644
  		</section>
  	</div>
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index 1275869..9cca053 100644
+index 58f30ce..fdcc19c 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 @@ -222,18 +222,6 @@ function showElyAccountModal(event?: MouseEvent) {

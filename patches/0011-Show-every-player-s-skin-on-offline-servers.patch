@@ -52,10 +52,10 @@ The agent code comes from Noctrinth (https://github.com/Everelsu/Noctrinth).
  create mode 100644 packages/app-lib/java/src/main/java/com/modrinth/theseus/agent/transformers/SessionServiceTransformer.java
 
 diff --git a/apps/app-frontend/src/composables/use-app-settings.ts b/apps/app-frontend/src/composables/use-app-settings.ts
-index 3150dfe..afa1f36 100644
+index c887abb..35abdf9 100644
 --- a/apps/app-frontend/src/composables/use-app-settings.ts
 +++ b/apps/app-frontend/src/composables/use-app-settings.ts
-@@ -15,6 +15,7 @@ export const DEFAULT_FEATURE_FLAGS = {
+@@ -16,6 +16,7 @@ export const DEFAULT_FEATURE_FLAGS = {
  	news_collapsed: false,
  	sidebar_fold_explained: false,
  	right_sidebar_collapsed: false,
@@ -64,7 +64,7 @@ index 3150dfe..afa1f36 100644
  
  export type FeatureFlag = keyof typeof DEFAULT_FEATURE_FLAGS
 diff --git a/apps/app-frontend/src/features/settings/display/features-settings.vue b/apps/app-frontend/src/features/settings/display/features-settings.vue
-index bd74480..45e76d7 100644
+index 79e8d6d..7c747a6 100644
 --- a/apps/app-frontend/src/features/settings/display/features-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/features-settings.vue
 @@ -1,5 +1,7 @@
@@ -170,11 +170,10 @@ index bd74480..45e76d7 100644
  				/>
  			</div>
  
-@@ -430,6 +462,41 @@ onBeforeUnmount(flushQuickInstanceCount)
- 		</div>
+@@ -431,6 +463,41 @@ onBeforeUnmount(flushQuickInstanceCount)
  	</section>
  
-+	<section class="mt-8 border-0 border-t border-solid border-surface-4 pt-6">
+ 	<section class="mt-8 border-0 border-t border-solid border-surface-5 pt-6">
 +		<h2 class="m-0 text-xl font-semibold text-contrast">
 +			{{ formatMessage(messages.skinsTitle) }}
 +		</h2>
@@ -209,9 +208,10 @@ index bd74480..45e76d7 100644
 +		</div>
 +	</section>
 +
- 	<section class="mt-8 border-0 border-t border-solid border-surface-4 pt-6">
++	<section class="mt-8 border-0 border-t border-solid border-surface-4 pt-6">
  		<h2 class="m-0 text-xl font-semibold text-contrast">
  			{{ formatMessage(messages.playPageTitle) }}
+ 		</h2>
 diff --git a/apps/app-frontend/src/helpers/utils.js b/apps/app-frontend/src/helpers/utils.js
 index f6e99d3..f06e812 100644
 --- a/apps/app-frontend/src/helpers/utils.js
@@ -2584,10 +2584,10 @@ index b7af402..72161d7 100644
  pub(crate) async fn relocate_tree(from: &Path, to: &Path) -> crate::Result<()> {
      if !fs::try_exists(from).await? {
 diff --git a/packages/app-lib/src/state/settings.rs b/packages/app-lib/src/state/settings.rs
-index e1ed55f..a253d3b 100644
+index b1ace32..307ba72 100644
 --- a/packages/app-lib/src/state/settings.rs
 +++ b/packages/app-lib/src/state/settings.rs
-@@ -111,6 +111,7 @@ pub enum FeatureFlag {
+@@ -118,6 +118,7 @@ pub enum FeatureFlag {
      NewsCollapsed,
      SidebarFoldExplained,
      RightSidebarCollapsed,

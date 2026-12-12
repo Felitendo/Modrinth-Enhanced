@@ -49,10 +49,10 @@ index cca7c17..c1896ca 100644
  	macos: {
  		id: 'app.settings.operating-system.macos',
 diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
-index 27cc914..026ee09 100644
+index b186dd2..5e7ee86 100644
 --- a/apps/app-frontend/src/locales/en-US/index.json
 +++ b/apps/app-frontend/src/locales/en-US/index.json
-@@ -1851,7 +1851,7 @@
+@@ -1845,7 +1845,7 @@
      "message": "Share servers with friends"
    },
    "app.settings.app-version": {

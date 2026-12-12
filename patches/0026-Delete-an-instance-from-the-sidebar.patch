@@ -3,63 +3,20 @@ From: Modrinth Enhanced <patches@modrinth-enhanced.invalid>
 Date: Fri, 18 Sep 2026 09:43:57 +0200
 Subject: [PATCH] Delete an instance from the sidebar
 
-Right-clicking an instance in the sidebar offered play, stop, open and
-show in folder, but deleting one meant going to the library first. It is
-in that menu now, in red and below a divider, and asks first with the
-same dialog the library uses. An instance that is running has to be
-stopped first, which the entry says.
+The sidebar's right-click menu is upstream's instance menu, which offers
+deleting with the same dialog the library uses. While an instance is
+running, that entry stays disabled and says to stop it first.
 ---
- .../components/ui/QuickInstanceSwitcher.vue   | 48 ++++++++++++++++++-
- 1 file changed, 46 insertions(+), 2 deletions(-)
+ .../src/components/ui/QuickInstanceSwitcher.vue    | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue b/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
-index f90f048..05c8821 100644
+index 5d6739e..b465a98 100644
 --- a/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
 +++ b/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
-@@ -1,5 +1,12 @@
- <script setup>
--import { EyeIcon, FolderOpenIcon, PlayIcon, SpinnerIcon, StopCircleIcon } from '@modrinth/assets'
-+import {
-+	EyeIcon,
-+	FolderOpenIcon,
-+	PlayIcon,
-+	SpinnerIcon,
-+	StopCircleIcon,
-+	TrashIcon,
-+} from '@modrinth/assets'
- import {
- 	Avatar,
- 	commonMessages,
-@@ -15,6 +22,7 @@ import dayjs from 'dayjs'
- import { computed, onMounted, onUnmounted, ref } from 'vue'
- import { useRouter } from 'vue-router'
- 
-+import ConfirmDeleteInstanceModal from '@/components/ui/modal/ConfirmDeleteInstanceModal.vue'
- import NavButton from '@/components/ui/NavButton.vue'
- import { useAppEvent } from '@/composables/use-app-event'
- import { useAppSettings } from '@/composables/use-app-settings.ts'
-@@ -24,7 +32,7 @@ import {
- 	useQuickInstanceLimit,
- } from '@/composables/use-quick-instance-limit.ts'
- import { useHiddenInstances } from '@/features/library/hidden-instances/use-hidden-instances'
--import { getInstanceIconUrl, kill, run } from '@/helpers/instance'
-+import { getInstanceIconUrl, kill, remove, run } from '@/helpers/instance'
- import { get_all } from '@/helpers/process'
- import { showInstanceInFolder } from '@/helpers/utils'
- import { instanceListQueryOptions } from '@/pages/instance/query-options'
-@@ -38,6 +46,9 @@ const appSettings = useAppSettings()
- const instancesQuery = useQuery(instanceListQueryOptions())
- const router = useRouter()
- const instanceOptions = ref()
-+const confirmDeleteModal = ref()
-+// The instance the delete dialog is about, kept for its text and the deleting.
-+const instanceToDelete = ref(null)
- const runningInstances = ref([])
- 
- const { formatMessage } = useVIntl()
-@@ -270,6 +281,10 @@ const messages = defineMessages({
- 		id: 'app.quick-instance-switcher.instance-locked',
- 		defaultMessage: 'This instance has been locked',
+@@ -264,6 +264,10 @@ const messages = defineMessages({
+ 		id: 'app.quick-instance-switcher.actions.label',
+ 		defaultMessage: 'Instance actions',
  	},
 +	deleteWhileRunning: {
 +		id: 'app.quick-instance-switcher.delete-while-running',
@@ -68,48 +25,27 @@ index f90f048..05c8821 100644
  	title: {
  		id: 'app.quick-instance-switcher.title',
  		defaultMessage: 'Recent instances',
-@@ -330,8 +345,32 @@ function openContextMenu(event, instance) {
- 			icon: FolderOpenIcon,
- 			action: () => showInstanceInFolder(instance.id),
- 		},
-+		{ type: 'divider' },
-+		{
-+			id: 'delete',
-+			label: formatMessage(commonMessages.deleteLabel),
-+			icon: TrashIcon,
-+			tone: 'red',
-+			disabled: playing,
-+			tooltip: playing ? formatMessage(messages.deleteWhileRunning) : undefined,
-+			action: () => askToDelete(instance),
-+		},
- 	])
+@@ -297,15 +301,21 @@ async function seeInstance(instance) {
  }
-+
-+/** Deleting an instance takes everything in it, so it is asked about first. */
-+function askToDelete(instance) {
-+	instanceToDelete.value = instance
-+	confirmDeleteModal.value?.show()
-+}
-+
-+async function deleteInstance() {
-+	const instance = instanceToDelete.value
-+	if (!instance) return
-+
-+	instanceToDelete.value = null
-+	await remove(instance.id).catch(handleError)
-+}
- </script>
  
- <template>
-@@ -371,6 +410,11 @@ function openContextMenu(event, instance) {
- 			</TransitionGroup>
- 		</div>
- 		<ContextMenu ref="instanceOptions" :label="formatMessage(messages.instanceActions)" />
-+		<ConfirmDeleteInstanceModal
-+			ref="confirmDeleteModal"
-+			:instances="instanceToDelete ? [instanceToDelete] : []"
-+			@delete="deleteInstance"
-+		/>
- 		<div
- 			v-tooltip.right="dividerTooltip"
- 			role="separator"
+ function openContextMenu(event, instance) {
++	const playing = runningInstances.value.includes(instance.id)
+ 	instanceOptions.value?.open(event, () =>
+ 		getInstanceOptions({
+ 			instance,
+-			playing: runningInstances.value.includes(instance.id),
++			playing,
+ 			play: () => playInstance(instance),
+ 			stop: () => stopInstance(instance),
+ 			seeInstance: () => seeInstance(instance),
+ 			openFolder: () => showInstanceInFolder(instance.id),
+-		}),
++		}).map((option) =>
++			// A running instance has to be stopped before it can be deleted.
++			option.id === 'delete' && playing
++				? { ...option, disabled: true, tooltip: formatMessage(messages.deleteWhileRunning) }
++				: option,
++		),
+ 	)
+ }
+ 

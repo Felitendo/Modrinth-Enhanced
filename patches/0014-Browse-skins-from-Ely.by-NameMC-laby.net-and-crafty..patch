@@ -757,7 +757,7 @@ index 0000000..ea86e86
 +	return listen<SitePage | null>('skin-browser-page', (event) => handler(event.payload))
 +}
 diff --git a/apps/app-frontend/src/pages/Skins.vue b/apps/app-frontend/src/pages/Skins.vue
-index 86b35fa..64426cc 100644
+index 232ccf7..5fb8924 100644
 --- a/apps/app-frontend/src/pages/Skins.vue
 +++ b/apps/app-frontend/src/pages/Skins.vue
 @@ -5,6 +5,7 @@ import {
