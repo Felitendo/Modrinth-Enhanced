@@ -181,7 +181,7 @@ check "an instance can be deleted from the sidebar" \
 check "but only once it is stopped" \
 	contains "$WORKTREE/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue" "option.id === 'delete' && playing"
 check "the library's free space offers a new group" \
-	contains "$WORKTREE/apps/app-frontend/src/pages/Index.vue" 'openNewGroupModal()'
+	contains "$WORKTREE/apps/app-frontend/src/features/library/pages/library-page/index.vue" 'openNewGroupModal()'
 check "the news section can be collapsed" \
 	contains "$WORKTREE/apps/app-frontend/src/features/news/news-sidebar.vue" 'setNewsCollapsed'
 check "the right sidebar has a fold button" \
