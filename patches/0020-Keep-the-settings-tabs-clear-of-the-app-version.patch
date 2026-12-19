@@ -13,10 +13,10 @@ the content beside it already does.
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/packages/ui/src/components/modal/TabbedModal.vue b/packages/ui/src/components/modal/TabbedModal.vue
-index b398d69..4ebeb90 100644
+index 8bca147..e088012 100644
 --- a/packages/ui/src/components/modal/TabbedModal.vue
 +++ b/packages/ui/src/components/modal/TabbedModal.vue
-@@ -515,7 +515,7 @@ defineExpose({ show, hide, selectedTab, setTab })
+@@ -509,7 +509,7 @@ defineExpose({ show, hide, selectedTab, setTab })
  					<nav
  						v-if="layout === 'rail'"
  						ref="sidebarScrollContainer"
@@ -25,7 +25,7 @@ index b398d69..4ebeb90 100644
  						@scroll="checkSidebarScrollState"
  					>
  						<template v-for="(tab, index) in visibleTabs" :key="index">
-@@ -577,7 +577,7 @@ defineExpose({ show, hide, selectedTab, setTab })
+@@ -571,7 +571,7 @@ defineExpose({ show, hide, selectedTab, setTab })
  					<nav
  						v-else-if="isMobile"
  						ref="sidebarScrollContainer"
@@ -34,7 +34,7 @@ index b398d69..4ebeb90 100644
  						:style="{ paddingBottom: floatingActionBarShown ? contentBottomPadding : undefined }"
  						@scroll="checkSidebarScrollState"
  					>
-@@ -633,7 +633,7 @@ defineExpose({ show, hide, selectedTab, setTab })
+@@ -627,7 +627,7 @@ defineExpose({ show, hide, selectedTab, setTab })
  					<div
  						v-else
  						ref="sidebarScrollContainer"

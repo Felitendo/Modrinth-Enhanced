@@ -8,7 +8,7 @@ Subject: [PATCH] Show the running instance bar only while one is running
  1 file changed, 91 insertions(+), 98 deletions(-)
 
 diff --git a/apps/app-frontend/src/app/shell/title-bar/action-bar.vue b/apps/app-frontend/src/app/shell/title-bar/action-bar.vue
-index 0d60040..a1ee18d 100644
+index 9bf926e..bdb572c 100644
 --- a/apps/app-frontend/src/app/shell/title-bar/action-bar.vue
 +++ b/apps/app-frontend/src/app/shell/title-bar/action-bar.vue
 @@ -17,106 +17,103 @@
@@ -19,7 +19,7 @@ index 0d60040..a1ee18d 100644
 +		     instance is, and out of the way the rest of the time. -->
  		<div
 +			v-if="selectedProcess"
- 			class="flex border-solid border-surface-5 text-sm font-medium items-center gap-2 py-1.5 px-3 rounded-xl border"
+ 			class="flex border-surface-5 text-sm font-medium items-center gap-2 py-1.5 px-3 rounded-xl border"
  		>
 -			<template v-if="selectedProcess">
 -				<OnlineIndicatorIcon />

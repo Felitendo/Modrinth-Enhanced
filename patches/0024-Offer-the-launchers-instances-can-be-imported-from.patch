@@ -61,10 +61,10 @@ index 34cf250..bfc728e 100644
  /// null if it can't be found or doesn't exist
  /// eg: get_default_launcher_path("MultiMC")
 diff --git a/apps/app-frontend/src/providers/setup/creation-modal.ts b/apps/app-frontend/src/providers/setup/creation-modal.ts
-index 31fa643..f85436b 100644
+index 0c121e5..0060c8d 100644
 --- a/apps/app-frontend/src/providers/setup/creation-modal.ts
 +++ b/apps/app-frontend/src/providers/setup/creation-modal.ts
-@@ -112,7 +112,12 @@ export function setupCreationModal(
+@@ -115,7 +115,12 @@ export function setupCreationModal(
  					if (!launcher || instanceSet.size === 0) continue
  					for (const name of instanceSet) {
  						importCount += 1
@@ -135,7 +135,7 @@ index 851e44d..752832c 100644
  			return (await get_importable_instances(launcherName, path)) ?? []
  		},
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 06bdbcb..1181e94 100644
+index 5ade019..38476f5 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -108,6 +108,7 @@ fn main() {
@@ -635,7 +635,7 @@ index 0000000..aeee843
 + </metadata>
 +</svg>
 diff --git a/packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue b/packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue
-index 169a76f..d6fbe77 100644
+index b441519..5764f09 100644
 --- a/packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue
 +++ b/packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue
 @@ -51,6 +51,7 @@
@@ -677,7 +677,7 @@ index 169a76f..d6fbe77 100644
  			<!-- Add launcher path -->
  			<div v-if="!showAddPath">
  				<Button class="w-full" @click="showAddPath = true">
-@@ -99,18 +124,25 @@
+@@ -99,7 +124,13 @@
  </template>
  
  <script setup lang="ts">
@@ -692,7 +692,8 @@ index 169a76f..d6fbe77 100644
  import { defineMessages, useVIntl } from '@modrinth/ui'
  import { computed, onMounted, ref, watch } from 'vue'
  
- import { Button, IconButton } from '#ui/components/base/buttons'
+@@ -107,11 +138,12 @@ import { Button, IconButton } from '#ui/components/base/buttons'
+ import { commonMessages } from '#ui/utils/common-messages'
  
  import { injectInstanceImport, injectNotificationManager } from '../../../../providers'
 -import type { ImportableLauncher } from '../../../../providers/instance-import'
@@ -705,7 +706,7 @@ index 169a76f..d6fbe77 100644
  
  const ctx = injectCreationFlowContext()
  const importProvider = injectInstanceImport()
-@@ -122,6 +154,8 @@ const expandedLaunchers = ref(new Set<string>())
+@@ -123,6 +155,8 @@ const expandedLaunchers = ref(new Set<string>())
  const expandedBeforeSearch = ref<Set<string> | null>(null)
  const showAddPath = ref(false)
  const newLauncherPath = ref('')
@@ -714,7 +715,7 @@ index 169a76f..d6fbe77 100644
  
  const messages = defineMessages({
  	launcherInstancesTitle: {
-@@ -160,6 +194,14 @@ const messages = defineMessages({
+@@ -157,6 +191,14 @@ const messages = defineMessages({
  		id: 'creation-flow.modal.import-instance.notification.no-instances-found.text',
  		defaultMessage: 'No importable instances were found at the specified path.',
  	},
@@ -729,7 +730,7 @@ index 169a76f..d6fbe77 100644
  	customLauncherName: {
  		id: 'creation-flow.modal.import-instance.custom-launcher.name',
  		defaultMessage: 'Custom ({pathName})',
-@@ -182,9 +224,65 @@ onMounted(async () => {
+@@ -179,9 +221,65 @@ onMounted(async () => {
  	} catch {
  		ctx.importLaunchers.value = []
  	}
@@ -795,7 +796,7 @@ index 169a76f..d6fbe77 100644
  // Filter instances by search query
  function filteredInstances(launcher: ImportableLauncher): string[] {
  	const query = ctx.importSearchQuery.value.toLowerCase().trim()
-@@ -316,16 +414,13 @@ async function addLauncherPath() {
+@@ -313,16 +411,13 @@ async function addLauncherPath() {
  			})
  			return
  		}

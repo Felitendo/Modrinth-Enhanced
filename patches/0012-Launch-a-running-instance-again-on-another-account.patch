@@ -269,10 +269,10 @@ index 843e572..44d07d5 100644
 +	return await invoke('plugin:logs|logs_clear_live_log_buffer_for_process', { processUuid })
 +}
 diff --git a/apps/app-frontend/src/pages/instance/components/page-header/index.vue b/apps/app-frontend/src/pages/instance/components/page-header/index.vue
-index 8d3ce44..0e01641 100644
+index 8f0281e..95f76fe 100644
 --- a/apps/app-frontend/src/pages/instance/components/page-header/index.vue
 +++ b/apps/app-frontend/src/pages/instance/components/page-header/index.vue
-@@ -148,6 +148,19 @@
+@@ -123,6 +123,19 @@
  					formatMessage(messages.starting)
  				}}</Button>
  
@@ -292,7 +292,7 @@ index 8d3ce44..0e01641 100644
  				<IconButton
  					v-tooltip="formatMessage(messages.instanceSettings)"
  					size="xl"
-@@ -251,6 +264,10 @@ const messages = defineMessages({
+@@ -215,6 +228,10 @@ const messages = defineMessages({
  		id: 'instance.action.stopping',
  		defaultMessage: 'Stopping...',
  	},
@@ -300,10 +300,10 @@ index 8d3ce44..0e01641 100644
 +		id: 'instance.action.play-again',
 +		defaultMessage: 'Launch another copy with the selected account',
 +	},
- 	sharedInstanceTooltip: {
- 		id: 'instance.shared-instance.tooltip',
- 		defaultMessage: "This instance's content is being managed by someone else.",
-@@ -299,6 +316,7 @@ const emit = defineEmits<{
+ })
+ 
+ const props = withDefaults(
+@@ -256,6 +273,7 @@ const emit = defineEmits<{
  	repair: []
  	stop: []
  	play: []
@@ -312,10 +312,10 @@ index 8d3ce44..0e01641 100644
  	settings: []
  	openFolder: []
 diff --git a/apps/app-frontend/src/pages/instance/layout.vue b/apps/app-frontend/src/pages/instance/layout.vue
-index 88ecc11..40e760f 100644
+index 57b7829..45dce6b 100644
 --- a/apps/app-frontend/src/pages/instance/layout.vue
 +++ b/apps/app-frontend/src/pages/instance/layout.vue
-@@ -50,6 +50,7 @@
+@@ -48,6 +48,7 @@
  				@repair="() => repairInstance()"
  				@stop="() => stopInstance()"
  				@play="() => startInstance()"
@@ -323,7 +323,7 @@ index 88ecc11..40e760f 100644
  				@play-server="() => handlePlayServer()"
  				@settings="() => openSettings()"
  				@open-folder="() => instance && showInstanceInFolder(instance.id)"
-@@ -612,6 +613,24 @@ const launchInstance = async (address?: string) => {
+@@ -629,6 +630,24 @@ const launchInstance = async (address?: string) => {
  	loading.value = false
  }
  
@@ -349,37 +349,35 @@ index 88ecc11..40e760f 100644
  	reason: SharedInstanceUnavailableReason | null = null,
  ) {
 diff --git a/apps/app-frontend/src/pages/instance/logs/index.vue b/apps/app-frontend/src/pages/instance/logs/index.vue
-index aecc505..fd29e3a 100644
+index acc9573..015f25c 100644
 --- a/apps/app-frontend/src/pages/instance/logs/index.vue
 +++ b/apps/app-frontend/src/pages/instance/logs/index.vue
 @@ -1,6 +1,10 @@
  <template>
- 	<div class="flex flex-col gap-4 h-full">
--		<ConsolePageLayout />
+ 	<div class="flex flex-1 flex-col gap-4">
+-		<ConsolePageLayout min-log-height="550px" />
 +		<!-- One console per copy while the instance is running more than once. -->
 +		<div v-if="runningCopies.length > 1" class="flex min-h-0 flex-1 gap-4">
 +			<ProcessConsole v-for="copy in runningCopies" :key="copy.uuid" :process="copy" />
 +		</div>
-+		<ConsolePageLayout v-else />
++		<ConsolePageLayout v-else min-log-height="550px" />
  	</div>
  </template>
  
-@@ -14,12 +18,13 @@ import {
+@@ -14,10 +18,11 @@ import {
  import { useQuery } from '@tanstack/vue-query'
  import { computed, ref, shallowRef, triggerRef, watch, watchEffect } from 'vue'
  
 +import ProcessConsole from '@/components/ui/ProcessConsole.vue'
  import { useAppEvent } from '@/composables/use-app-event'
  import { useInstanceConsole } from '@/composables/useInstanceConsole'
+ import { injectInstancePage } from '@/features/instances/instance-context'
+-import { instanceKeys } from '@/features/instances/queries'
++import { instanceKeys, instanceProcessesQueryOptions } from '@/features/instances/queries'
  import { delete_logs_by_filename, get_output_by_filename } from '@/helpers/logs.js'
  
- import { injectInstancePage } from '../instance-context'
--import { instanceKeys } from '../query-options'
-+import { instanceKeys, instanceProcessesQueryOptions } from '../query-options'
- 
  const client = injectModrinthClient()
- const { handleError } = injectNotificationManager()
-@@ -85,6 +90,20 @@ watch(historicalLogsQuery.error, (error) => {
+@@ -84,6 +89,20 @@ watch(historicalLogsQuery.error, (error) => {
  	if (error) handleError(error)
  })
  
@@ -400,7 +398,7 @@ index aecc505..fd29e3a 100644
  const selectedLogIndex = ref(0)
  const isLive = computed(() => selectedLogIndex.value === 0)
  
-@@ -196,6 +215,11 @@ if (!instancePage.playing.value) {
+@@ -195,6 +214,11 @@ if (!instancePage.playing.value) {
  useAppEvent('log', (payload) => {
  	if (payload.instance_id !== instanceId.value) return
  
@@ -412,7 +410,7 @@ index aecc505..fd29e3a 100644
  	if (payload.type === 'log4j') {
  		liveConsole.addLog4jEvent(payload)
  	} else if (payload.type === 'legacy') {
-@@ -205,6 +229,8 @@ useAppEvent('log', (payload) => {
+@@ -204,6 +228,8 @@ useAppEvent('log', (payload) => {
  
  useAppEvent('process', async (e) => {
  	if (e.instance_id !== instanceId.value) return
@@ -435,7 +433,7 @@ index 0294be9..12c6008 100644
  
  function normalizeInstallProgress(value: unknown): WireObject {
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 155e6fd..aa50eeb 100644
+index e7ba0fa..228926c 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -110,8 +110,10 @@ fn main() {
@@ -450,10 +448,10 @@ index 155e6fd..aa50eeb 100644
                      .default_permission(
                          DefaultPermissionRule::AllowAllCommands,
 diff --git a/apps/app/src/api/instance.rs b/apps/app/src/api/instance.rs
-index 18eeba0..7d66038 100644
+index 48a260a..72a4af0 100644
 --- a/apps/app/src/api/instance.rs
 +++ b/apps/app/src/api/instance.rs
-@@ -1359,12 +1359,19 @@ pub async fn instance_get_pack_export_candidates(
+@@ -1440,12 +1440,19 @@ pub async fn instance_get_pack_export_candidates(
  pub async fn instance_run(
      instance_id: &str,
      server_address: Option<String>,
@@ -517,10 +515,10 @@ index 8104b3e..a956d17 100644
 +    Ok(())
 +}
 diff --git a/packages/app-lib/src/api/instance.rs b/packages/app-lib/src/api/instance.rs
-index 3c373f1..a8603a8 100644
+index 0d07d86..032cbdc 100644
 --- a/packages/app-lib/src/api/instance.rs
 +++ b/packages/app-lib/src/api/instance.rs
-@@ -63,7 +63,8 @@ pub use self::projects::{
+@@ -74,7 +74,8 @@ pub use self::projects::{
      toggle_disable_project, update_managed_modrinth_version, update_project,
  };
  pub use self::run::{

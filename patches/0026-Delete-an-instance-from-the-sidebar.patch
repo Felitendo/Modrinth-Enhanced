@@ -11,10 +11,10 @@ running, that entry stays disabled and says to stop it first.
  1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue b/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
-index 5d6739e..b465a98 100644
+index d4f8fcf..946a9d4 100644
 --- a/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
 +++ b/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
-@@ -264,6 +264,10 @@ const messages = defineMessages({
+@@ -282,6 +282,10 @@ const messages = defineMessages({
  		id: 'app.quick-instance-switcher.actions.label',
  		defaultMessage: 'Instance actions',
  	},
@@ -25,7 +25,7 @@ index 5d6739e..b465a98 100644
  	title: {
  		id: 'app.quick-instance-switcher.title',
  		defaultMessage: 'Recent instances',
-@@ -297,15 +301,21 @@ async function seeInstance(instance) {
+@@ -315,15 +319,21 @@ async function seeInstance(instance) {
  }
  
  function openContextMenu(event, instance) {

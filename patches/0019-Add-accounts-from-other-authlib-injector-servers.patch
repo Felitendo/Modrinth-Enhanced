@@ -26,10 +26,10 @@ account list shows which server an account is on.
 ---
  .../src/app/shell/sidebar/index.vue           |   1 +
  .../app/shell/title-bar/account-switcher.vue  |  63 ++-
- .../src/components/ui/AuthlibAccountModal.vue | 334 ++++++++++++++
+ .../src/components/ui/AuthlibAccountModal.vue | 333 ++++++++++++++
  .../src/components/ui/MicrosoftLogo.vue       |   8 +
  .../MinecraftRequiredModal.vue                |  23 +-
- .../minecraft-accounts/accounts-card.vue      | 112 +++--
+ .../minecraft-accounts/accounts-card.vue      |  90 +++-
  .../features/minecraft-accounts/context.ts    |   1 +
  apps/app-frontend/src/helpers/auth.js         |  26 ++
  apps/app/build.rs                             |   2 +
@@ -38,15 +38,15 @@ account list shows which server an account is on.
  packages/app-lib/src/launcher/mod.rs          |  11 +-
  packages/app-lib/src/state/minecraft_auth.rs  | 408 ++++++++++++------
  packages/app-lib/src/util/authlib_injector.rs | 135 +++++-
- 14 files changed, 1020 insertions(+), 205 deletions(-)
+ 14 files changed, 1007 insertions(+), 195 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/AuthlibAccountModal.vue
  create mode 100644 apps/app-frontend/src/components/ui/MicrosoftLogo.vue
 
 diff --git a/apps/app-frontend/src/app/shell/sidebar/index.vue b/apps/app-frontend/src/app/shell/sidebar/index.vue
-index 7036d6b..1164b11 100644
+index 5e9d8a5..d84e8e5 100644
 --- a/apps/app-frontend/src/app/shell/sidebar/index.vue
 +++ b/apps/app-frontend/src/app/shell/sidebar/index.vue
-@@ -62,6 +62,7 @@ const minecraftAccounts = computed<MinecraftAccountsActions | null>(() => {
+@@ -65,6 +65,7 @@ const minecraftAccounts = computed<MinecraftAccountsActions | null>(() => {
  		loginDisabled: card.loginDisabled,
  		showOfflineAccountModal: card.showOfflineAccountModal,
  		showElyAccountModal: card.showElyAccountModal,
@@ -188,10 +188,10 @@ index 4eea008..3d5d173 100644
  		id: 'minecraft-account.remove-account',
 diff --git a/apps/app-frontend/src/components/ui/AuthlibAccountModal.vue b/apps/app-frontend/src/components/ui/AuthlibAccountModal.vue
 new file mode 100644
-index 0000000..a2873fe
+index 0000000..24eb849
 --- /dev/null
 +++ b/apps/app-frontend/src/components/ui/AuthlibAccountModal.vue
-@@ -0,0 +1,334 @@
+@@ -0,0 +1,333 @@
 +<template>
 +	<NewModal ref="modal" :header="formatMessage(messages.header)" max-width="480px" width="100%">
 +		<div class="flex flex-col gap-4">
@@ -284,11 +284,10 @@ index 0000000..a2873fe
 +					<p class="m-0 text-sm leading-tight text-secondary">
 +						{{ formatMessage(messages.profileHint) }}
 +					</p>
-+					<Chips
++					<SegmentedControl
 +						v-model="profile"
 +						:items="profiles"
 +						:format-label="(item: Profile) => item.name"
-+						:capitalize="false"
 +					/>
 +				</div>
 +
@@ -336,11 +335,11 @@ index 0000000..a2873fe
 +} from '@modrinth/assets'
 +import {
 +	Button,
-+	Chips,
 +	commonMessages,
 +	defineMessages,
 +	Input,
 +	NewModal,
++	SegmentedControl,
 +	useVIntl,
 +} from '@modrinth/ui'
 +import { nextTick, ref, watch } from 'vue'
@@ -455,7 +454,7 @@ index 0000000..a2873fe
 +		)
 +		if (result.status === 'choose_profile') {
 +			profiles.value = result.profiles
-+			profile.value = null
++			profile.value = result.profiles[0] ?? null
 +			return
 +		}
 +		password.value = ''
@@ -606,7 +605,7 @@ index 262311e..fc2cbf5 100644
  	show,
  })
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index fdcc19c..c319510 100644
+index 08573fd..68330f9 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 @@ -9,14 +9,23 @@
@@ -639,84 +638,21 @@ index fdcc19c..c319510 100644
 +			</Button>
 +		</div>
  	</div>
- 	<Accordion
+ 	<TeleportOverflowMenu
  		v-else
-@@ -55,16 +64,21 @@
- 						/>
- 						<RadioButtonIcon v-else class="w-5 h-5 text-secondary shrink-0" />
- 						<Avatar :src="getAccountAvatarUrl(account)" size="24px" />
--						<p
--							class="m-0 truncate min-w-0"
--							:class="
--								selectedAccount && selectedAccount.profile.id === account.profile.id
--									? 'text-contrast font-semibold'
--									: 'text-primary'
--							"
--						>
--							{{ account.profile.name }}
--						</p>
-+						<div class="flex flex-col items-start min-w-0">
-+							<p
-+								class="m-0 truncate max-w-full"
-+								:class="
-+									selectedAccount && selectedAccount.profile.id === account.profile.id
-+										? 'text-contrast font-semibold'
-+										: 'text-primary'
-+								"
-+							>
-+								{{ account.profile.name }}
-+							</p>
-+							<span v-if="account.auth_server" class="truncate max-w-full text-secondary text-xs">
-+								{{ account.auth_server }}
-+							</span>
-+						</div>
- 					</button>
- 					<IconButton
- 						v-tooltip="formatMessage(messages.removeAccount)"
-@@ -79,28 +93,37 @@
- 				</div>
- 			</template>
- 			<div class="flex flex-col gap-2 px-2 pt-2">
-+				<span class="px-1 text-xs font-semibold text-secondary">
-+					{{ formatMessage(messages.addAccount) }}
+@@ -46,20 +55,26 @@
+ 		/>
+ 		<template v-for="account in accounts" :key="account.profile.id" #[accountOptionId(account)]>
+ 			<Avatar :src="getAccountAvatarUrl(account)" size="24px" />
+-			<span class="truncate">{{ account.profile.name }}</span>
++			<span class="flex min-w-0 flex-col items-start">
++				<span class="max-w-full truncate">{{ account.profile.name }}</span>
++				<span v-if="account.auth_server" class="max-w-full truncate text-xs text-secondary">
++					{{ account.auth_server }}
 +				</span>
- 				<Button
--					v-if="accounts.length > 0"
- 					class="w-full !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)]"
- 					:disabled="loginDisabled"
- 					@click="login()"
- 				>
--					<PlusIcon />
--					{{ formatMessage(messages.addAccount) }}
-+					<MicrosoftLogo />
-+					{{ formatMessage(messages.microsoft) }}
- 				</Button>
- 				<Button
- 					class="w-full !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)]"
- 					@click="elyAccountModal?.show($event)"
- 				>
- 					<KeyIcon />
--					{{ formatMessage(messages.addElyAccount) }}
-+					{{ formatMessage(messages.ely) }}
-+				</Button>
-+				<Button
-+					class="w-full !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)]"
-+					@click="authlibAccountModal?.show($event)"
-+				>
-+					<GlobeIcon />
-+					{{ formatMessage(messages.customServer) }}
- 				</Button>
- 				<Button
- 					class="w-full !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)]"
- 					@click="offlineAccountModal?.show($event)"
- 				>
- 					<UserIcon />
--					{{ formatMessage(messages.addOfflineAccount) }}
-+					{{ formatMessage(messages.offline) }}
- 				</Button>
- 			</div>
- 		</div>
-@@ -108,13 +131,14 @@
++			</span>
+ 		</template>
+ 	</TeleportOverflowMenu>
  	<MicrosoftLoginModal ref="microsoftLoginModal" @created="accountAdded" />
  	<OfflineAccountModal ref="offlineAccountModal" @created="accountAdded" />
  	<ElyAccountModal ref="elyAccountModal" @created="accountAdded" />
@@ -725,14 +661,15 @@ index fdcc19c..c319510 100644
  
  <script setup lang="ts">
  import {
+ 	ChevronDownIcon,
 +	GlobeIcon,
  	KeyIcon,
  	LogInIcon,
 -	PlusIcon,
- 	RadioButtonCheckedIcon,
- 	RadioButtonIcon,
  	SpinnerIcon,
-@@ -133,8 +157,10 @@ import {
+ 	UserIcon,
+ 	XIcon,
+@@ -77,8 +92,10 @@ import {
  import type { Ref } from 'vue'
  import { computed, onUnmounted, ref } from 'vue'
  
@@ -743,7 +680,7 @@ index fdcc19c..c319510 100644
  import OfflineAccountModal from '@/components/ui/OfflineAccountModal.vue'
  import { useAppEvent } from '@/composables/use-app-event'
  import {
-@@ -159,11 +185,14 @@ type MinecraftCredential = {
+@@ -103,6 +120,8 @@ type MinecraftCredential = {
  		id: string
  		name: string
  	}
@@ -751,14 +688,16 @@ index fdcc19c..c319510 100644
 +	auth_server?: string | null
  }
  
- const accounts: Ref<MinecraftCredential[]> = ref([])
+ const STEVE_HEAD = 'https://launcher-files.modrinth.com/assets/steve_head.png'
+@@ -111,6 +130,7 @@ const accounts: Ref<MinecraftCredential[]> = ref([])
+ const open = ref(false)
  const offlineAccountModal = ref<InstanceType<typeof OfflineAccountModal>>()
  const elyAccountModal = ref<InstanceType<typeof ElyAccountModal>>()
 +const authlibAccountModal = ref<InstanceType<typeof AuthlibAccountModal>>()
  const microsoftLoginModal = ref<InstanceType<typeof MicrosoftLoginModal>>()
+ 
  const loginDisabled = ref(false)
- const defaultUser = ref<string | undefined>()
-@@ -222,6 +251,10 @@ function showElyAccountModal(event?: MouseEvent) {
+@@ -184,6 +204,10 @@ function showElyAccountModal(event?: MouseEvent) {
  	elyAccountModal.value?.show(event)
  }
  
@@ -769,7 +708,41 @@ index fdcc19c..c319510 100644
  const selectedAccount = computed(() =>
  	accounts.value.find((account) => account.profile.id === defaultUser.value),
  )
-@@ -244,6 +277,7 @@ defineExpose({
+@@ -226,22 +250,29 @@ const menuOptions = computed<ButtonMenuOption[]>(() => [
+ 		},
+ 	})),
+ 	{ type: 'divider' },
++	{ type: 'heading', label: formatMessage(messages.addAccount) },
+ 	{
+ 		id: 'add-account',
+-		label: formatMessage(messages.addAccount),
+-		icon: PlusIcon,
++		label: formatMessage(messages.microsoft),
++		icon: MicrosoftLogo,
+ 		disabled: loginDisabled.value,
+ 		action: (event) => login(event),
+ 	},
+ 	{
+ 		id: 'add-ely-account',
+-		label: formatMessage(messages.addElyAccount),
++		label: formatMessage(messages.ely),
+ 		icon: KeyIcon,
+ 		action: (event) => elyAccountModal.value?.show(event),
+ 	},
++	{
++		id: 'add-authlib-account',
++		label: formatMessage(messages.customServer),
++		icon: GlobeIcon,
++		action: (event) => authlibAccountModal.value?.show(event),
++	},
+ 	{
+ 		id: 'add-offline-account',
+-		label: formatMessage(messages.addOfflineAccount),
++		label: formatMessage(messages.offline),
+ 		icon: UserIcon,
+ 		action: (event) => offlineAccountModal.value?.show(event),
+ 	},
+@@ -251,6 +282,7 @@ defineExpose({
  	refreshValues,
  	showOfflineAccountModal,
  	showElyAccountModal,
@@ -777,7 +750,7 @@ index fdcc19c..c319510 100644
  	setEquippedSkin,
  	setLoginDisabled,
  	login,
-@@ -285,7 +319,7 @@ function login(event?: MouseEvent) {
+@@ -293,7 +325,7 @@ function login(event?: MouseEvent) {
  }
  
  async function accountAdded() {
@@ -786,7 +759,7 @@ index fdcc19c..c319510 100644
  	await refreshValues()
  	emit('change')
  }
-@@ -312,16 +346,28 @@ const messages = defineMessages({
+@@ -320,16 +352,28 @@ const messages = defineMessages({
  		defaultMessage: 'Not signed in',
  	},
  	addAccount: {
@@ -873,7 +846,7 @@ index 9b2408e..f4d24a1 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 86ead50..017a7eb 100644
+index 59560f7..94a88e7 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -18,6 +18,8 @@ fn main() {

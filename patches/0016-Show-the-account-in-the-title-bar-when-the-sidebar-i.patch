@@ -19,15 +19,15 @@ menu closing.
  .../src/app/shell/sidebar/index.vue           |   4 +-
  .../app/shell/title-bar/account-switcher.vue  | 163 ++++++++++++++++++
  .../src/app/shell/title-bar/index.vue         |  11 ++
- .../minecraft-accounts/accounts-card.vue      |  32 ++--
- 5 files changed, 198 insertions(+), 13 deletions(-)
+ .../minecraft-accounts/accounts-card.vue      |  34 ++--
+ 5 files changed, 199 insertions(+), 14 deletions(-)
  create mode 100644 apps/app-frontend/src/app/shell/title-bar/account-switcher.vue
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index e146629..eb9a3ef 100644
+index 1e7a275..d72eb1c 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -2208,6 +2208,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2224,6 +2224,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			:sidebar-toggled="sidebarToggled"
  			:sidebar-visible="sidebarVisible"
  			:sidebar-saved="sidebarSaved"
@@ -36,10 +36,10 @@ index e146629..eb9a3ef 100644
  		/>
  	</div>
 diff --git a/apps/app-frontend/src/app/shell/sidebar/index.vue b/apps/app-frontend/src/app/shell/sidebar/index.vue
-index 8ffadbc..7036d6b 100644
+index c0cf25e..5e9d8a5 100644
 --- a/apps/app-frontend/src/app/shell/sidebar/index.vue
 +++ b/apps/app-frontend/src/app/shell/sidebar/index.vue
-@@ -73,7 +73,9 @@ function showAddFriendModal() {
+@@ -76,7 +76,9 @@ function showAddFriendModal() {
  	friends.value?.showAddFriendModal()
  }
  
@@ -256,10 +256,10 @@ index e6a645d..ef33bc3 100644
  		</section>
  	</div>
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index 58f30ce..fdcc19c 100644
+index e36e6a7..08573fd 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-@@ -222,18 +222,6 @@ function showElyAccountModal(event?: MouseEvent) {
+@@ -184,19 +184,6 @@ function showElyAccountModal(event?: MouseEvent) {
  	elyAccountModal.value?.show(event)
  }
  
@@ -273,14 +273,15 @@ index 58f30ce..fdcc19c 100644
 -	loginDisabled,
 -})
 -
--await refreshValues()
+-await refreshAccounts()
+-void refreshEquippedSkin()
 -
  const selectedAccount = computed(() =>
  	accounts.value.find((account) => account.profile.id === defaultUser.value),
  )
-@@ -252,6 +240,26 @@ const avatarUrl = computed(() => {
- 	return 'https://launcher-files.modrinth.com/assets/steve_head.png'
- })
+@@ -260,6 +247,27 @@ const menuOptions = computed<ButtonMenuOption[]>(() => [
+ 	},
+ ])
  
 +defineExpose({
 +	refreshValues,
@@ -300,7 +301,8 @@ index 58f30ce..fdcc19c 100644
 +	logout,
 +})
 +
-+await refreshValues()
++await refreshAccounts()
++void refreshEquippedSkin()
 +
  function getAccountAvatarUrl(account: MinecraftCredential) {
  	if (

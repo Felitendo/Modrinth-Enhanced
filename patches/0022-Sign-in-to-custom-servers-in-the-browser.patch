@@ -33,7 +33,7 @@ session in the refresh token column as JSON behind a marker.
  7 files changed, 772 insertions(+), 14 deletions(-)
 
 diff --git a/apps/app-frontend/src/components/ui/AuthlibAccountModal.vue b/apps/app-frontend/src/components/ui/AuthlibAccountModal.vue
-index a2873fe..0e1f9a7 100644
+index 24eb849..842438d 100644
 --- a/apps/app-frontend/src/components/ui/AuthlibAccountModal.vue
 +++ b/apps/app-frontend/src/components/ui/AuthlibAccountModal.vue
 @@ -1,5 +1,11 @@
@@ -102,7 +102,7 @@ index a2873fe..0e1f9a7 100644
  				<div class="flex flex-col gap-2">
  					<label class="font-semibold text-contrast" for="authlib-account-username">
  						{{ formatMessage(messages.usernameLabel) }}
-@@ -133,6 +185,8 @@
+@@ -132,6 +184,8 @@
  <script setup lang="ts">
  import {
  	CheckIcon,
@@ -111,13 +111,14 @@ index a2873fe..0e1f9a7 100644
  	GlobeIcon,
  	KeyIcon,
  	LogInIcon,
-@@ -145,13 +199,20 @@ import {
- 	Chips,
+@@ -143,14 +197,21 @@ import {
+ 	Button,
  	commonMessages,
  	defineMessages,
 +	IconButton,
  	Input,
  	NewModal,
+ 	SegmentedControl,
  	useVIntl,
  } from '@modrinth/ui'
 +import { openUrl } from '@tauri-apps/plugin-opener'
@@ -133,7 +134,7 @@ index a2873fe..0e1f9a7 100644
  
  type Server = {
  	api_root: string
-@@ -159,8 +220,16 @@ type Server = {
+@@ -158,8 +219,16 @@ type Server = {
  	implementation?: string
  	homepage?: string
  	register?: string
@@ -150,7 +151,7 @@ index a2873fe..0e1f9a7 100644
  
  const { formatMessage } = useVIntl()
  
-@@ -179,7 +248,15 @@ const profile = ref<Profile | null>(null)
+@@ -178,7 +247,15 @@ const profile = ref<Profile | null>(null)
  const error = ref('')
  const submitting = ref(false)
  const lookingUp = ref(false)
@@ -166,7 +167,7 @@ index a2873fe..0e1f9a7 100644
  
  function message(e: unknown) {
  	const text =
-@@ -199,6 +276,8 @@ watch(address, () => {
+@@ -198,6 +275,8 @@ watch(address, () => {
  	lookingUp.value = false
  	server.value = null
  	serverError.value = ''
@@ -175,7 +176,7 @@ index a2873fe..0e1f9a7 100644
  })
  
  function show(event?: MouseEvent) {
-@@ -211,6 +290,8 @@ function show(event?: MouseEvent) {
+@@ -210,6 +289,8 @@ function show(event?: MouseEvent) {
  	profile.value = null
  	error.value = ''
  	submitting.value = false
@@ -184,7 +185,7 @@ index a2873fe..0e1f9a7 100644
  	modal.value?.show(event)
  	void nextTick(() => {
  		document.getElementById('authlib-account-server')?.focus()
-@@ -235,6 +316,72 @@ async function lookUpServer() {
+@@ -234,6 +315,72 @@ async function lookUpServer() {
  	}
  }
  
@@ -257,7 +258,7 @@ index a2873fe..0e1f9a7 100644
  async function submit() {
  	if (submitting.value) return
  
-@@ -309,6 +456,34 @@ const messages = defineMessages({
+@@ -308,6 +455,34 @@ const messages = defineMessages({
  		id: 'app.authlib-account.password-label',
  		defaultMessage: 'Password',
  	},
@@ -334,7 +335,7 @@ index f4d24a1..f93f4e9 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 017a7eb..4ad5329 100644
+index 94a88e7..f5d4c64 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -20,6 +20,8 @@ fn main() {

@@ -13,15 +13,15 @@ The list is the JSON LittleSkin's library page loads for itself, and its
 robots.txt excludes none of it. Textures come through Rust, as Ely.by's
 do: the site sends no CORS headers.
 ---
- .../src/components/ui/skin/SkinBrowser.vue    | 165 +++++++++++++++---
+ .../src/components/ui/skin/SkinBrowser.vue    | 164 +++++++++++++++---
  apps/app-frontend/src/helpers/skin-browser.ts |  42 ++++-
  apps/app/build.rs                             |   2 +
  apps/app/src/api/skin_browser.rs              |  20 ++-
  packages/app-lib/src/api/skin_browser.rs      | 118 ++++++++++++-
- 5 files changed, 318 insertions(+), 29 deletions(-)
+ 5 files changed, 317 insertions(+), 29 deletions(-)
 
 diff --git a/apps/app-frontend/src/components/ui/skin/SkinBrowser.vue b/apps/app-frontend/src/components/ui/skin/SkinBrowser.vue
-index 3d92c68..26646a4 100644
+index daa805e..418d9f8 100644
 --- a/apps/app-frontend/src/components/ui/skin/SkinBrowser.vue
 +++ b/apps/app-frontend/src/components/ui/skin/SkinBrowser.vue
 @@ -1,7 +1,7 @@
@@ -33,12 +33,12 @@ index 3d92c68..26646a4 100644
  	not: their lists are bot-protected or not meant for other programs, so they
  	open in a window to browse as usual, and the skin page open there is what
  	gets previewed. Picking a skin only previews it; the skin page adds it.
-@@ -10,10 +10,57 @@
+@@ -10,10 +10,56 @@
  	<div class="flex flex-col gap-4">
- 		<Chips v-model="source" :items="SOURCES" :format-label="sourceLabel" size="small" />
+ 		<SegmentedControl v-model="source" :items="SOURCES" :format-label="sourceLabel" />
  
 -		<template v-if="source === 'ely'">
--			<Chips v-model="elyMode" :items="ELY_MODES" :format-label="elyModeLabel" size="small" />
+-			<SegmentedControl v-model="elyMode" :items="ELY_MODES" :format-label="elyModeLabel" />
 +		<template v-if="source === 'ely' || source === 'littleskin'">
 +			<div v-if="source === 'littleskin'" class="flex flex-wrap items-center gap-2">
 +				<Combobox
@@ -79,12 +79,11 @@ index 3d92c68..26646a4 100644
 +			</div>
  
 -			<div v-if="elyMode === 'catalogue'" class="flex flex-wrap items-center gap-2">
-+			<Chips
++			<SegmentedControl
 +				v-if="source === 'ely'"
 +				v-model="elyMode"
 +				:items="ELY_MODES"
 +				:format-label="elyModeLabel"
-+				size="small"
 +			/>
 +
 +			<div
@@ -94,7 +93,7 @@ index 3d92c68..26646a4 100644
  				<Combobox
  					v-model="sort"
  					class="w-max"
-@@ -87,7 +134,7 @@
+@@ -87,7 +133,7 @@
  				/>
  			</div>
  			<Input
@@ -103,7 +102,7 @@ index 3d92c68..26646a4 100644
  				v-model="playerTerm"
  				type="search"
  				:icon="SearchIcon"
-@@ -117,10 +164,18 @@
+@@ -117,10 +163,18 @@
  							<span v-tooltip="formatMessage(messages.likes)" class="flex items-center gap-1">
  								<HeartIcon class="size-4" />{{ compact(tile.stats.likes) }}
  							</span>
@@ -124,7 +123,7 @@ index 3d92c68..26646a4 100644
  								<EyeIcon class="size-4" />{{ compact(tile.stats.views) }}
  							</span>
  						</template>
-@@ -131,7 +186,7 @@
+@@ -131,7 +185,7 @@
  			<p v-else-if="!loading" class="m-0 text-secondary">
  				{{
  					formatMessage(
@@ -133,7 +132,7 @@ index 3d92c68..26646a4 100644
  							? messages.playerHint
  							: messages.nothingFound,
  					)
-@@ -140,7 +195,7 @@
+@@ -140,7 +194,7 @@
  
  			<div class="flex justify-center">
  				<SpinnerIcon v-if="loading" class="size-6 animate-spin" />
@@ -142,7 +141,7 @@ index 3d92c68..26646a4 100644
  					{{ formatMessage(messages.loadMore) }}
  				</Button>
  			</div>
-@@ -223,7 +278,11 @@ import {
+@@ -223,7 +277,11 @@ import {
  	type ElyModel,
  	type ElySort,
  	getElyCatalogue,
@@ -154,7 +153,7 @@ index 3d92c68..26646a4 100644
  	onSkinSitePage,
  	openSkinSite,
  	searchElyPlayers,
-@@ -240,19 +299,20 @@ const emit = defineEmits<{
+@@ -240,19 +298,20 @@ const emit = defineEmits<{
  const { formatMessage } = useVIntl()
  const { handleError } = injectNotificationManager()
  
@@ -178,7 +177,7 @@ index 3d92c68..26646a4 100644
  	url: string
  	variant: SkinModel
  	stats?: Stats
-@@ -262,10 +322,11 @@ interface Tile extends Entry {
+@@ -262,10 +321,11 @@ interface Tile extends Entry {
  	skin?: Skin
  }
  
@@ -191,7 +190,7 @@ index 3d92c68..26646a4 100644
  	namemc: 'NameMC',
  	laby: 'laby.net',
  	crafty: 'crafty.gg',
-@@ -284,6 +345,8 @@ const messages = defineMessages({
+@@ -284,6 +344,8 @@ const messages = defineMessages({
  	modelOld: { id: 'app.skins.browse.model.old', defaultMessage: 'Old format' },
  	modelNew: { id: 'app.skins.browse.model.new', defaultMessage: 'New format' },
  	modelSlim: { id: 'app.skins.browse.model.slim', defaultMessage: 'Slim' },
@@ -200,7 +199,7 @@ index 3d92c68..26646a4 100644
  	allCategories: { id: 'app.skins.browse.kind.all', defaultMessage: 'All categories' },
  	tagsPlaceholder: {
  		id: 'app.skins.browse.tags-placeholder',
-@@ -341,6 +404,9 @@ const kind = ref('')
+@@ -341,6 +403,9 @@ const kind = ref('')
  const tagsText = ref('')
  const uploader = ref('')
  const playerTerm = ref('')
@@ -210,7 +209,7 @@ index 3d92c68..26646a4 100644
  
  const sortOptions = computed<ComboboxOption<ElySort>[]>(() => [
  	{ value: 'best', label: formatMessage(messages.sortBest) },
-@@ -362,6 +428,17 @@ const modelOptions = computed<ComboboxOption<ElyModel>[]>(() => [
+@@ -362,6 +427,17 @@ const modelOptions = computed<ComboboxOption<ElyModel>[]>(() => [
  	{ value: 'slim', label: formatMessage(messages.modelSlim) },
  ])
  
@@ -228,7 +227,7 @@ index 3d92c68..26646a4 100644
  const kindOptions = computed<ComboboxOption<string>[]>(() => [
  	{ value: '', label: formatMessage(messages.allCategories) },
  	...ELY_KINDS.map((value) => ({ value, label: value })),
-@@ -376,6 +453,7 @@ const pickedKey = ref<string | null>(null)
+@@ -376,6 +452,7 @@ const pickedKey = ref<string | null>(null)
  let generation = 0
  
  const hasMore = computed(() => page.value < lastPage.value)
@@ -236,7 +235,7 @@ index 3d92c68..26646a4 100644
  
  function skinOf(entry: Entry): Skin | undefined {
  	const texture = textures.value[entry.key]
-@@ -391,10 +469,12 @@ function skinOf(entry: Entry): Skin | undefined {
+@@ -391,10 +468,12 @@ function skinOf(entry: Entry): Skin | undefined {
  
  const tiles = computed<Tile[]>(() => {
  	const ordered =
@@ -251,7 +250,7 @@ index 3d92c68..26646a4 100644
  				)
  	return ordered.map((entry) => ({ ...entry, skin: skinOf(entry) }))
  })
-@@ -407,11 +487,14 @@ function tags() {
+@@ -407,11 +486,14 @@ function tags() {
  		.slice(0, 10)
  }
  
@@ -268,7 +267,7 @@ index 3d92c68..26646a4 100644
  			.then((texture) => {
  				if (forGeneration !== generation) return
  				textures.value = { ...textures.value, [entry.key]: texture }
-@@ -455,6 +538,39 @@ async function loadCatalogue(pageNumber: number, forGeneration: number) {
+@@ -455,6 +537,39 @@ async function loadCatalogue(pageNumber: number, forGeneration: number) {
  	}
  }
  
@@ -308,7 +307,7 @@ index 3d92c68..26646a4 100644
  async function loadPlayers(forGeneration: number) {
  	loading.value = true
  	try {
-@@ -486,6 +602,11 @@ function reload() {
+@@ -486,6 +601,11 @@ function reload() {
  	lastPage.value = 1
  	loading.value = false
  
@@ -320,7 +319,7 @@ index 3d92c68..26646a4 100644
  	if (elyMode.value === 'players') {
  		if (playerTerm.value.trim().length >= 3) void loadPlayers(forGeneration)
  		return
-@@ -494,13 +615,15 @@ function reload() {
+@@ -494,13 +614,15 @@ function reload() {
  }
  
  function loadMore() {
@@ -339,7 +338,7 @@ index 3d92c68..26646a4 100644
  	clearTimeout(typingTimeout)
  	typingTimeout = setTimeout(reload, 500)
  })
-@@ -538,7 +661,7 @@ let unlistenSite: UnlistenFn | undefined
+@@ -538,7 +660,7 @@ let unlistenSite: UnlistenFn | undefined
  let unmounted = false
  
  function openSite() {
@@ -417,7 +416,7 @@ index ea86e86..e3c4b21 100644
  	return await invoke('plugin:skin-browser|skin_browser_site_skin', { site, id })
  }
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 4ad5329..06bdbcb 100644
+index f5d4c64..5ade019 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -54,6 +54,8 @@ fn main() {

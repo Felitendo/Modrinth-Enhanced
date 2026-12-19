@@ -25,10 +25,10 @@ index 3d5d173..e461725 100644
  					>
  						<RadioButtonCheckedIcon v-if="isSelected(account)" class="size-5 shrink-0 text-brand" />
 diff --git a/packages/ui/src/components/base/buttons/ButtonFrame.vue b/packages/ui/src/components/base/buttons/ButtonFrame.vue
-index cc33922..6afd6a5 100644
+index 4d4e22c..3b8744f 100644
 --- a/packages/ui/src/components/base/buttons/ButtonFrame.vue
 +++ b/packages/ui/src/components/base/buttons/ButtonFrame.vue
-@@ -53,8 +53,12 @@ const typeClasses: Record<ButtonType, string> = {
+@@ -55,8 +55,12 @@ const typeClasses: Record<ButtonType, string> = {
  }
  
  const interactionClasses: Record<ButtonInteraction, string> = {
@@ -40,5 +40,5 @@ index cc33922..6afd6a5 100644
 -		'[&:not(:disabled):not([aria-disabled=true]):hover]:bg-surface-4 [&:not(:disabled):not([aria-disabled=true]):focus-visible]:bg-surface-4',
 +		'[&:not(:disabled):not([aria-disabled=true]):hover]:bg-surface-4 [&:not(:disabled):not([aria-disabled=true]):focus-visible]:bg-surface-4 [&:not(:disabled):not([aria-disabled=true]):hover]:!filter-none [&:not(:disabled):not([aria-disabled=true]):focus-visible]:!filter-none',
  	filled:
- 		'[&:not(:disabled):not([aria-disabled=true]):hover]:!bg-[--button-color] [&:not(:disabled):not([aria-disabled=true]):focus-visible]:!bg-[--button-color] [&:not(:disabled):not([aria-disabled=true]):hover]:!text-[var(--color-accent-contrast)] [&:not(:disabled):not([aria-disabled=true]):focus-visible]:!text-[var(--color-accent-contrast)]',
+ 		'[&:not(:disabled):not([aria-disabled=true]):hover]:!bg-[--button-color] [&:not(:disabled):not([aria-disabled=true]):focus-visible]:!bg-[--button-color] [&:not(:disabled):not([aria-disabled=true]):hover]:!text-[var(--color-accent-contrast)] [&:not(:disabled):not([aria-disabled=true]):focus-visible]:!text-[var(--color-accent-contrast)] [&:not(:disabled):not([aria-disabled=true]):hover>svg]:!text-[var(--color-accent-contrast)] [&:not(:disabled):not([aria-disabled=true]):focus-visible>svg]:!text-[var(--color-accent-contrast)]',
  	none: '[&:not(:disabled):not([aria-disabled=true]):hover]:!brightness-100 [&:not(:disabled):not([aria-disabled=true]):focus-visible]:!brightness-100',

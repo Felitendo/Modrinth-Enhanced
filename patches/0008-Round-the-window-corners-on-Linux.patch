@@ -5,16 +5,16 @@ Subject: [PATCH] Round the window corners on Linux
 
 ---
  apps/app-frontend/src/App.vue                 | 10 +++++++++
- .../src/assets/stylesheets/global.scss        | 17 ++++++++++++++
+ .../src/assets/stylesheets/global.css         | 19 ++++++++++++++++
  apps/app-frontend/src/main.js                 |  5 +++++
  apps/app/tauri.linux.conf.json                | 22 ++++++++++++++++++-
- 4 files changed, 53 insertions(+), 1 deletion(-)
+ 4 files changed, 55 insertions(+), 1 deletion(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 31c3847..de9762d 100644
+index 9dcb407..176c253 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -497,6 +497,16 @@ watch([os, isFullscreen], ([osName, fullscreen]) => {
+@@ -506,6 +506,16 @@ watch([os, isFullscreen], ([osName, fullscreen]) => {
  	document.documentElement.classList.toggle('mac-traffic-lights', osName === 'MacOS' && !fullscreen)
  })
  
@@ -31,17 +31,19 @@ index 31c3847..de9762d 100644
  const authUnreachableDebug = useDebugLogger('AuthReachableChecker')
  const authServerQuery = useQuery({
  	queryKey: ['authServerReachability'],
-diff --git a/apps/app-frontend/src/assets/stylesheets/global.scss b/apps/app-frontend/src/assets/stylesheets/global.scss
-index a9fa554..ba4da08 100644
---- a/apps/app-frontend/src/assets/stylesheets/global.scss
-+++ b/apps/app-frontend/src/assets/stylesheets/global.scss
-@@ -66,6 +66,23 @@ body {
+diff --git a/apps/app-frontend/src/assets/stylesheets/global.css b/apps/app-frontend/src/assets/stylesheets/global.css
+index 87d6d28..2176a67 100644
+--- a/apps/app-frontend/src/assets/stylesheets/global.css
++++ b/apps/app-frontend/src/assets/stylesheets/global.css
+@@ -67,6 +67,25 @@ body {
  	overflow: hidden;
  }
  
-+// An undecorated window on Linux is transparent (tauri.linux.conf.json), so the
-+// page paints its own background and cuts the corners off. clip-path rather
-+// than overflow, because overflow does not clip fixed-position modals.
++/*
++ * An undecorated window on Linux is transparent (tauri.linux.conf.json), so the
++ * page paints its own background and cuts the corners off. clip-path rather
++ * than overflow, because overflow does not clip fixed-position modals.
++ */
 +html.rounded-window,
 +html.rounded-window body {
 +	background: transparent;
@@ -60,13 +62,13 @@ index a9fa554..ba4da08 100644
  	box-sizing: border-box;
  }
 diff --git a/apps/app-frontend/src/main.js b/apps/app-frontend/src/main.js
-index f80f6c8..5ded22c 100644
+index 75fabdc..160f620 100644
 --- a/apps/app-frontend/src/main.js
 +++ b/apps/app-frontend/src/main.js
-@@ -14,6 +14,11 @@ import i18nDebugPlugin from '@/plugins/i18n-debug'
- import router from '@/routes'
+@@ -16,6 +16,11 @@ import router from '@/routes'
  
  debugStartup('Frontend entry module evaluated')
+ setupMarkdownYoutubeEmbeds()
 +// Round the corners from the first frame on; App.vue squares them again once it
 +// knows the window is maximized or natively decorated.
 +if (navigator.userAgent.includes('Linux')) {

@@ -28,16 +28,16 @@ The website calls and the fallback Steve texture come from Noctrinth
  .../src/components/ui/skin/ElySkinModal.vue   | 148 ++++++
  .../src/helpers/ely-fallback-skin.ts          |   3 +
  apps/app-frontend/src/helpers/ely_skins.ts    |  77 +++
- apps/app-frontend/src/pages/Skins.vue         | 464 +++++++++++++++++-
+ apps/app-frontend/src/pages/Skins.vue         | 477 +++++++++++++++++-
  apps/app/build.rs                             |  17 +
  apps/app/capabilities/plugins.json            |   3 +-
  apps/app/src/api/ely_skins.rs                 | 372 ++++++++++++++
  apps/app/src/api/mod.rs                       |   1 +
  apps/app/src/main.rs                          |   1 +
- packages/app-lib/src/api/ely_skins.rs         | 138 ++++++
+ packages/app-lib/src/api/ely_skins.rs         | 138 +++++
  packages/app-lib/src/api/mod.rs               |   1 +
  packages/app-lib/src/state/minecraft_auth.rs  |   4 +-
- 12 files changed, 1216 insertions(+), 13 deletions(-)
+ 12 files changed, 1230 insertions(+), 12 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/skin/ElySkinModal.vue
  create mode 100644 apps/app-frontend/src/helpers/ely-fallback-skin.ts
  create mode 100644 apps/app-frontend/src/helpers/ely_skins.ts
@@ -291,7 +291,7 @@ index 0000000..a0eb40d
 +	return await invoke('plugin:ely-skins|ely_remove_skin', { skinId })
 +}
 diff --git a/apps/app-frontend/src/pages/Skins.vue b/apps/app-frontend/src/pages/Skins.vue
-index 92447b9..232ccf7 100644
+index 2b7e60a..99c1c52 100644
 --- a/apps/app-frontend/src/pages/Skins.vue
 +++ b/apps/app-frontend/src/pages/Skins.vue
 @@ -4,6 +4,7 @@ import {
@@ -299,21 +299,21 @@ index 92447b9..232ccf7 100644
  	EyeIcon,
  	InfoIcon,
 +	LogInIcon,
+ 	PlusIcon,
  	RotateCounterClockwiseIcon,
- 	ShirtIcon,
- 	SpinnerIcon,
-@@ -28,6 +29,7 @@ import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vu
+ 	SearchIcon,
+@@ -34,6 +35,7 @@ import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vu
  
  import EarsModIcon from '@/assets/skins/ears-mod.png'
  import EditSkinModal from '@/components/ui/skin/EditSkinModal.vue'
 +import ElySkinModal from '@/components/ui/skin/ElySkinModal.vue'
+ import { skinMessages } from '@/components/ui/skin/messages'
  import VirtualSkinSectionList from '@/components/ui/skin/VirtualSkinSectionList.vue'
  import { useAppSettings } from '@/composables/use-app-settings.ts'
- import { handleSevereError } from '@/composables/use-error.js'
-@@ -35,8 +37,22 @@ import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
+@@ -41,8 +43,22 @@ import { handleSevereError } from '@/composables/use-error.js'
+ import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
  import { deleteLegacySkinPreviewStorage } from '@/features/skins/legacy-preview-storage'
  import { check_reachable, get_default_user, login as login_flow, users } from '@/helpers/auth'
- import { listenNativeDragDrop, type NativeDragDropEvent } from '@/helpers/native-drag-drop'
 -import type { Cape, Skin, SkinTextureUrl } from '@/helpers/skins.ts'
 +import { ELY_FALLBACK_SKIN } from '@/helpers/ely-fallback-skin'
  import {
@@ -334,9 +334,9 @@ index 92447b9..232ccf7 100644
  	equip_skin,
  	filterDefaultSkins,
  	filterSavedSkins,
-@@ -211,6 +227,27 @@ const messages = defineMessages({
- 		id: 'app.skins.sign-in.button',
- 		defaultMessage: 'Sign in to Microsoft',
+@@ -220,6 +236,27 @@ const messages = defineMessages({
+ 		id: 'app.skins.drop-to-add',
+ 		defaultMessage: 'Drop a skin file to add it',
  	},
 +	elySkinsEmpty: {
 +		id: 'app.skins.ely.empty',
@@ -362,7 +362,7 @@ index 92447b9..232ccf7 100644
  })
  
  const editSkinModal = useTemplateRef('editSkinModal')
-@@ -346,10 +383,12 @@ const skinTexture = computedAsync(async () => {
+@@ -355,10 +392,12 @@ const skinTexture = computedAsync(async () => {
  const capeTexture = computed(() => currentCape.value?.texture)
  const skinVariant = computed(() => selectedSkin.value?.variant)
  const skinNametag = computed(() => (appSettings.hideNametagSkinsPage ? undefined : username.value))
@@ -379,17 +379,7 @@ index 92447b9..232ccf7 100644
  )
  const hasPendingSkinChange = computed(
  	() => !skinsMatch(selectedSkin.value, originalSelectedSkin.value),
-@@ -866,7 +905,8 @@ function isSkinFileDrag(event: DragEvent) {
- }
- 
- function isPositionOverAddSkinButton(position: { x: number; y: number }) {
--	const element = skinSectionList.value?.getAddSkinButtonElement()
-+	// Only one of the two grids is mounted at a time.
-+	const element = (skinSectionList.value ?? elySkinSectionList.value)?.getAddSkinButtonElement()
- 
- 	if (!element) {
- 		return false
-@@ -976,6 +1016,11 @@ async function setupAddSkinDragDropListener() {
+@@ -878,6 +917,11 @@ const { isDragging: isDraggingSkinFile, dropTargetProps: skinDropTargetProps } =
  async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
  	if (isSkinManagementReadOnly.value) return
  
@@ -401,7 +391,7 @@ index 92447b9..232ccf7 100644
  	const fakeEvent = new MouseEvent('click')
  	const originalSkinTexUrl = `data:image/png;base64,` + arrayBufferToBase64(buffer)
  	try {
-@@ -990,6 +1035,308 @@ async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
+@@ -892,6 +936,307 @@ async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
  	}
  }
  
@@ -414,7 +404,6 @@ index 92447b9..232ccf7 100644
 +const elyUsername = computed<string | undefined>(() => elyAccount.value?.profile?.name)
 +
 +const elyEditModal = useTemplateRef<InstanceType<typeof ElySkinModal>>('elyEditModal')
-+const elySkinSectionList = useTemplateRef<VirtualSkinSectionListExpose>('elySkinSectionList')
 +const elySignInModal = ref()
 +const elyDeleteModal = ref()
 +
@@ -710,7 +699,7 @@ index 92447b9..232ccf7 100644
  watch(
  	() => selectedSkin.value?.cape_id,
  	() => {},
-@@ -1049,8 +1396,8 @@ async function checkUserChanges() {
+@@ -938,8 +1283,8 @@ async function checkUserChanges() {
  		if (defaultId !== currentUserId.value) {
  			await minecraftAccounts.value?.refreshValues()
  			await loadCurrentUser()
@@ -721,7 +710,7 @@ index 92447b9..232ccf7 100644
  		}
  	} catch (error) {
  		if (currentUser.value && error instanceof Error) {
-@@ -1059,8 +1406,8 @@ async function checkUserChanges() {
+@@ -948,8 +1293,8 @@ async function checkUserChanges() {
  	}
  }
  
@@ -732,7 +721,7 @@ index 92447b9..232ccf7 100644
  </script>
  
  <template>
-@@ -1085,8 +1432,29 @@ await loadSkins()
+@@ -967,8 +1312,25 @@ await loadSkins()
  		:proceed-label="formatMessage(commonMessages.deleteLabel)"
  		@proceed="deleteSkin"
  	/>
@@ -754,27 +743,23 @@ index 92447b9..232ccf7 100644
 +		@proceed="deleteElySkin"
 +	/>
  
--	<div class="skin-layout box-border grow p-4" :class="{ 'pb-40': !currentUser }">
-+	<div
-+		v-if="!elyAccount"
-+		class="skin-layout box-border grow p-4"
-+		:class="{ 'pb-40': !currentUser }"
-+	>
- 		<div class="sticky top-6 self-start p-2 pt-0">
- 			<h1 class="m-0 text-2xl font-bold flex items-center gap-2">
+-	<div class="skin-layout box-border grow p-6">
++	<div v-if="!elyAccount" class="skin-layout box-border grow p-6">
+ 		<div class="sticky top-6 self-start">
+ 			<h1 class="m-0 text-2xl font-semibold text-contrast flex items-center gap-2">
  				{{ formatMessage(appMessages.skinSelectorLabel) }}
-@@ -1265,6 +1633,80 @@ await loadSkins()
- 			/>
+@@ -1212,6 +1574,101 @@ await loadSkins()
+ 			</div>
  		</div>
  	</div>
-+	<div v-else class="skin-layout box-border grow p-4">
-+		<div class="sticky top-6 self-start p-2 pt-0">
-+			<h1 class="m-0 text-2xl font-bold flex items-center gap-2">
++	<div v-else class="skin-layout box-border grow p-6">
++		<div class="sticky top-6 self-start">
++			<h1 class="m-0 text-2xl font-semibold text-contrast flex items-center gap-2">
 +				{{ formatMessage(appMessages.skinSelectorLabel) }}
 +				<SpinnerIcon v-if="elyBusy" class="size-5 animate-spin text-secondary" />
 +			</h1>
 +			<div
-+				class="ml-5 mt-4 flex h-[calc(80vh-1rem)] items-center justify-center max-[700px]:h-[calc(50vh-1rem)]"
++				class="ml-5 mt-3 flex h-[calc(80vh-1rem)] items-center justify-center max-[700px]:h-[calc(50vh-1rem)]"
 +			>
 +				<SkinPreviewRenderer
 +					:texture-src="elyPreviewTexture"
@@ -785,7 +770,7 @@ index 92447b9..232ccf7 100644
 +				>
 +					<template v-if="elyPending" #nametag-badge>
 +						<div
-+							class="flex items-center justify-center gap-1.5 rounded-full border border-solid border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
++							class="flex items-center justify-center gap-1.5 rounded-full border border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
 +						>
 +							<EyeIcon class="size-5 shrink-0" />
 +							{{ formatMessage(messages.previewingBadge) }}
@@ -817,35 +802,56 @@ index 92447b9..232ccf7 100644
 +			</div>
 +		</div>
 +
-+		<div class="pt-2">
-+			<p v-if="!elyLoading && !elyCatalogue.length" class="m-0 mb-4 text-secondary">
++		<div
++			ref="skinDropTarget"
++			class="relative flex flex-col gap-4"
++			@dragenter="skinDropTargetProps.onDragenter"
++			@dragover="skinDropTargetProps.onDragover"
++			@dragleave="skinDropTargetProps.onDragleave"
++			@drop="skinDropTargetProps.onDrop"
++		>
++			<div class="flex w-full flex-row items-center justify-end gap-2">
++				<Button
++					type="colored"
++					color="brand"
++					size="lg"
++					:disabled="isSkinManagementReadOnly"
++					@click="openAddSkinFileBrowser"
++				>
++					<PlusIcon aria-hidden="true" />
++					{{ formatMessage(skinMessages.addSkin) }}
++				</Button>
++			</div>
++			<p v-if="!elyLoading && !elyCatalogue.length" class="m-0 text-secondary">
 +				{{ formatMessage(messages.elySkinsEmpty) }}
 +			</p>
 +			<VirtualSkinSectionList
-+				ref="elySkinSectionList"
 +				:saved-skins="elySkins"
 +				:default-skin-sections="[]"
 +				:capes="[]"
 +				:is-skin-selected="isElySkinSelected"
 +				:is-skin-active="isElySkinActive"
-+				:is-add-skin-button-drag-active="isAddSkinButtonDragActive"
 +				:read-only="isSkinManagementReadOnly"
 +				@select="selectElySkin"
 +				@edit="editElySkin"
 +				@delete="confirmDeleteElySkin"
-+				@add-skin="openAddSkinFileBrowser"
-+				@add-skin-dragenter="onAddSkinDragOver"
-+				@add-skin-dragover="onAddSkinDragOver"
-+				@add-skin-dragleave="onAddSkinDragLeave"
-+				@add-skin-drop="onAddSkinDrop"
 +			/>
++			<div
++				v-if="isDraggingSkinFile"
++				class="pointer-events-none absolute -inset-3 z-10 flex items-center justify-center rounded-[20px] border-2 border-dashed border-brand bg-surface-1/80"
++			>
++				<div class="flex flex-col items-center gap-2 text-contrast">
++					<UploadIcon class="size-12" />
++					<p class="m-0 text-xl font-semibold">{{ formatMessage(messages.dropToAddSkin) }}</p>
++				</div>
++			</div>
 +		</div>
 +	</div>
+ </template>
  
- 	<div v-if="!currentUser" class="sticky w-full bottom-0 z-20 p-4 pt-0">
- 		<div
+ <style scoped>
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index ff98fb0..d7fa6c0 100644
+index 73cefe2..2969921 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -27,6 +27,23 @@ fn main() {

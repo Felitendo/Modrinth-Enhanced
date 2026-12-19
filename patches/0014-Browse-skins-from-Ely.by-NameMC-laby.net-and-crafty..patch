@@ -24,7 +24,7 @@ texture endpoint or crafty.gg's lookup for that one skin.
 ---
  .../src/components/ui/skin/SkinBrowser.vue    | 606 ++++++++++++++++++
  apps/app-frontend/src/helpers/skin-browser.ts | 100 +++
- apps/app-frontend/src/pages/Skins.vue         | 115 +++-
+ apps/app-frontend/src/pages/Skins.vue         | 120 +++-
  apps/app/build.rs                             |  13 +
  apps/app/capabilities/plugins.json            |   3 +-
  apps/app/src/api/mod.rs                       |   1 +
@@ -32,7 +32,7 @@ texture endpoint or crafty.gg's lookup for that one skin.
  apps/app/src/main.rs                          |   1 +
  packages/app-lib/src/api/mod.rs               |   1 +
  packages/app-lib/src/api/skin_browser.rs      | 373 +++++++++++
- 10 files changed, 1321 insertions(+), 12 deletions(-)
+ 10 files changed, 1323 insertions(+), 15 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/skin/SkinBrowser.vue
  create mode 100644 apps/app-frontend/src/helpers/skin-browser.ts
  create mode 100644 apps/app/src/api/skin_browser.rs
@@ -40,7 +40,7 @@ texture endpoint or crafty.gg's lookup for that one skin.
 
 diff --git a/apps/app-frontend/src/components/ui/skin/SkinBrowser.vue b/apps/app-frontend/src/components/ui/skin/SkinBrowser.vue
 new file mode 100644
-index 0000000..3d92c68
+index 0000000..daa805e
 --- /dev/null
 +++ b/apps/app-frontend/src/components/ui/skin/SkinBrowser.vue
 @@ -0,0 +1,606 @@
@@ -54,10 +54,10 @@ index 0000000..3d92c68
 +-->
 +<template>
 +	<div class="flex flex-col gap-4">
-+		<Chips v-model="source" :items="SOURCES" :format-label="sourceLabel" size="small" />
++		<SegmentedControl v-model="source" :items="SOURCES" :format-label="sourceLabel" />
 +
 +		<template v-if="source === 'ely'">
-+			<Chips v-model="elyMode" :items="ELY_MODES" :format-label="elyModeLabel" size="small" />
++			<SegmentedControl v-model="elyMode" :items="ELY_MODES" :format-label="elyModeLabel" />
 +
 +			<div v-if="elyMode === 'catalogue'" class="flex flex-wrap items-center gap-2">
 +				<Combobox
@@ -250,12 +250,12 @@ index 0000000..3d92c68
 +} from '@modrinth/assets'
 +import {
 +	Button,
-+	Chips,
 +	Combobox,
 +	type ComboboxOption,
 +	defineMessages,
 +	injectNotificationManager,
 +	Input,
++	SegmentedControl,
 +	useVIntl,
 +} from '@modrinth/ui'
 +import { arrayBufferToBase64 } from '@modrinth/utils'
@@ -757,34 +757,26 @@ index 0000000..ea86e86
 +	return listen<SitePage | null>('skin-browser-page', (event) => handler(event.payload))
 +}
 diff --git a/apps/app-frontend/src/pages/Skins.vue b/apps/app-frontend/src/pages/Skins.vue
-index 232ccf7..5fb8924 100644
+index 99c1c52..7a40b35 100644
 --- a/apps/app-frontend/src/pages/Skins.vue
 +++ b/apps/app-frontend/src/pages/Skins.vue
-@@ -5,6 +5,7 @@ import {
- 	EyeIcon,
- 	InfoIcon,
- 	LogInIcon,
-+	PlusIcon,
- 	RotateCounterClockwiseIcon,
- 	ShirtIcon,
- 	SpinnerIcon,
-@@ -12,6 +13,7 @@ import {
- } from '@modrinth/assets'
- import {
- 	Button,
-+	Chips,
- 	commonMessages,
- 	ConfirmModal,
- 	defineMessages,
-@@ -30,6 +32,7 @@ import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vu
- import EarsModIcon from '@/assets/skins/ears-mod.png'
+@@ -22,6 +22,7 @@ import {
+ 	injectModrinthClient,
+ 	injectNotificationManager,
+ 	Input,
++	SegmentedControl,
+ 	SkinPreviewRenderer,
+ 	Toggle,
+ 	useFileDropTarget,
+@@ -37,6 +38,7 @@ import EarsModIcon from '@/assets/skins/ears-mod.png'
  import EditSkinModal from '@/components/ui/skin/EditSkinModal.vue'
  import ElySkinModal from '@/components/ui/skin/ElySkinModal.vue'
+ import { skinMessages } from '@/components/ui/skin/messages'
 +import SkinBrowser from '@/components/ui/skin/SkinBrowser.vue'
  import VirtualSkinSectionList from '@/components/ui/skin/VirtualSkinSectionList.vue'
  import { useAppSettings } from '@/composables/use-app-settings.ts'
  import { handleSevereError } from '@/composables/use-error.js'
-@@ -50,6 +53,7 @@ import {
+@@ -56,6 +58,7 @@ import {
  	uploadElySkin,
  	wearElySkin,
  } from '@/helpers/ely_skins'
@@ -792,7 +784,7 @@ index 232ccf7..5fb8924 100644
  import type { Cape, Skin, SkinModel, SkinTextureUrl } from '@/helpers/skins.ts'
  import {
  	determineModelType,
-@@ -248,6 +252,18 @@ const messages = defineMessages({
+@@ -257,6 +260,18 @@ const messages = defineMessages({
  		id: 'app.skins.ely.failed.title',
  		defaultMessage: 'Ely.by did not take the change',
  	},
@@ -811,7 +803,7 @@ index 232ccf7..5fb8924 100644
  })
  
  const editSkinModal = useTemplateRef('editSkinModal')
-@@ -1035,6 +1051,28 @@ async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
+@@ -936,6 +951,28 @@ async function processSkinFileBuffer(buffer: Uint8Array | ArrayBuffer) {
  	}
  }
  
@@ -840,8 +832,8 @@ index 232ccf7..5fb8924 100644
  /*
   * Ely.by accounts. Ely.by keeps an account's skins in its public catalogue and
   * has no API to change one, so the grid shows that catalogue, and changes are
-@@ -1463,17 +1501,17 @@ await loadAccountSkins()
- 				class="ml-5 mt-4 flex h-[calc(80vh-1rem)] items-center justify-center max-[700px]:h-[calc(50vh-1rem)]"
+@@ -1339,17 +1376,17 @@ await loadAccountSkins()
+ 				class="ml-5 mt-3 flex h-[calc(80vh-1rem)] items-center justify-center max-[700px]:h-[calc(50vh-1rem)]"
  			>
  				<SkinPreviewRenderer
 -					:cape-src="capeTexture"
@@ -861,9 +853,9 @@ index 232ccf7..5fb8924 100644
 -					<template v-if="hasPendingSkinChange" #nametag-badge>
 +					<template v-if="hasPendingSkinChange || browsePick" #nametag-badge>
  						<div
- 							class="flex items-center justify-center gap-1.5 rounded-full border border-solid border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
+ 							class="flex items-center justify-center gap-1.5 rounded-full border border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
  						>
-@@ -1487,7 +1525,26 @@ await loadAccountSkins()
+@@ -1363,7 +1400,26 @@ await loadAccountSkins()
  							:class="{ 'has-ears-features': selectedSkinHasEarsFeatures }"
  						>
  							<div
@@ -891,24 +883,31 @@ index 232ccf7..5fb8924 100644
  								class="skin-preview-actions flex w-full items-center justify-center gap-1.5"
  								:class="selectedSkinHasEarsFeatures ? 'flex-nowrap' : 'flex-wrap'"
  							>
-@@ -1612,7 +1669,15 @@ await loadAccountSkins()
- 		</div>
- 
- 		<div class="pt-2">
-+			<Chips
+@@ -1495,7 +1551,13 @@ await loadAccountSkins()
+ 			@dragleave="skinDropTargetProps.onDragleave"
+ 			@drop="skinDropTargetProps.onDrop"
+ 		>
+-			<div class="flex w-full flex-row items-center justify-end gap-2">
++			<SegmentedControl
 +				v-model="skinsTab"
 +				:items="['saved', 'browse']"
 +				:format-label="skinsTabLabel"
-+				class="mb-4"
 +			/>
 +			<SkinBrowser v-if="skinsTab === 'browse'" @pick="browsePick = $event" />
++			<div v-else class="flex w-full flex-row items-center justify-end gap-2">
+ 				<Input
+ 					v-model="skinSearch"
+ 					:icon="SearchIcon"
+@@ -1522,6 +1584,7 @@ await loadAccountSkins()
+ 				</Button>
+ 			</div>
  			<VirtualSkinSectionList
-+				v-else
- 				ref="skinSectionList"
++				v-if="skinsTab === 'saved'"
  				:saved-skins="savedSkins"
  				:default-skin-sections="defaultSkinSections"
-@@ -1643,13 +1708,13 @@ await loadAccountSkins()
- 				class="ml-5 mt-4 flex h-[calc(80vh-1rem)] items-center justify-center max-[700px]:h-[calc(50vh-1rem)]"
+ 				:capes="capes"
+@@ -1584,13 +1647,13 @@ await loadAccountSkins()
+ 				class="ml-5 mt-3 flex h-[calc(80vh-1rem)] items-center justify-center max-[700px]:h-[calc(50vh-1rem)]"
  			>
  				<SkinPreviewRenderer
 -					:texture-src="elyPreviewTexture"
@@ -923,9 +922,9 @@ index 232ccf7..5fb8924 100644
 -					<template v-if="elyPending" #nametag-badge>
 +					<template v-if="elyPending || browsePick" #nametag-badge>
  						<div
- 							class="flex items-center justify-center gap-1.5 rounded-full border border-solid border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
+ 							class="flex items-center justify-center gap-1.5 rounded-full border border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
  						>
-@@ -1659,7 +1724,26 @@ await loadAccountSkins()
+@@ -1600,7 +1663,26 @@ await loadAccountSkins()
  					</template>
  					<template #subtitle>
  						<div
@@ -953,31 +952,39 @@ index 232ccf7..5fb8924 100644
  							class="flex w-full flex-wrap items-center justify-center gap-1.5"
  						>
  							<Button type="base" size="lg" :disabled="elyBusy" @click="elyPending = null">
-@@ -1684,6 +1768,14 @@ await loadAccountSkins()
- 		</div>
- 
- 		<div class="pt-2">
-+			<Chips
+@@ -1632,7 +1714,13 @@ await loadAccountSkins()
+ 			@dragleave="skinDropTargetProps.onDragleave"
+ 			@drop="skinDropTargetProps.onDrop"
+ 		>
+-			<div class="flex w-full flex-row items-center justify-end gap-2">
++			<SegmentedControl
 +				v-model="skinsTab"
 +				:items="['saved', 'browse']"
 +				:format-label="skinsTabLabel"
-+				class="mb-4"
 +			/>
 +			<SkinBrowser v-if="skinsTab === 'browse'" @pick="browsePick = $event" />
-+			<template v-else>
- 			<p v-if="!elyLoading && !elyCatalogue.length" class="m-0 mb-4 text-secondary">
++			<div v-else class="flex w-full flex-row items-center justify-end gap-2">
+ 				<Button
+ 					type="colored"
+ 					color="brand"
+@@ -1644,10 +1732,14 @@ await loadAccountSkins()
+ 					{{ formatMessage(skinMessages.addSkin) }}
+ 				</Button>
+ 			</div>
+-			<p v-if="!elyLoading && !elyCatalogue.length" class="m-0 text-secondary">
++			<p
++				v-if="skinsTab === 'saved' && !elyLoading && !elyCatalogue.length"
++				class="m-0 text-secondary"
++			>
  				{{ formatMessage(messages.elySkinsEmpty) }}
  			</p>
-@@ -1705,6 +1797,7 @@ await loadAccountSkins()
- 				@add-skin-dragleave="onAddSkinDragLeave"
- 				@add-skin-drop="onAddSkinDrop"
- 			/>
-+			</template>
- 		</div>
- 	</div>
- 
+ 			<VirtualSkinSectionList
++				v-if="skinsTab === 'saved'"
+ 				:saved-skins="elySkins"
+ 				:default-skin-sections="[]"
+ 				:capes="[]"
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 92f0242..86ead50 100644
+index 652439e..59560f7 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -44,6 +44,19 @@ fn main() {

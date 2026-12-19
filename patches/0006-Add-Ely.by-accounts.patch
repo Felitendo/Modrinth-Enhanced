@@ -29,7 +29,7 @@ Modrinth Enhanced yet.
  .../src/app/shell/sidebar/index.vue           |   1 +
  .../src/components/ui/ElyAccountModal.vue     | 168 ++++++++++++++
  .../MinecraftRequiredModal.vue                |  29 ++-
- .../minecraft-accounts/accounts-card.vue      |  30 ++-
+ .../minecraft-accounts/accounts-card.vue      |  29 ++-
  .../features/minecraft-accounts/context.ts    |   1 +
  apps/app-frontend/src/helpers/auth.js         |  15 ++
  apps/app/build.rs                             |   1 +
@@ -39,15 +39,15 @@ Modrinth Enhanced yet.
  packages/app-lib/src/state/minecraft_auth.rs  | 208 +++++++++++++++++-
  packages/app-lib/src/util/authlib_injector.rs |  75 +++++++
  packages/app-lib/src/util/mod.rs              |   1 +
- 13 files changed, 577 insertions(+), 14 deletions(-)
+ 13 files changed, 576 insertions(+), 14 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/ElyAccountModal.vue
  create mode 100644 packages/app-lib/src/util/authlib_injector.rs
 
 diff --git a/apps/app-frontend/src/app/shell/sidebar/index.vue b/apps/app-frontend/src/app/shell/sidebar/index.vue
-index bd7e159..8ffadbc 100644
+index 143b1f3..c0cf25e 100644
 --- a/apps/app-frontend/src/app/shell/sidebar/index.vue
 +++ b/apps/app-frontend/src/app/shell/sidebar/index.vue
-@@ -61,6 +61,7 @@ const minecraftAccounts = computed<MinecraftAccountsActions | null>(() => {
+@@ -64,6 +64,7 @@ const minecraftAccounts = computed<MinecraftAccountsActions | null>(() => {
  	return {
  		loginDisabled: card.loginDisabled,
  		showOfflineAccountModal: card.showOfflineAccountModal,
@@ -294,7 +294,7 @@ index 4c4ddf3..51742c8 100644
  	show,
  })
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index 3d728b9..ef89e6e 100644
+index 0715297..cd8dea9 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 @@ -9,6 +9,10 @@
@@ -308,24 +308,10 @@ index 3d728b9..ef89e6e 100644
  		<Button @click="offlineAccountModal?.show($event)">
  			<UserIcon />
  			{{ formatMessage(messages.addOfflineAccount) }}
-@@ -84,6 +88,13 @@
- 					<PlusIcon />
- 					{{ formatMessage(messages.addAccount) }}
- 				</Button>
-+				<Button
-+					class="w-full !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)]"
-+					@click="elyAccountModal?.show($event)"
-+				>
-+					<KeyIcon />
-+					{{ formatMessage(messages.addElyAccount) }}
-+				</Button>
- 				<Button
- 					class="w-full !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)]"
- 					@click="offlineAccountModal?.show($event)"
-@@ -94,11 +105,13 @@
- 			</div>
- 		</div>
- 	</Accordion>
+@@ -45,12 +49,14 @@
+ 			<span class="truncate">{{ account.profile.name }}</span>
+ 		</template>
+ 	</TeleportOverflowMenu>
 -	<OfflineAccountModal ref="offlineAccountModal" @created="offlineAccountCreated" />
 +	<OfflineAccountModal ref="offlineAccountModal" @created="accountAdded" />
 +	<ElyAccountModal ref="elyAccountModal" @created="accountAdded" />
@@ -333,11 +319,12 @@ index 3d728b9..ef89e6e 100644
  
  <script setup lang="ts">
  import {
+ 	ChevronDownIcon,
 +	KeyIcon,
  	LogInIcon,
  	PlusIcon,
- 	RadioButtonCheckedIcon,
-@@ -119,6 +132,7 @@ import {
+ 	SpinnerIcon,
+@@ -70,6 +76,7 @@ import {
  import type { Ref } from 'vue'
  import { computed, onUnmounted, ref } from 'vue'
  
@@ -345,15 +332,15 @@ index 3d728b9..ef89e6e 100644
  import OfflineAccountModal from '@/components/ui/OfflineAccountModal.vue'
  import { useAppEvent } from '@/composables/use-app-event'
  import { handleSevereError } from '@/composables/use-error.js'
-@@ -149,6 +163,7 @@ type MinecraftCredential = {
- 
+@@ -103,6 +110,7 @@ const STEVE_HEAD = 'https://launcher-files.modrinth.com/assets/steve_head.png'
  const accounts: Ref<MinecraftCredential[]> = ref([])
+ const open = ref(false)
  const offlineAccountModal = ref<InstanceType<typeof OfflineAccountModal>>()
 +const elyAccountModal = ref<InstanceType<typeof ElyAccountModal>>()
+ 
  const loginDisabled = ref(false)
  const defaultUser = ref<string | undefined>()
- const equippedSkin = ref<Skin | null>(null)
-@@ -202,9 +217,14 @@ function showOfflineAccountModal(event?: MouseEvent) {
+@@ -171,9 +179,14 @@ function showOfflineAccountModal(event?: MouseEvent) {
  	offlineAccountModal.value?.show(event)
  }
  
@@ -368,7 +355,20 @@ index 3d728b9..ef89e6e 100644
  	setEquippedSkin,
  	setLoginDisabled,
  	login,
-@@ -262,8 +282,8 @@ async function login() {
+@@ -232,6 +245,12 @@ const menuOptions = computed<ButtonMenuOption[]>(() => [
+ 		disabled: loginDisabled.value,
+ 		action: () => void login(),
+ 	},
++	{
++		id: 'add-ely-account',
++		label: formatMessage(messages.addElyAccount),
++		icon: KeyIcon,
++		action: (event) => elyAccountModal.value?.show(event),
++	},
+ 	{
+ 		id: 'add-offline-account',
+ 		label: formatMessage(messages.addOfflineAccount),
+@@ -271,8 +290,8 @@ async function login() {
  	loginDisabled.value = false
  }
  
@@ -379,7 +379,7 @@ index 3d728b9..ef89e6e 100644
  	await refreshValues()
  	emit('change')
  }
-@@ -297,6 +317,10 @@ const messages = defineMessages({
+@@ -306,6 +325,10 @@ const messages = defineMessages({
  		id: 'minecraft-account.add-offline-account',
  		defaultMessage: 'Add offline account',
  	},
@@ -429,7 +429,7 @@ index cb7319a..57580ff 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index a166245..c5ac607 100644
+index 36d011e..6f68f32 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -15,6 +15,7 @@ fn main() {

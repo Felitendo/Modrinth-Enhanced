@@ -19,10 +19,10 @@ get a notice with a button to the release on GitHub.
  3 files changed, 76 insertions(+), 21 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index eb9a3ef..c2e9575 100644
+index d72eb1c..efb0a46 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -1644,9 +1644,13 @@ const updatePopupMessages = defineMessages({
+@@ -1663,9 +1663,13 @@ const updatePopupMessages = defineMessages({
  		defaultMessage: `Modrinth App v{version} has finished downloading. Reload to update now, or automatically when you close Modrinth App.`,
  	},
  	linuxBody: {
@@ -38,7 +38,7 @@ index eb9a3ef..c2e9575 100644
  	},
  	reload: {
  		id: 'app.update-popup.reload',
-@@ -1821,28 +1825,47 @@ async function checkUpdates() {
+@@ -1840,28 +1844,47 @@ async function checkUpdates() {
  	)
  }
  
@@ -162,7 +162,7 @@ index cd0cc70..085eddc 100644
              enqueue_update_for_installation,
              remove_enqueued_update,
 diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
-index 57ee92a..7643b63 100644
+index b58a01e..8dfd856 100644
 --- a/apps/app/tauri.conf.json
 +++ b/apps/app/tauri.conf.json
 @@ -103,7 +103,7 @@

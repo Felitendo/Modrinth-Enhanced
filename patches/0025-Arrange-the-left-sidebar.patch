@@ -16,17 +16,17 @@ preferences: it is how the app looks here.
 The three switches move out of the feature settings, since the tab is
 where they belong; only the number of instances stays there.
 ---
- apps/app-frontend/src/App.vue                 | 136 ++++++++++++------
+ apps/app-frontend/src/App.vue                 | 130 ++++++++++++------
  .../src/composables/use-sidebar-layout.ts     |  72 ++++++++++
  .../settings/app-settings-modal/index.vue     |  29 +++-
  .../settings/display/features-settings.vue    |  80 -----------
- .../settings/display/sidebar-settings.vue     | 125 ++++++++++++++++
- 5 files changed, 316 insertions(+), 126 deletions(-)
+ .../settings/display/sidebar-settings.vue     | 125 +++++++++++++++++
+ 5 files changed, 314 insertions(+), 122 deletions(-)
  create mode 100644 apps/app-frontend/src/composables/use-sidebar-layout.ts
  create mode 100644 apps/app-frontend/src/features/settings/display/sidebar-settings.vue
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index c2e9575..f609395 100644
+index efb0a46..ccb4b5a 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -4,6 +4,7 @@ import {
@@ -45,15 +45,15 @@ index c2e9575..f609395 100644
  	createServerInviteHandoff,
  	createServerOnboardingFlow,
  	CreationFlowModal,
-@@ -99,6 +101,7 @@ import { useAppSettings } from '@/composables/use-app-settings.ts'
+@@ -103,6 +105,7 @@ import { useAppSettings } from '@/composables/use-app-settings.ts'
  import { useError } from '@/composables/use-error.js'
  import { useInstanceMetadataRefresh } from '@/composables/use-instance-metadata-refresh'
  import { useQuickInstanceLimit } from '@/composables/use-quick-instance-limit.ts'
 +import { useSidebarLayout } from '@/composables/use-sidebar-layout'
  import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
  import { config } from '@/config'
- import ServerPlayHandler from '@/features/hosting/play-handler.vue'
-@@ -242,6 +245,73 @@ const INTERCOM_BUBBLE_DEFAULT_PADDING = 20
+ import { useBrowseRoutePrefetch } from '@/features/browse/use-browse-route-prefetch'
+@@ -246,6 +249,71 @@ const INTERCOM_BUBBLE_DEFAULT_PADDING = 20
  const credentials = ref()
  const storedModrinthAccounts = ref([])
  let credentialsRefreshId = 0
@@ -70,8 +70,6 @@ index c2e9575..f609395 100644
 +			iconClass: 'ml-0.5',
 +			to: '/',
 +			isPrimary: (r) => r.path === '/',
-+			isSubpage: () =>
-+				(route.path.startsWith('/browse') || route.path.startsWith('/project')) && !!route.query.i,
 +		},
 +		discover: {
 +			label: () => formatMessage(commonMessages.discoverContentLabel),
@@ -127,7 +125,7 @@ index c2e9575..f609395 100644
  const sidebarToggled = ref(true)
  // Whether the right sidebar is folded away, remembered across restarts in the
  // feature flags. The title bar's fold button is the only thing that sets it:
-@@ -656,6 +726,18 @@ const messages = defineMessages({
+@@ -665,6 +733,18 @@ const messages = defineMessages({
  		id: 'app.nav.screenshots',
  		defaultMessage: 'Screenshots',
  	},
@@ -146,17 +144,13 @@ index c2e9575..f609395 100644
  	createNewInstance: {
  		id: 'app.nav.create-new-instance',
  		defaultMessage: 'Create new instance',
-@@ -2095,52 +2177,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2115,48 +2195,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			class="app-grid-navbar bg-bg-raised flex flex-col p-[0.5rem] pt-0 gap-[0.25rem] w-[--left-bar-width]"
  		>
  			<NavButton
 -				v-tooltip.right="formatMessage(messages.home)"
 -				to="/"
 -				:is-primary="(route) => route.path === '/'"
--				:is-subpage="
--					() =>
--						(route.path.startsWith('/browse') || route.path.startsWith('/project')) && route.query.i
--				"
 -			>
 -				<PlayIcon class="ml-0.5" />
 -			</NavButton>
@@ -207,7 +201,7 @@ index c2e9575..f609395 100644
  			</NavButton>
  			<suspense>
  				<QuickInstanceSwitcher>
-@@ -2224,6 +2269,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2240,6 +2287,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  				<LogInIcon class="text-brand" />
  			</NavButton>
  		</div>
@@ -294,7 +288,7 @@ index 0000000..7225c21
 +	return { order, hidden, isHidden, setHidden, move, setOrder, reset }
 +}
 diff --git a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
-index c1896ca..6dcc346 100644
+index 0b0a250..a3d222c 100644
 --- a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
 +++ b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
 @@ -6,6 +6,7 @@ import {
@@ -305,7 +299,7 @@ index c1896ca..6dcc346 100644
  	LightBulbIcon,
  	ModrinthIcon,
  	PaintbrushIcon,
-@@ -41,6 +42,7 @@ import BehaviorSettings from '@/features/settings/display/behavior-settings.vue'
+@@ -42,6 +43,7 @@ import BehaviorSettings from '@/features/settings/display/behavior-settings.vue'
  import FeatureFlagSettings from '@/features/settings/display/feature-flag-settings.vue'
  import FeaturesSettings from '@/features/settings/display/features-settings.vue'
  import LanguageSettings from '@/features/settings/display/language-settings.vue'
@@ -313,7 +307,7 @@ index c1896ca..6dcc346 100644
  import JavaAndMemorySettings from '@/features/settings/instance-defaults/java-and-memory-settings/index.vue'
  import LaunchHooksSettings from '@/features/settings/instance-defaults/launch-hooks-settings.vue'
  import SandboxSettings from '@/features/settings/instance-defaults/sandbox-settings.vue'
-@@ -106,6 +108,15 @@ const tabs = [
+@@ -107,6 +109,15 @@ const tabs = [
  		icon: LightBulbIcon,
  		content: FeaturesSettings,
  	},
@@ -329,7 +323,7 @@ index c1896ca..6dcc346 100644
  	{
  		name: defineMessage({
  			id: 'app.settings.tabs.behavior',
-@@ -248,6 +259,15 @@ function showFeatureFlags(): void {
+@@ -246,6 +257,15 @@ function showFeatureFlags(): void {
  	modal.value?.show(undefined, featureFlagsTabIndex >= 0 ? featureFlagsTabIndex : undefined)
  }
  
@@ -345,7 +339,7 @@ index c1896ca..6dcc346 100644
  function showSyncedOptions(): void {
  	const syncedOptionsTabIndex = availableTabs.value.findIndex(
  		(tab) => tab.content === SyncingSettings,
-@@ -266,7 +286,14 @@ function showInstanceDefaults(tab: InstanceDefaultsTab): void {
+@@ -264,7 +284,14 @@ function showInstanceDefaults(tab: InstanceDefaultsTab): void {
  	modal.value?.show(undefined, tabIndex >= 0 ? tabIndex : undefined)
  }
  
@@ -362,7 +356,7 @@ index c1896ca..6dcc346 100644
  const { progress, version: downloadingVersion } = injectAppUpdateDownloadProgress()
  
 diff --git a/apps/app-frontend/src/features/settings/display/features-settings.vue b/apps/app-frontend/src/features/settings/display/features-settings.vue
-index 7c747a6..1fe4121 100644
+index 84c1961..be0e909 100644
 --- a/apps/app-frontend/src/features/settings/display/features-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/features-settings.vue
 @@ -43,7 +43,6 @@ const { updatePreferences } = injectUserPreferences()

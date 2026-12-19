@@ -5,16 +5,16 @@ Subject: [PATCH] Scroll with the middle mouse button
 
 ---
  apps/app-frontend/src/App.vue                 |   8 +
- .../src/assets/stylesheets/global.scss        |  50 +++
+ .../src/assets/stylesheets/global.css         |  52 ++++
  apps/app-frontend/src/helpers/autoscroll.ts   | 290 ++++++++++++++++++
- 3 files changed, 348 insertions(+)
+ 3 files changed, 350 insertions(+)
  create mode 100644 apps/app-frontend/src/helpers/autoscroll.ts
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index de9762d..e146629 100644
+index 176c253..1e7a275 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -125,6 +125,7 @@ import {
+@@ -135,6 +135,7 @@ import {
  	take_ads_window_hold,
  } from '@/helpers/ads.js'
  import { check_reachable } from '@/helpers/auth.js'
@@ -22,7 +22,7 @@ index de9762d..e146629 100644
  import { get_user, get_user_many, get_version } from '@/helpers/cache.js'
  import { gameSettingsQueryOptions } from '@/helpers/game-options'
  import { install_create_modpack_instance, install_get_modpack_preview } from '@/helpers/install'
-@@ -557,11 +558,18 @@ onMounted(async () => {
+@@ -566,11 +567,18 @@ onMounted(async () => {
  	document.querySelector('body').addEventListener('auxclick', handleAuxClick)
  	document.querySelector('body').addEventListener('contextmenu', handleContextMenu)
  	document.addEventListener('fullscreenchange', handleFullscreenChange)
@@ -41,15 +41,15 @@ index de9762d..e146629 100644
  	document.querySelector('body').removeEventListener('click', handleClick)
  	document.querySelector('body').removeEventListener('auxclick', handleAuxClick)
  	document.querySelector('body').removeEventListener('contextmenu', handleContextMenu)
-diff --git a/apps/app-frontend/src/assets/stylesheets/global.scss b/apps/app-frontend/src/assets/stylesheets/global.scss
-index ba4da08..c5129ac 100644
---- a/apps/app-frontend/src/assets/stylesheets/global.scss
-+++ b/apps/app-frontend/src/assets/stylesheets/global.scss
-@@ -83,6 +83,56 @@ html.rounded-window #app {
+diff --git a/apps/app-frontend/src/assets/stylesheets/global.css b/apps/app-frontend/src/assets/stylesheets/global.css
+index 2176a67..4e51d8f 100644
+--- a/apps/app-frontend/src/assets/stylesheets/global.css
++++ b/apps/app-frontend/src/assets/stylesheets/global.css
+@@ -86,6 +86,58 @@ html.rounded-window #app {
  	background-color: var(--color-raised-bg);
  }
  
-+// Middle-click autoscroll (helpers/autoscroll.ts)
++/* Middle-click autoscroll (helpers/autoscroll.ts) */
 +html.autoscrolling,
 +html.autoscrolling * {
 +	cursor: all-scroll !important;
@@ -70,13 +70,15 @@ index ba4da08..c5129ac 100644
 +	border-radius: 50%;
 +	color: var(--color-contrast);
 +	background-color: var(--color-raised-bg);
-+	// A ring instead of a border, which would shrink the space the icon has.
++	/* A ring instead of a border, which would shrink the space the icon has. */
 +	box-shadow:
 +		0 0 0 1px var(--color-button-bg),
 +		0 2px 8px rgba(0, 0, 0, 0.35);
 +
-+	// Overrides the global `svg { width: 1em; height: 1em }`, which squeezed the
-+	// icon into the top left corner.
++	/*
++	 * Overrides the global `svg { width: 1em; height: 1em }`, which squeezed the
++	 * icon into the top left corner.
++	 */
 +	svg {
 +		display: block;
 +		width: 100%;

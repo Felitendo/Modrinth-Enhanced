@@ -23,7 +23,7 @@ app and stays a drop-in replacement for it.
  6 files changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/apps/app-frontend/index.html b/apps/app-frontend/index.html
-index 50867a4..6367788 100644
+index e5e4044..b879e2f 100644
 --- a/apps/app-frontend/index.html
 +++ b/apps/app-frontend/index.html
 @@ -4,7 +4,7 @@
@@ -33,13 +33,13 @@ index 50867a4..6367788 100644
 -		<title>Modrinth App</title>
 +		<title>Modrinth Enhanced</title>
  
- 		<link rel="stylesheet" href="/src/assets/stylesheets/global.scss" />
+ 		<link rel="stylesheet" href="/src/assets/stylesheets/global.css" />
  	</head>
 diff --git a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
-index cca7c17..c1896ca 100644
+index 56a83b1..0b0a250 100644
 --- a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
 +++ b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
-@@ -323,7 +323,7 @@ const messages = defineMessages({
+@@ -321,7 +321,7 @@ const messages = defineMessages({
  	},
  	appVersion: {
  		id: 'app.settings.app-version',
@@ -49,10 +49,10 @@ index cca7c17..c1896ca 100644
  	macos: {
  		id: 'app.settings.operating-system.macos',
 diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
-index b186dd2..5e7ee86 100644
+index d72b8ce..916aea2 100644
 --- a/apps/app-frontend/src/locales/en-US/index.json
 +++ b/apps/app-frontend/src/locales/en-US/index.json
-@@ -1845,7 +1845,7 @@
+@@ -1797,7 +1797,7 @@
      "message": "Share servers with friends"
    },
    "app.settings.app-version": {
@@ -62,7 +62,7 @@ index b186dd2..5e7ee86 100644
    "app.settings.default-instance-options.environment-variables.description": {
      "message": "Environment variables set when launching an instance."
 diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
-index 4ab54b5..ff18c84 100644
+index 1f1b670..022f1bb 100644
 --- a/apps/app/tauri.conf.json
 +++ b/apps/app/tauri.conf.json
 @@ -56,9 +56,9 @@

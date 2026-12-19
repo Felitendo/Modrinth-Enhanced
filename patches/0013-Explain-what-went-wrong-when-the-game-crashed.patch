@@ -774,12 +774,12 @@ index 0000000..1c8a37f
 +	return [...findings].sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity])
 +}
 diff --git a/apps/app-frontend/src/pages/instance/logs/index.vue b/apps/app-frontend/src/pages/instance/logs/index.vue
-index fd29e3a..9040012 100644
+index 015f25c..8338006 100644
 --- a/apps/app-frontend/src/pages/instance/logs/index.vue
 +++ b/apps/app-frontend/src/pages/instance/logs/index.vue
 @@ -1,5 +1,16 @@
  <template>
- 	<div class="flex flex-col gap-4 h-full">
+ 	<div class="flex flex-1 flex-col gap-4">
 +		<!--
 +			The launcher's own reading of the crash report, the JVM error file and the
 +			log. It works offline, next to the mclo.gs analysis in the console.
@@ -794,7 +794,7 @@ index fd29e3a..9040012 100644
  		<!-- One console per copy while the instance is running more than once. -->
  		<div v-if="runningCopies.length > 1" class="flex min-h-0 flex-1 gap-4">
  			<ProcessConsole v-for="copy in runningCopies" :key="copy.uuid" :process="copy" />
-@@ -18,9 +29,11 @@ import {
+@@ -18,11 +29,13 @@ import {
  import { useQuery } from '@tanstack/vue-query'
  import { computed, ref, shallowRef, triggerRef, watch, watchEffect } from 'vue'
  
@@ -802,11 +802,13 @@ index fd29e3a..9040012 100644
  import ProcessConsole from '@/components/ui/ProcessConsole.vue'
  import { useAppEvent } from '@/composables/use-app-event'
  import { useInstanceConsole } from '@/composables/useInstanceConsole'
+ import { injectInstancePage } from '@/features/instances/instance-context'
+ import { instanceKeys, instanceProcessesQueryOptions } from '@/features/instances/queries'
 +import { analyzeCrashText, analyzeInstanceCrash } from '@/helpers/crash-analysis'
  import { delete_logs_by_filename, get_output_by_filename } from '@/helpers/logs.js'
  
- import { injectInstancePage } from '../instance-context'
-@@ -131,6 +144,28 @@ watchEffect(() => {
+ const client = injectModrinthClient()
+@@ -130,6 +143,28 @@ watchEffect(() => {
  
  const crashAnalysis = ref(null)
  
@@ -835,7 +837,7 @@ index fd29e3a..9040012 100644
  async function analyseForCrash() {
  	const lines = liveConsole.output.value
  	if (lines.length === 0) return
-@@ -186,7 +221,10 @@ provideConsoleManager({
+@@ -185,7 +220,10 @@ provideConsoleManager({
  })
  
  watch(selectedLogIndex, async (newIndex) => {
@@ -847,7 +849,7 @@ index fd29e3a..9040012 100644
  	const log = filteredLogs.value[newIndex]
  	if (!log) return
  
-@@ -194,6 +232,7 @@ watch(selectedLogIndex, async (newIndex) => {
+@@ -193,6 +231,7 @@ watch(selectedLogIndex, async (newIndex) => {
  	if (cached) {
  		historicalConsole.clear()
  		historicalConsole.addLegacyLog(cached)
@@ -855,7 +857,7 @@ index fd29e3a..9040012 100644
  		return
  	}
  
-@@ -203,6 +242,7 @@ watch(selectedLogIndex, async (newIndex) => {
+@@ -202,6 +241,7 @@ watch(selectedLogIndex, async (newIndex) => {
  	if (output) {
  		historicalConsole.clear()
  		historicalConsole.addLegacyLog(output)
@@ -863,7 +865,7 @@ index fd29e3a..9040012 100644
  	}
  })
  
-@@ -210,6 +250,7 @@ selectedLogIndex.value = 0
+@@ -209,6 +249,7 @@ selectedLogIndex.value = 0
  
  if (!instancePage.playing.value) {
  	void analyseForCrash()
@@ -871,7 +873,7 @@ index fd29e3a..9040012 100644
  }
  
  useAppEvent('log', (payload) => {
-@@ -242,6 +283,7 @@ useAppEvent('process', async (e) => {
+@@ -241,6 +282,7 @@ useAppEvent('process', async (e) => {
  		const { data } = await historicalLogsQuery.refetch()
  		if (data) logs.value = buildLogList(data)
  		void analyseForCrash()
@@ -880,7 +882,7 @@ index fd29e3a..9040012 100644
  })
  </script>
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index aa50eeb..92f0242 100644
+index 228926c..652439e 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -44,6 +44,17 @@ fn main() {

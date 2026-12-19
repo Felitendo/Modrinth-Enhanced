@@ -52,10 +52,10 @@ The agent code comes from Noctrinth (https://github.com/Everelsu/Noctrinth).
  create mode 100644 packages/app-lib/java/src/main/java/com/modrinth/theseus/agent/transformers/SessionServiceTransformer.java
 
 diff --git a/apps/app-frontend/src/composables/use-app-settings.ts b/apps/app-frontend/src/composables/use-app-settings.ts
-index c887abb..35abdf9 100644
+index 61cede6..6b86ea9 100644
 --- a/apps/app-frontend/src/composables/use-app-settings.ts
 +++ b/apps/app-frontend/src/composables/use-app-settings.ts
-@@ -16,6 +16,7 @@ export const DEFAULT_FEATURE_FLAGS = {
+@@ -19,6 +19,7 @@ export const DEFAULT_FEATURE_FLAGS = {
  	news_collapsed: false,
  	sidebar_fold_explained: false,
  	right_sidebar_collapsed: false,
@@ -64,7 +64,7 @@ index c887abb..35abdf9 100644
  
  export type FeatureFlag = keyof typeof DEFAULT_FEATURE_FLAGS
 diff --git a/apps/app-frontend/src/features/settings/display/features-settings.vue b/apps/app-frontend/src/features/settings/display/features-settings.vue
-index 79e8d6d..7c747a6 100644
+index bb514e5..84c1961 100644
 --- a/apps/app-frontend/src/features/settings/display/features-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/features-settings.vue
 @@ -1,5 +1,7 @@
@@ -75,14 +75,14 @@ index 79e8d6d..7c747a6 100644
  	defineMessages,
  	injectAuth,
  	injectNotificationManager,
-@@ -30,6 +32,7 @@ import {
+@@ -31,6 +33,7 @@ import {
  	set,
  } from '@/helpers/settings.ts'
  import { globalSyncedOptionsQueryOptions, syncedOptionsKeys } from '@/helpers/synced-options'
 +import { showPlayerSkinsFolder } from '@/helpers/utils.js'
- import { screenshotKeys } from '@/pages/instance/query-options.ts'
  
  const appSettings = useAppSettings()
+ const { formatMessage } = useVIntl()
 @@ -41,6 +44,7 @@ const quickInstances = useQuickInstanceLimit()
  const queryClient = useQueryClient()
  
@@ -170,10 +170,11 @@ index 79e8d6d..7c747a6 100644
  				/>
  			</div>
  
-@@ -431,6 +463,41 @@ onBeforeUnmount(flushQuickInstanceCount)
+@@ -430,6 +462,41 @@ onBeforeUnmount(flushQuickInstanceCount)
+ 		</div>
  	</section>
  
- 	<section class="mt-8 border-0 border-t border-solid border-surface-5 pt-6">
++	<section class="mt-8 border-0 border-t border-surface-5 pt-6">
 +		<h2 class="m-0 text-xl font-semibold text-contrast">
 +			{{ formatMessage(messages.skinsTitle) }}
 +		</h2>
@@ -208,10 +209,9 @@ index 79e8d6d..7c747a6 100644
 +		</div>
 +	</section>
 +
-+	<section class="mt-8 border-0 border-t border-solid border-surface-4 pt-6">
+ 	<section class="mt-8 border-0 border-t border-surface-5 pt-6">
  		<h2 class="m-0 text-xl font-semibold text-contrast">
  			{{ formatMessage(messages.playPageTitle) }}
- 		</h2>
 diff --git a/apps/app-frontend/src/helpers/utils.js b/apps/app-frontend/src/helpers/utils.js
 index f6e99d3..f06e812 100644
 --- a/apps/app-frontend/src/helpers/utils.js
@@ -228,10 +228,10 @@ index f6e99d3..f06e812 100644
  export async function showInstanceInFolder(instanceId) {
  	const fullPath = await get_full_path(instanceId)
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index d7fa6c0..155e6fd 100644
+index 2969921..e7ba0fa 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
-@@ -430,6 +430,7 @@ fn main() {
+@@ -434,6 +434,7 @@ fn main() {
                          "show_app_db_backups_folder",
                          "export_debug_info",
                          "cancel_debug_info_export",
@@ -240,7 +240,7 @@ index d7fa6c0..155e6fd 100644
                          "get_opening_command",
                          "get_image_thumbnail",
 diff --git a/apps/app/src/api/utils.rs b/apps/app/src/api/utils.rs
-index fa8480a..b2974ef 100644
+index a21a55a..d78bb4a 100644
 --- a/apps/app/src/api/utils.rs
 +++ b/apps/app/src/api/utils.rs
 @@ -49,6 +49,7 @@ pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
@@ -251,7 +251,7 @@ index fa8480a..b2974ef 100644
              progress_bars_list,
              get_opening_command,
              super::thumbnails::get_image_thumbnail,
-@@ -208,6 +209,19 @@ pub fn cancel_debug_info_export<R: Runtime>(
+@@ -223,6 +224,19 @@ pub fn cancel_debug_info_export<R: Runtime>(
      }
  }
  
@@ -2584,10 +2584,10 @@ index b7af402..72161d7 100644
  pub(crate) async fn relocate_tree(from: &Path, to: &Path) -> crate::Result<()> {
      if !fs::try_exists(from).await? {
 diff --git a/packages/app-lib/src/state/settings.rs b/packages/app-lib/src/state/settings.rs
-index b1ace32..307ba72 100644
+index cabc4dc..eefde11 100644
 --- a/packages/app-lib/src/state/settings.rs
 +++ b/packages/app-lib/src/state/settings.rs
-@@ -118,6 +118,7 @@ pub enum FeatureFlag {
+@@ -125,6 +125,7 @@ pub enum FeatureFlag {
      NewsCollapsed,
      SidebarFoldExplained,
      RightSidebarCollapsed,

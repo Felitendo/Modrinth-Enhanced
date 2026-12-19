@@ -30,7 +30,7 @@ Ely.by one.
  6 files changed, 319 insertions(+), 28 deletions(-)
 
 diff --git a/apps/app-frontend/src/components/ui/skin/EditSkinModal.vue b/apps/app-frontend/src/components/ui/skin/EditSkinModal.vue
-index 58c13b7..757c973 100644
+index 9c4583a..5fb197d 100644
 --- a/apps/app-frontend/src/components/ui/skin/EditSkinModal.vue
 +++ b/apps/app-frontend/src/components/ui/skin/EditSkinModal.vue
 @@ -48,7 +48,11 @@
@@ -44,9 +44,9 @@ index 58c13b7..757c973 100644
 +				</section>
 +				<section v-else>
  					<h2 class="text-base font-semibold mb-2">{{ formatMessage(messages.capeSection) }}</h2>
- 					<div class="relative w-fit max-w-full">
- 						<Transition
-@@ -196,6 +200,10 @@ const messages = defineMessages({
+ 					<ScrollFade
+ 						ref="capeListRef"
+@@ -166,6 +170,10 @@ const messages = defineMessages({
  		id: 'app.skins.modal.cape-section',
  		defaultMessage: 'Cape',
  	},
@@ -57,7 +57,7 @@ index 58c13b7..757c973 100644
  	noCapeTooltip: {
  		id: 'app.skins.modal.no-cape-tooltip',
  		defaultMessage: 'No cape',
-@@ -250,7 +258,8 @@ const previewSkin = ref<string>('')
+@@ -216,7 +224,8 @@ const previewSkin = ref<string>('')
  
  const variant = ref<SkinModel>('CLASSIC')
  const selectedCape = ref<Cape | undefined>(undefined)
@@ -67,7 +67,7 @@ index 58c13b7..757c973 100644
  
  const selectedCapeTexture = computed(() => selectedCape.value?.texture)
  const canEditTextureAndModel = computed(() => currentSkin.value?.source !== 'default')
-@@ -381,7 +390,7 @@ async function showNew(e: MouseEvent, skinTextureUrl: SkinTextureUrl) {
+@@ -338,7 +347,7 @@ async function showNew(e: MouseEvent, skinTextureUrl: SkinTextureUrl) {
  	currentSkin.value = null
  	uploadedTextureUrl.value = skinTextureUrl
  	variant.value = await determineModelType(skinTextureUrl.original)
@@ -77,10 +77,10 @@ index 58c13b7..757c973 100644
  	await loadPreviewSkin()
  
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index c319510..419ec17 100644
+index 68330f9..87958c8 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-@@ -184,11 +184,14 @@ type MinecraftCredential = {
+@@ -119,11 +119,14 @@ type MinecraftCredential = {
  	profile: {
  		id: string
  		name: string
@@ -92,20 +92,20 @@ index c319510..419ec17 100644
  
 +type ProfileSkin = { state: string; url: string; textureKey?: string }
 +
+ const STEVE_HEAD = 'https://launcher-files.modrinth.com/assets/steve_head.png'
+ 
  const accounts: Ref<MinecraftCredential[]> = ref([])
- const offlineAccountModal = ref<InstanceType<typeof OfflineAccountModal>>()
- const elyAccountModal = ref<InstanceType<typeof ElyAccountModal>>()
-@@ -199,6 +202,8 @@ const defaultUser = ref<string | undefined>()
- const equippedSkin = ref<Skin | null>(null)
+@@ -139,6 +142,8 @@ const equippedSkin = ref<Skin | null>(null)
  const equippedHeadUrl = ref<string>()
  let headRequest = 0
+ let skinRequest = 0
 +// Heads of accounts on other servers, which mc-heads.net does not know.
 +const serverHeads = ref<Record<string, string>>({})
  
  async function updateHeadUrl(skin: Skin | null) {
  	const request = ++headRequest
-@@ -212,11 +217,28 @@ onUnmounted(() => {
- 	headRequest++
+@@ -153,11 +158,28 @@ onUnmounted(() => {
+ 	skinRequest++
  })
  
 +async function updateServerHeads() {
@@ -124,16 +124,16 @@ index c319510..419ec17 100644
 +	serverHeads.value = heads
 +}
 +
- async function refreshValues() {
+ async function refreshAccounts() {
  	defaultUser.value = await get_default_user().catch(handleError)
  	const userList = await users().catch(handleError)
  	accounts.value = Array.isArray(userList) ? [...userList] : []
  	accounts.value.sort((a, b) => (a.profile?.name ?? '').localeCompare(b.profile?.name ?? ''))
 +	void updateServerHeads()
+ }
  
- 	try {
- 		const skins = await get_available_skins()
-@@ -268,7 +290,10 @@ const avatarUrl = computed(() => {
+ /** Fetching skins can wait on Mojang for a long time when offline, so the card never blocks on it. */
+@@ -221,7 +243,10 @@ const avatarUrl = computed(() => {
  		return `https://mc-heads.net/avatar/${equippedSkin.value.texture_key}/128`
  	}
  	if (selectedAccount.value?.profile?.id) {
@@ -143,9 +143,9 @@ index c319510..419ec17 100644
 +			`https://mc-heads.net/avatar/${selectedAccount.value.profile.id}/128`
 +		)
  	}
- 	return 'https://launcher-files.modrinth.com/assets/steve_head.png'
+ 	return STEVE_HEAD
  })
-@@ -304,7 +329,9 @@ function getAccountAvatarUrl(account: MinecraftCredential) {
+@@ -310,7 +335,9 @@ function getAccountAvatarUrl(account: MinecraftCredential) {
  			return cachedUrl
  		}
  	}
@@ -157,10 +157,10 @@ index c319510..419ec17 100644
  
  async function setAccount(account: MinecraftCredential) {
 diff --git a/apps/app-frontend/src/pages/Skins.vue b/apps/app-frontend/src/pages/Skins.vue
-index 5fb8924..1e5c508 100644
+index 7a40b35..348318b 100644
 --- a/apps/app-frontend/src/pages/Skins.vue
 +++ b/apps/app-frontend/src/pages/Skins.vue
-@@ -1452,6 +1452,7 @@ await loadAccountSkins()
+@@ -1338,6 +1338,7 @@ await loadAccountSkins()
  	<EditSkinModal
  		ref="editSkinModal"
  		:capes="capes"

@@ -46,7 +46,7 @@ for them.
  9 files changed, 55 insertions(+), 310 deletions(-)
 
 diff --git a/apps/app-frontend/index.html b/apps/app-frontend/index.html
-index 6367788..9738bbc 100644
+index b879e2f..1c06427 100644
 --- a/apps/app-frontend/index.html
 +++ b/apps/app-frontend/index.html
 @@ -11,7 +11,6 @@
@@ -58,7 +58,7 @@ index 6367788..9738bbc 100644
  	</body>
  </html>
 diff --git a/apps/app-frontend/src/components/ui/SurveyPopup.vue b/apps/app-frontend/src/components/ui/SurveyPopup.vue
-index 7c2f406..6d63e0a 100644
+index f9d16e1..d11fd18 100644
 --- a/apps/app-frontend/src/components/ui/SurveyPopup.vue
 +++ b/apps/app-frontend/src/components/ui/SurveyPopup.vue
 @@ -2,7 +2,6 @@
@@ -88,7 +88,7 @@ index 7c2f406..6d63e0a 100644
  	const surveyToShow = surveys.find(
  		(survey) =>
 diff --git a/apps/app-frontend/src/features/settings/account/privacy-settings.vue b/apps/app-frontend/src/features/settings/account/privacy-settings.vue
-index 3252d62..e6a0354 100644
+index 62c6449..e6a0354 100644
 --- a/apps/app-frontend/src/features/settings/account/privacy-settings.vue
 +++ b/apps/app-frontend/src/features/settings/account/privacy-settings.vue
 @@ -1,5 +1,5 @@
@@ -171,7 +171,7 @@ index 3252d62..e6a0354 100644
  		</div>
  	</div>
  
--	<section class="mt-8 border-0 border-t border-solid border-divider pt-6">
+-	<section class="mt-8 border-0 border-t border-divider pt-6">
 -		<h2 class="m-0 text-xl font-semibold text-contrast">
 -			{{ formatMessage(messages.telemetryTitle) }}
 -		</h2>
@@ -304,10 +304,10 @@ index bb20aa9..46a9749 100644
 +	void router
  }
 diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
-index 5e7ee86..54cea86 100644
+index 916aea2..cde4424 100644
 --- a/apps/app-frontend/src/locales/en-US/index.json
 +++ b/apps/app-frontend/src/locales/en-US/index.json
-@@ -2964,22 +2964,7 @@
+@@ -2916,22 +2916,7 @@
      "message": "Discord Rich Presence"
    },
    "app.settings.privacy.telemetry.description": {
@@ -332,7 +332,7 @@ index 5e7ee86..54cea86 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetry"
 diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
-index ff18c84..57ee92a 100644
+index 022f1bb..b58a01e 100644
 --- a/apps/app/tauri.conf.json
 +++ b/apps/app/tauri.conf.json
 @@ -103,12 +103,12 @@
@@ -345,9 +345,9 @@ index ff18c84..57ee92a 100644
  				"img-src": "https: 'unsafe-inline' 'self' asset: http://asset.localhost http://textures.minecraft.net blob: data:",
  				"style-src": "'unsafe-inline' 'self'",
 -				"script-src": "https://js.stripe.com https://widget.intercom.io https://js.intercomcdn.com https://tally.so/widgets/embed.js 'self'",
--				"frame-src": "https://www.youtube.com https://www.youtube-nocookie.com https://discord.com https://tally.so/popup/ https://js.stripe.com https://hooks.stripe.com https://*.intercom.io https://intercom-sheets.com https://www.intercom-reporting.com https://app.intercom.com 'self'",
+-				"frame-src": "https://modrinth.com https://staging.modrinth.com http://localhost:3000 https://www.youtube.com https://www.youtube-nocookie.com https://discord.com https://tally.so/popup/ https://js.stripe.com https://hooks.stripe.com https://*.intercom.io https://intercom-sheets.com https://www.intercom-reporting.com https://app.intercom.com 'self'",
 +				"script-src": "https://js.stripe.com https://widget.intercom.io https://js.intercomcdn.com 'self'",
-+				"frame-src": "https://www.youtube.com https://www.youtube-nocookie.com https://discord.com https://js.stripe.com https://hooks.stripe.com https://*.intercom.io https://intercom-sheets.com https://www.intercom-reporting.com https://app.intercom.com 'self'",
++				"frame-src": "https://modrinth.com https://staging.modrinth.com http://localhost:3000 https://www.youtube.com https://www.youtube-nocookie.com https://discord.com https://js.stripe.com https://hooks.stripe.com https://*.intercom.io https://intercom-sheets.com https://www.intercom-reporting.com https://app.intercom.com 'self'",
  				"media-src": "'self' https://*.githubusercontent.com"
  			}
  		}
@@ -561,10 +561,10 @@ index e3644a4..fdb0008 100644
  
  /// Replaces this installation's analytics ID with a new UUIDv4 and returns
 diff --git a/packages/ui/src/layouts/wrapped/hosting/manage/root.vue b/packages/ui/src/layouts/wrapped/hosting/manage/root.vue
-index 9689c31..a2c9406 100644
+index 3cbbc15..800d182 100644
 --- a/packages/ui/src/layouts/wrapped/hosting/manage/root.vue
 +++ b/packages/ui/src/layouts/wrapped/hosting/manage/root.vue
-@@ -1015,11 +1015,9 @@ function showSurvey() {
+@@ -1037,11 +1037,9 @@ function showSurvey() {
  }
  
  function loadTallyScript() {

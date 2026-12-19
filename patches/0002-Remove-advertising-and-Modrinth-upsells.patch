@@ -23,13 +23,13 @@ webview, no matter which call site reaches for it.
 Nothing else in the app is gated behind Modrinth+: it decided whether
 ads and these prompts were shown, and nothing more.
 ---
- apps/app-frontend/src/App.vue                 | 38 ++---------
+ apps/app-frontend/src/App.vue                 | 42 +++--------
  .../system/troubleshooting-settings.vue       | 33 ---------
- apps/app-frontend/src/helpers/ads.js          | 67 ++++++-------------
- 3 files changed, 27 insertions(+), 111 deletions(-)
+ apps/app-frontend/src/helpers/ads.js          | 70 ++++++-------------
+ 3 files changed, 30 insertions(+), 115 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 4b4a045..2d27d8f 100644
+index 68959ac..eabf35c 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -1,7 +1,6 @@
@@ -40,7 +40,7 @@ index 4b4a045..2d27d8f 100644
  	ArrowLeftRightIcon,
  	CompassIcon,
  	ImageIcon,
-@@ -157,7 +156,6 @@ import {
+@@ -167,7 +166,6 @@ import {
  	syncedServersQueryOptions,
  } from '@/helpers/synced-options'
  import { syncedPackQueryOptions } from '@/helpers/synced-packs'
@@ -48,7 +48,7 @@ index 4b4a045..2d27d8f 100644
  import { get_user_preferences } from '@/helpers/user-preferences.ts'
  import { parse_modrinth_user_link } from '@/helpers/users'
  import {
-@@ -319,12 +317,6 @@ const serverPlay = {
+@@ -324,12 +322,6 @@ const serverPlay = {
  	},
  }
  provideServerPlay(serverPlay)
@@ -61,7 +61,7 @@ index 4b4a045..2d27d8f 100644
  useQuery({
  	queryKey: computed(() => instanceKeys.sharedEligibility(credentials.value?.user?.id)),
  	queryFn: can_current_user_use_shared_instances,
-@@ -335,16 +327,10 @@ useQuery({
+@@ -340,13 +332,11 @@ useQuery({
  	refetchOnWindowFocus: false,
  	refetchOnReconnect: false,
  })
@@ -71,18 +71,29 @@ index 4b4a045..2d27d8f 100644
 -		(hasMidasBadge(credentials.value.user) ||
 -			hasActivePride26Midas(authenticatedModrinthUser.value?.campaigns?.pride_26)),
 -)
--const showAd = computed(
--	() => sidebarVisible.value && !hasPlus.value && credentials.value !== undefined,
--)
--const adConsentAvailable = computed(() => credentials.value !== undefined && !hasPlus.value)
+-const { width: sidebarWidth, animatedWidth: animatedSidebarWidth } = useSidebarSize(hasPlus)
 +// Modrinth Enhanced ships without advertising, so the sidebar ad slot and the
 +// ad cookie consent flow that only exists to serve it are both switched off.
++// The sidebar keeps the width it has with Modrinth+: upstream only widens it
++// to fit a larger ad.
++const { width: sidebarWidth, animatedWidth: animatedSidebarWidth } = useSidebarSize(true)
+ const sidebarWidthPx = computed(() => `${animatedSidebarWidth.value}px`)
+ const offline = ref(!navigator.onLine)
+ window.addEventListener('offline', () => {
+@@ -356,10 +346,8 @@ window.addEventListener('online', () => {
+ 	offline.value = false
+ })
+ 
+-const showAd = computed(
+-	() => sidebarVisible.value && !hasPlus.value && credentials.value !== undefined && !offline.value,
+-)
+-const adConsentAvailable = computed(() => credentials.value !== undefined && !hasPlus.value)
 +const showAd = computed(() => false)
 +const adConsentAvailable = computed(() => false)
  providePageContext({
  	hierarchicalSidebarAvailable: ref(true),
  	showAds: showAd,
-@@ -646,10 +632,6 @@ const messages = defineMessages({
+@@ -649,10 +637,6 @@ const messages = defineMessages({
  		id: 'app.restarting',
  		defaultMessage: 'Restarting...',
  	},
@@ -93,7 +104,7 @@ index 4b4a045..2d27d8f 100644
  })
  
  function handleAdsConsentRequired(required) {
-@@ -1314,16 +1296,6 @@ const modrinthAccountMenuOptions = computed(() => [
+@@ -1331,16 +1315,6 @@ const modrinthAccountMenuOptions = computed(() => [
  		icon: UserIcon,
  		action: () => router.push(`/user/${encodeURIComponent(credentials.value.user.username)}`),
  	},
@@ -110,7 +121,7 @@ index 4b4a045..2d27d8f 100644
  	{
  		id: 'add-friend',
  		label: formatMessage(messages.addFriend),
-@@ -2236,7 +2208,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2250,7 +2224,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  		<AppSidebar
  			ref="sidebar"
  			:credentials="credentials"
@@ -120,10 +131,10 @@ index 4b4a045..2d27d8f 100644
  			:visible="sidebarVisible"
  			:request-sign-in="() => requestSignIn()"
 diff --git a/apps/app-frontend/src/features/settings/system/troubleshooting-settings.vue b/apps/app-frontend/src/features/settings/system/troubleshooting-settings.vue
-index cde7a9f..354e901 100644
+index e969dec..1f9106d 100644
 --- a/apps/app-frontend/src/features/settings/system/troubleshooting-settings.vue
 +++ b/apps/app-frontend/src/features/settings/system/troubleshooting-settings.vue
-@@ -283,39 +283,6 @@ async function handleCopyAdDetails() {
+@@ -277,39 +277,6 @@ async function handleCopyAdDetails() {
  				{{ formatMessage(messages.debugInfoDescription) }}
  			</p>
  		</div>
@@ -164,10 +175,10 @@ index cde7a9f..354e901 100644
  			<div>
  				<h2 class="m-0 text-lg font-semibold text-contrast">
 diff --git a/apps/app-frontend/src/helpers/ads.js b/apps/app-frontend/src/helpers/ads.js
-index 59ac0e9..48c2335 100644
+index 351e95b..48c2335 100644
 --- a/apps/app-frontend/src/helpers/ads.js
 +++ b/apps/app-frontend/src/helpers/ads.js
-@@ -1,59 +1,36 @@
+@@ -1,62 +1,36 @@
 -import { invoke } from '@tauri-apps/api/core'
 +/**
 + * Modrinth Enhanced does not show advertising.
@@ -182,15 +193,20 @@ index 59ac0e9..48c2335 100644
 + * that upstream call sites keep working unchanged.
 + */
  
+-import { useSidebarSize } from '@/app/shell/sidebar/sidebar-size'
++export async function init_ads_window() {}
+ 
 -export async function init_ads_window(overrideShown = false) {
 -	return await invoke('plugin:ads|init_ads_window', {
 -		overrideShown,
 -		dpr: window.devicePixelRatio,
+-		size: useSidebarSize().adSize.value,
 -	})
 -}
 -
 -let adsWindowHoldUpdate = Promise.resolve()
--
++export async function take_ads_window_hold() {}
+ 
 -async function update_ads_window_hold(acquire) {
 -	adsWindowHoldUpdate = adsWindowHoldUpdate
 -		.catch(() => {})
@@ -200,21 +216,19 @@ index 59ac0e9..48c2335 100644
 -				dpr: window.devicePixelRatio,
 -			}),
 -		)
-+export async function init_ads_window() {}
- 
--	return await adsWindowHoldUpdate
--}
 -
--export async function take_ads_window_hold() {
--	return await update_ads_window_hold(true)
--}
-+export async function take_ads_window_hold() {}
- 
--export async function release_ads_window_hold() {
--	return await update_ads_window_hold(false)
+-	return await adsWindowHoldUpdate
 -}
 +export async function release_ads_window_hold() {}
  
+-export async function take_ads_window_hold() {
+-	return await update_ads_window_hold(true)
+-}
+-
+-export async function release_ads_window_hold() {
+-	return await update_ads_window_hold(false)
+-}
+-
 -export async function hide_ads_window(reset) {
 -	return await invoke('plugin:ads|hide_ads_window', { reset })
 -}

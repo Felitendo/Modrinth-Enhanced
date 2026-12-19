@@ -9,10 +9,10 @@ Subject: [PATCH] Keep WebKit's own menu off the interface's own images
  2 files changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index ff9fd62..d1b07b9 100644
+index 9a38c8e..29dbce0 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -2100,7 +2100,16 @@ function handleAuxClick(e) {
+@@ -2117,7 +2117,16 @@ function handleAuxClick(e) {
  function handleContextMenu(event) {
  	const target = event.target
  	if (target instanceof Element) {
@@ -31,7 +31,7 @@ index ff9fd62..d1b07b9 100644
  		if (
  			input &&
 diff --git a/apps/app-frontend/src/pages/project/Gallery.vue b/apps/app-frontend/src/pages/project/Gallery.vue
-index 00c4a87..4cb0c8a 100644
+index 11557d9..d6ce537 100644
 --- a/apps/app-frontend/src/pages/project/Gallery.vue
 +++ b/apps/app-frontend/src/pages/project/Gallery.vue
 @@ -1,5 +1,5 @@

@@ -33,14 +33,14 @@ bar button - so nothing there promises anything.
  apps/app-frontend/src/App.vue                 | 74 +++++++++++++--
  .../src/app/shell/title-bar/index.vue         | 89 ++++++++++++++++---
  .../src/composables/use-app-settings.ts       |  4 +
- .../src/features/news/news-sidebar.vue        | 46 ++++++++--
+ .../src/features/news/news-sidebar.vue        | 52 +++++++++--
  .../settings/display/behavior-settings.vue    | 22 -----
  .../settings/display/features-settings.vue    | 45 +++++++++-
  packages/app-lib/src/state/settings.rs        |  4 +
- 7 files changed, 238 insertions(+), 46 deletions(-)
+ 7 files changed, 241 insertions(+), 49 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 6f9a486..31c3847 100644
+index 3237b57..9dcb407 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -2,6 +2,7 @@
@@ -59,15 +59,15 @@ index 6f9a486..31c3847 100644
  	commonMessages,
  	commonSettingsMessages,
  	ContentInstallModal,
-@@ -33,6 +35,7 @@ import {
- 	I18nDebugPanel,
+@@ -34,6 +36,7 @@ import {
  	IconButton,
  	LoadingBar,
+ 	MarkdownBody,
 +	NewModal,
  	NotificationPanel,
  	PopupNotificationPanel,
  	provideFileDownload,
-@@ -239,12 +242,42 @@ const credentials = ref()
+@@ -243,12 +246,42 @@ const credentials = ref()
  const storedModrinthAccounts = ref([])
  let credentialsRefreshId = 0
  const sidebarToggled = ref(true)
@@ -113,7 +113,7 @@ index 6f9a486..31c3847 100644
  const forceSidebar = computed(
  	() =>
  		route.path.startsWith('/browse') ||
-@@ -538,6 +571,19 @@ const formatBytes = useFormatBytes()
+@@ -547,6 +580,19 @@ const formatBytes = useFormatBytes()
  
  const messages = defineMessages({
  	warning: { id: 'app.notification.warning', defaultMessage: 'Warning' },
@@ -133,7 +133,7 @@ index 6f9a486..31c3847 100644
  	updateDownloadMissingVersion: {
  		id: 'app.update.download-error.missing-version',
  		defaultMessage: 'Failed to download update: no version available',
-@@ -2043,6 +2089,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2059,6 +2105,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  				<ImageIcon />
  			</NavButton>
  			<NavButton
@@ -141,7 +141,7 @@ index 6f9a486..31c3847 100644
  				v-tooltip.right="formatMessage(messages.modrinthHosting)"
  				to="/hosting/manage"
  				:is-primary="(r) => r.path === '/hosting/manage' || r.path === '/hosting/manage/'"
-@@ -2139,9 +2186,11 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2155,9 +2202,11 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  		<AppTitleBar
  			:can-navigate-back="canNavigateBack"
  			:can-navigate-forward="canNavigateForward"
@@ -155,9 +155,9 @@ index 6f9a486..31c3847 100644
  		/>
  	</div>
  	<div
-@@ -2220,6 +2269,21 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
- 	<I18nDebugPanel />
- 	<NotificationPanel :has-sidebar="sidebarVisible" />
+@@ -2239,6 +2288,21 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+ 		:style="{ '--right-bar-width': sidebarWidthPx }"
+ 	/>
  	<PopupNotificationPanel :has-sidebar="sidebarVisible" />
 +	<NewModal
 +		ref="sidebarRememberedModal"
@@ -304,13 +304,13 @@ index 9a31844..e6a645d 100644
 +}
  </style>
 diff --git a/apps/app-frontend/src/composables/use-app-settings.ts b/apps/app-frontend/src/composables/use-app-settings.ts
-index ce3dd4a..c887abb 100644
+index 9a9c2fd..61cede6 100644
 --- a/apps/app-frontend/src/composables/use-app-settings.ts
 +++ b/apps/app-frontend/src/composables/use-app-settings.ts
-@@ -12,6 +12,10 @@ export const DEFAULT_FEATURE_FLAGS = {
- 	localhost_sign_in: false,
- 	sandbox_install_ctas: false,
- 	app_zoom: false,
+@@ -15,6 +15,10 @@ export const DEFAULT_FEATURE_FLAGS = {
+ 	use_local_youtube_embeds: false,
+ 	filter_sidebar_redesign: true,
+ 	project_sidebar_redesign: false,
 +	show_hosting_in_sidebar: true,
 +	news_collapsed: false,
 +	sidebar_fold_explained: false,
@@ -319,14 +319,14 @@ index ce3dd4a..c887abb 100644
  
  export type FeatureFlag = keyof typeof DEFAULT_FEATURE_FLAGS
 diff --git a/apps/app-frontend/src/features/news/news-sidebar.vue b/apps/app-frontend/src/features/news/news-sidebar.vue
-index 17b82dc..76c7e8b 100644
+index e43fad1..f0cc6a6 100644
 --- a/apps/app-frontend/src/features/news/news-sidebar.vue
 +++ b/apps/app-frontend/src/features/news/news-sidebar.vue
 @@ -1,12 +1,23 @@
  <script setup lang="ts">
--import { NewspaperIcon } from '@modrinth/assets'
+-import { ExternalIcon } from '@modrinth/assets'
 -import { ButtonLink, defineMessages, NewsArticleCard, useVIntl } from '@modrinth/ui'
-+import { ChevronDownIcon, NewspaperIcon } from '@modrinth/assets'
++import { ChevronDownIcon, ExternalIcon } from '@modrinth/assets'
 +import {
 +	ButtonLink,
 +	defineMessages,
@@ -349,7 +349,7 @@ index 17b82dc..76c7e8b 100644
  const messages = defineMessages({
  	news: {
  		id: 'app.news.title',
-@@ -26,14 +37,37 @@ const { data: news, error } = useQuery({
+@@ -26,19 +37,42 @@ const { data: news, error } = useQuery({
  watch(error, (error) => {
  	if (error) console.error('Failed to fetch news articles', error)
  })
@@ -371,27 +371,35 @@ index 17b82dc..76c7e8b 100644
  </script>
  
  <template>
- 	<div v-if="news && news.length > 0" class="p-4 flex flex-col items-center">
--		<h3 class="text-base mb-4 text-primary font-medium m-0 text-left w-full">
+ 	<section v-if="news && news.length > 0" class="px-4 py-2">
+-		<div class="mb-2 flex h-6 items-center">
+-			<h3 class="m-0 min-w-0 truncate text-base font-semibold text-contrast">
 +		<button
-+			class="button-base m-0 mb-4 flex w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent p-0 text-left text-base font-medium text-primary"
++			class="button-base m-0 mb-2 flex h-6 w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent p-0 text-left"
 +			:aria-expanded="!newsCollapsed"
 +			@click="setNewsCollapsed(!newsCollapsed)"
 +		>
- 			{{ formatMessage(messages.news) }}
--		</h3>
--		<div class="space-y-4 flex flex-col items-center w-full">
++			<span class="min-w-0 truncate text-base font-semibold text-contrast">
+ 				{{ formatMessage(messages.news) }}
+-			</h3>
+-		</div>
+-		<div class="flex flex-col gap-4">
++			</span>
 +			<ChevronDownIcon
-+				class="h-5 w-5 shrink-0 transition-transform"
++				class="h-5 w-5 shrink-0 text-secondary transition-transform"
 +				:class="{ '-rotate-90': newsCollapsed }"
 +			/>
 +		</button>
-+		<div v-if="!newsCollapsed" class="space-y-4 flex flex-col items-center w-full">
++		<div v-if="!newsCollapsed" class="flex flex-col gap-4">
  			<NewsArticleCard v-for="item in news" :key="item.path" :article="item" />
- 			<ButtonLink
- 				type="colored"
+ 		</div>
+-		<div class="mt-4 flex justify-center">
++		<div v-if="!newsCollapsed" class="mt-4 flex justify-center">
+ 			<ButtonLink type="colored" color="brand" href="https://modrinth.com/news" target="_blank">
+ 				{{ formatMessage(messages.viewAllNews) }}
+ 				<ExternalIcon />
 diff --git a/apps/app-frontend/src/features/settings/display/behavior-settings.vue b/apps/app-frontend/src/features/settings/display/behavior-settings.vue
-index a3464b3..e147e0b 100644
+index 3162b4c..a44451b 100644
 --- a/apps/app-frontend/src/features/settings/display/behavior-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/behavior-settings.vue
 @@ -77,14 +77,6 @@ const messages = defineMessages({
@@ -431,7 +439,7 @@ index a3464b3..e147e0b 100644
  	</section>
  
 diff --git a/apps/app-frontend/src/features/settings/display/features-settings.vue b/apps/app-frontend/src/features/settings/display/features-settings.vue
-index 7d2f228..79e8d6d 100644
+index 6f886b0..bb514e5 100644
 --- a/apps/app-frontend/src/features/settings/display/features-settings.vue
 +++ b/apps/app-frontend/src/features/settings/display/features-settings.vue
 @@ -12,7 +12,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
@@ -536,13 +544,13 @@ index 7d2f228..79e8d6d 100644
  				<h3 class="m-0 text-lg font-semibold text-contrast">
  					{{ formatMessage(messages.quickInstancesTitle) }}
 diff --git a/packages/app-lib/src/state/settings.rs b/packages/app-lib/src/state/settings.rs
-index 0f851f5..b1ace32 100644
+index 6bbf1ad..cabc4dc 100644
 --- a/packages/app-lib/src/state/settings.rs
 +++ b/packages/app-lib/src/state/settings.rs
-@@ -114,6 +114,10 @@ pub enum FeatureFlag {
-     I18nDebug,
-     LocalhostSignIn,
-     AppZoom,
+@@ -121,6 +121,10 @@ pub enum FeatureFlag {
+     SidebarRedesign,
+     FilterSidebarRedesign,
+     ProjectSidebarRedesign,
 +    ShowHostingInSidebar,
 +    NewsCollapsed,
 +    SidebarFoldExplained,

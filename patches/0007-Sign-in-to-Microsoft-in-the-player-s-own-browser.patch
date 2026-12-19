@@ -20,7 +20,7 @@ modal for anyone the browser does not work out for.
 ---
  .../src/components/ui/MicrosoftLoginModal.vue | 219 ++++++++++++++++++
  .../MinecraftRequiredModal.vue                |  27 +--
- .../minecraft-accounts/accounts-card.vue      |  20 +-
+ .../minecraft-accounts/accounts-card.vue      |  22 +-
  .../features/minecraft-accounts/context.ts    |   2 +-
  apps/app-frontend/src/helpers/auth.js         |  23 ++
  apps/app/build.rs                             |   2 +
@@ -28,7 +28,7 @@ modal for anyone the browser does not work out for.
  packages/app-lib/src/api/minecraft_auth.rs    |  30 +++
  packages/app-lib/src/api/mod.rs               |  12 +-
  packages/app-lib/src/state/minecraft_auth.rs  | 150 +++++++++++-
- 10 files changed, 497 insertions(+), 45 deletions(-)
+ 10 files changed, 498 insertions(+), 46 deletions(-)
  create mode 100644 apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue
 
 diff --git a/apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue b/apps/app-frontend/src/components/ui/MicrosoftLoginModal.vue
@@ -320,18 +320,18 @@ index 51742c8..262311e 100644
  
  function addOfflineAccount(event: MouseEvent) {
 diff --git a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-index ef89e6e..58f30ce 100644
+index cd8dea9..e36e6a7 100644
 --- a/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
 +++ b/apps/app-frontend/src/features/minecraft-accounts/accounts-card.vue
-@@ -105,6 +105,7 @@
- 			</div>
- 		</div>
- 	</Accordion>
+@@ -49,6 +49,7 @@
+ 			<span class="truncate">{{ account.profile.name }}</span>
+ 		</template>
+ 	</TeleportOverflowMenu>
 +	<MicrosoftLoginModal ref="microsoftLoginModal" @created="accountAdded" />
  	<OfflineAccountModal ref="offlineAccountModal" @created="accountAdded" />
  	<ElyAccountModal ref="elyAccountModal" @created="accountAdded" />
  </template>
-@@ -133,12 +134,11 @@ import type { Ref } from 'vue'
+@@ -77,12 +78,11 @@ import type { Ref } from 'vue'
  import { computed, onUnmounted, ref } from 'vue'
  
  import ElyAccountModal from '@/components/ui/ElyAccountModal.vue'
@@ -345,15 +345,24 @@ index ef89e6e..58f30ce 100644
  	remove_user,
  	set_default_user,
  	users,
-@@ -164,6 +164,7 @@ type MinecraftCredential = {
- const accounts: Ref<MinecraftCredential[]> = ref([])
+@@ -111,6 +111,7 @@ const accounts: Ref<MinecraftCredential[]> = ref([])
+ const open = ref(false)
  const offlineAccountModal = ref<InstanceType<typeof OfflineAccountModal>>()
  const elyAccountModal = ref<InstanceType<typeof ElyAccountModal>>()
 +const microsoftLoginModal = ref<InstanceType<typeof MicrosoftLoginModal>>()
+ 
  const loginDisabled = ref(false)
  const defaultUser = ref<string | undefined>()
- const equippedSkin = ref<Skin | null>(null)
-@@ -271,15 +272,8 @@ async function setAccount(account: MinecraftCredential) {
+@@ -243,7 +244,7 @@ const menuOptions = computed<ButtonMenuOption[]>(() => [
+ 		label: formatMessage(messages.addAccount),
+ 		icon: PlusIcon,
+ 		disabled: loginDisabled.value,
+-		action: () => void login(),
++		action: (event) => login(event),
+ 	},
+ 	{
+ 		id: 'add-ely-account',
+@@ -279,15 +280,8 @@ async function setAccount(account: MinecraftCredential) {
  	emit('change')
  }
  
@@ -371,7 +380,7 @@ index ef89e6e..58f30ce 100644
  }
  
  async function accountAdded() {
-@@ -310,8 +304,8 @@ const messages = defineMessages({
+@@ -318,8 +312,8 @@ const messages = defineMessages({
  		defaultMessage: 'Not signed in',
  	},
  	addAccount: {
@@ -430,7 +439,7 @@ index 57580ff..9b2408e 100644
   * Adds an offline account with the given username and makes it the active one.
   *
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index c5ac607..ff98fb0 100644
+index 6f68f32..73cefe2 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -14,6 +14,8 @@ fn main() {
