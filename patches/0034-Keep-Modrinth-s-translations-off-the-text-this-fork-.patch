@@ -75,10 +75,10 @@ index a3d222c..3560ea1 100644
  	},
  	macos: {
 diff --git a/apps/app-frontend/src/locales/de-CH/index.json b/apps/app-frontend/src/locales/de-CH/index.json
-index 4d05fe6..17a10f5 100644
+index 3240cd9..8e75078 100644
 --- a/apps/app-frontend/src/locales/de-CH/index.json
 +++ b/apps/app-frontend/src/locales/de-CH/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3440,6 +3440,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "Installations-ID zurückgesetzt"
    },
@@ -88,7 +88,7 @@ index 4d05fe6..17a10f5 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetrie"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5462,6 +5465,12 @@
    "minecraft-required.header": {
      "message": "Minecraft erforderlich"
    },
@@ -102,10 +102,10 @@ index 4d05fe6..17a10f5 100644
      "message": "Oder melde dich mit Ely.by oder einem eigenen Server an – oder spiele Einzelspieler und Offline-Server ganz ohne Account."
    },
 diff --git a/apps/app-frontend/src/locales/de-DE/index.json b/apps/app-frontend/src/locales/de-DE/index.json
-index 2e42cd9..d12480f 100644
+index 032e658..c8d1fe0 100644
 --- a/apps/app-frontend/src/locales/de-DE/index.json
 +++ b/apps/app-frontend/src/locales/de-DE/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3440,6 +3440,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "Installations-ID zurückgesetzt"
    },
@@ -115,7 +115,7 @@ index 2e42cd9..d12480f 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetrie"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5462,6 +5465,12 @@
    "minecraft-required.header": {
      "message": "Minecraft erforderlich"
    },
@@ -129,10 +129,10 @@ index 2e42cd9..d12480f 100644
      "message": "Oder melde dich mit Ely.by oder einem eigenen Server an – oder spiele Einzelspieler und Offline-Server ganz ohne Account."
    },
 diff --git a/apps/app-frontend/src/locales/es-419/index.json b/apps/app-frontend/src/locales/es-419/index.json
-index bc7a2ab..019835c 100644
+index 4101c01..bffc3bc 100644
 --- a/apps/app-frontend/src/locales/es-419/index.json
 +++ b/apps/app-frontend/src/locales/es-419/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3440,6 +3440,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "ID de instalación restablecido"
    },
@@ -142,7 +142,7 @@ index bc7a2ab..019835c 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetría"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5462,6 +5465,12 @@
    "minecraft-required.header": {
      "message": "Minecraft requerido"
    },
@@ -156,10 +156,10 @@ index bc7a2ab..019835c 100644
      "message": "O inicia sesión con Ely.by o con un servidor personalizado, o juega en un jugador y en servidores sin conexión sin ninguna cuenta."
    },
 diff --git a/apps/app-frontend/src/locales/es-ES/index.json b/apps/app-frontend/src/locales/es-ES/index.json
-index 972fd89..56f996f 100644
+index 5bd9ab8..f7b6885 100644
 --- a/apps/app-frontend/src/locales/es-ES/index.json
 +++ b/apps/app-frontend/src/locales/es-ES/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3440,6 +3440,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "ID de instalación restablecido"
    },
@@ -169,7 +169,7 @@ index 972fd89..56f996f 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetría"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5462,6 +5465,12 @@
    "minecraft-required.header": {
      "message": "Minecraft requerido"
    },
@@ -183,10 +183,10 @@ index 972fd89..56f996f 100644
      "message": "O inicia sesión con Ely.by o con un servidor personalizado, o juega en un jugador y en servidores sin conexión sin ninguna cuenta."
    },
 diff --git a/apps/app-frontend/src/locales/fr-FR/index.json b/apps/app-frontend/src/locales/fr-FR/index.json
-index f29230f..7921864 100644
+index f81a61c..e271b48 100644
 --- a/apps/app-frontend/src/locales/fr-FR/index.json
 +++ b/apps/app-frontend/src/locales/fr-FR/index.json
-@@ -3338,6 +3338,9 @@
+@@ -3434,6 +3434,9 @@
    "app.settings.privacy.telemetry.installation-id.title": {
      "message": "ID d'installation"
    },
@@ -196,7 +196,7 @@ index f29230f..7921864 100644
    "app.settings.privacy.telemetry.reset-installation-id": {
      "message": "Réinitialiser l'ID d'installation"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5462,6 +5465,12 @@
    "minecraft-required.header": {
      "message": "Minecraft requis"
    },
@@ -210,10 +210,10 @@ index f29230f..7921864 100644
      "message": "Ou connectez-vous avec Ely.by ou un serveur personnalisé, ou jouez en solo et sur des serveurs en mode hors ligne sans aucun compte."
    },
 diff --git a/apps/app-frontend/src/locales/hu-HU/index.json b/apps/app-frontend/src/locales/hu-HU/index.json
-index 0aba51e..863ffcf 100644
+index 7815959..b6c147c 100644
 --- a/apps/app-frontend/src/locales/hu-HU/index.json
 +++ b/apps/app-frontend/src/locales/hu-HU/index.json
-@@ -3242,6 +3242,9 @@
+@@ -3260,6 +3260,9 @@
    "app.settings.privacy.telemetry.installation-id.title": {
      "message": "Telepítési azonosító"
    },
@@ -223,7 +223,7 @@ index 0aba51e..863ffcf 100644
    "app.settings.privacy.telemetry.reset-installation-id": {
      "message": "Telepítési azonosító visszaállítása"
    },
-@@ -4838,6 +4841,12 @@
+@@ -4796,6 +4799,12 @@
    "minecraft-required.header": {
      "message": "Minecraft szükséges"
    },
@@ -237,10 +237,10 @@ index 0aba51e..863ffcf 100644
      "message": "Vagy jelentkezz be Ely.byjal vagy saját szerverrel, vagy játssz egyjátékos módban és offline szervereken bármilyen fiók nélkül."
    },
 diff --git a/apps/app-frontend/src/locales/it-IT/index.json b/apps/app-frontend/src/locales/it-IT/index.json
-index 86702f6..ec6c755 100644
+index f27ae54..ee0d74e 100644
 --- a/apps/app-frontend/src/locales/it-IT/index.json
 +++ b/apps/app-frontend/src/locales/it-IT/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3440,6 +3440,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "ID installazione reimpostato"
    },
@@ -250,7 +250,7 @@ index 86702f6..ec6c755 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetria"
    },
-@@ -5222,6 +5225,12 @@
+@@ -5459,6 +5462,12 @@
    "minecraft-required.header": {
      "message": "Minecraft richiesto"
    },
@@ -264,10 +264,10 @@ index 86702f6..ec6c755 100644
      "message": "Oppure accedi con Ely.by o con un server personalizzato, o gioca in singolo e sui server in modalità offline senza alcun account."
    },
 diff --git a/apps/app-frontend/src/locales/ja-JP/index.json b/apps/app-frontend/src/locales/ja-JP/index.json
-index 5c951e4..90343d5 100644
+index b450a83..c88653d 100644
 --- a/apps/app-frontend/src/locales/ja-JP/index.json
 +++ b/apps/app-frontend/src/locales/ja-JP/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3434,6 +3434,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "インストールIDのリセット"
    },
@@ -277,7 +277,7 @@ index 5c951e4..90343d5 100644
    "app.settings.privacy.telemetry.title": {
      "message": "テレメトリ"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5315,6 +5318,12 @@
    "minecraft-required.header": {
      "message": "Minecraftが必要です"
    },
@@ -291,10 +291,10 @@ index 5c951e4..90343d5 100644
      "message": "Ely.by やカスタムサーバーでサインインすることも、アカウントなしでシングルプレイやオフラインモードのサーバーで遊ぶこともできます。"
    },
 diff --git a/apps/app-frontend/src/locales/nl-NL/index.json b/apps/app-frontend/src/locales/nl-NL/index.json
-index 06fad5e..15ccce2 100644
+index acb6295..2bc2c57 100644
 --- a/apps/app-frontend/src/locales/nl-NL/index.json
 +++ b/apps/app-frontend/src/locales/nl-NL/index.json
-@@ -3299,6 +3299,9 @@
+@@ -3350,6 +3350,9 @@
    "app.settings.privacy.telemetry.enable.title": {
      "message": "Schakel telemetrie in"
    },
@@ -304,7 +304,7 @@ index 06fad5e..15ccce2 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetrie"
    },
-@@ -4952,6 +4955,12 @@
+@@ -4988,6 +4991,12 @@
    "minecraft-required.header": {
      "message": "Minecraft vereist"
    },
@@ -318,10 +318,10 @@ index 06fad5e..15ccce2 100644
      "message": "Of log in met Ely.by of een eigen server, of speel singleplayer en servers in offlinemodus zonder enig account."
    },
 diff --git a/apps/app-frontend/src/locales/pl-PL/index.json b/apps/app-frontend/src/locales/pl-PL/index.json
-index a59cb62..5f46af1 100644
+index c625d26..75427b0 100644
 --- a/apps/app-frontend/src/locales/pl-PL/index.json
 +++ b/apps/app-frontend/src/locales/pl-PL/index.json
-@@ -3332,6 +3332,9 @@
+@@ -3413,6 +3413,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "Reset ID instalacji"
    },
@@ -331,7 +331,7 @@ index a59cb62..5f46af1 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetria"
    },
-@@ -5213,6 +5216,12 @@
+@@ -5402,6 +5405,12 @@
    "minecraft-required.header": {
      "message": "Minecraft wymagany"
    },
@@ -345,10 +345,10 @@ index a59cb62..5f46af1 100644
      "message": "Albo zaloguj się przez Ely.by lub własny serwer, albo graj w trybie jednoosobowym i na serwerach offline zupełnie bez konta."
    },
 diff --git a/apps/app-frontend/src/locales/pt-BR/index.json b/apps/app-frontend/src/locales/pt-BR/index.json
-index 05f52de..24a0a21 100644
+index 4b673d7..748d3bf 100644
 --- a/apps/app-frontend/src/locales/pt-BR/index.json
 +++ b/apps/app-frontend/src/locales/pt-BR/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3440,6 +3440,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "ID de Instalação redefinido"
    },
@@ -358,7 +358,7 @@ index 05f52de..24a0a21 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetria"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5462,6 +5465,12 @@
    "minecraft-required.header": {
      "message": "Minecraft necessário"
    },
@@ -372,10 +372,10 @@ index 05f52de..24a0a21 100644
      "message": "Ou entre com o Ely.by ou com um servidor personalizado, ou jogue sozinho e em servidores offline sem conta nenhuma."
    },
 diff --git a/apps/app-frontend/src/locales/ru-RU/index.json b/apps/app-frontend/src/locales/ru-RU/index.json
-index 5807757..3a3c670 100644
+index c5e9b8f..e781a9f 100644
 --- a/apps/app-frontend/src/locales/ru-RU/index.json
 +++ b/apps/app-frontend/src/locales/ru-RU/index.json
-@@ -3335,6 +3335,9 @@
+@@ -3437,6 +3437,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "Сброс ID установки"
    },
@@ -385,7 +385,7 @@ index 5807757..3a3c670 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Телеметрия"
    },
-@@ -5213,6 +5216,12 @@
+@@ -5456,6 +5459,12 @@
    "minecraft-required.header": {
      "message": "Требуется Minecraft"
    },
@@ -399,10 +399,10 @@ index 5807757..3a3c670 100644
      "message": "Или войдите через Ely.by либо свой сервер — или играйте в одиночной игре и на офлайн-серверах вообще без учётной записи."
    },
 diff --git a/apps/app-frontend/src/locales/sv-SE/index.json b/apps/app-frontend/src/locales/sv-SE/index.json
-index be08ab0..d9e0c08 100644
+index 75d197f..f39e414 100644
 --- a/apps/app-frontend/src/locales/sv-SE/index.json
 +++ b/apps/app-frontend/src/locales/sv-SE/index.json
-@@ -3137,6 +3137,9 @@
+@@ -3122,6 +3122,9 @@
    "app.settings.privacy.discord-rich-presence.description": {
      "message": "Visa Modrinth App som din nuvarande aktivitet på Discord. Detta påverkar inte Rich Presence som lagts till i instanser av moddar. Kräver en app omstart."
    },
@@ -412,7 +412,7 @@ index be08ab0..d9e0c08 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Telemetri"
    },
-@@ -4517,6 +4520,12 @@
+@@ -4481,6 +4484,12 @@
    "minecraft-required.header": {
      "message": "Minecraft krävs"
    },
@@ -426,10 +426,10 @@ index be08ab0..d9e0c08 100644
      "message": "Eller logga in med Ely.by eller en egen server, eller spela ensamspelarvärldar och servrar i offlineläge helt utan konto."
    },
 diff --git a/apps/app-frontend/src/locales/tr-TR/index.json b/apps/app-frontend/src/locales/tr-TR/index.json
-index b161f6f..4615fcc 100644
+index ac1f041..e4ef140 100644
 --- a/apps/app-frontend/src/locales/tr-TR/index.json
 +++ b/apps/app-frontend/src/locales/tr-TR/index.json
-@@ -3335,6 +3335,9 @@
+@@ -3320,6 +3320,9 @@
    "app.settings.privacy.telemetry.installation-id.title": {
      "message": "Kurulum Kimliği"
    },
@@ -439,7 +439,7 @@ index b161f6f..4615fcc 100644
    "app.settings.privacy.telemetry.reset-installation-id": {
      "message": "Kurulum kimliğini sıfırla"
    },
-@@ -4820,6 +4823,12 @@
+@@ -4775,6 +4778,12 @@
    "minecraft-required.header": {
      "message": "Minecraft gereklidir"
    },
@@ -453,10 +453,10 @@ index b161f6f..4615fcc 100644
      "message": "Ya da Ely.by veya özel bir sunucuyla oturum açın; ya da hiçbir hesap olmadan tek oyunculu ve çevrimdışı sunucularda oynayın."
    },
 diff --git a/apps/app-frontend/src/locales/uk-UA/index.json b/apps/app-frontend/src/locales/uk-UA/index.json
-index b83c2c1..49618ae 100644
+index cde6e7b..7435c3b 100644
 --- a/apps/app-frontend/src/locales/uk-UA/index.json
 +++ b/apps/app-frontend/src/locales/uk-UA/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3329,6 +3329,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "Ідентифікатор інсталяції скинуто"
    },
@@ -466,7 +466,7 @@ index b83c2c1..49618ae 100644
    "app.settings.privacy.telemetry.title": {
      "message": "Телеметрія"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5141,6 +5144,12 @@
    "minecraft-required.header": {
      "message": "Потрібний Minecraft"
    },
@@ -480,10 +480,10 @@ index b83c2c1..49618ae 100644
      "message": "Або увійдіть через Ely.by чи власний сервер — або грайте в одиночній грі та на офлайн-серверах узагалі без облікового запису."
    },
 diff --git a/apps/app-frontend/src/locales/zh-CN/index.json b/apps/app-frontend/src/locales/zh-CN/index.json
-index 6edb04b..977da4c 100644
+index dbe0af4..20f35fa 100644
 --- a/apps/app-frontend/src/locales/zh-CN/index.json
 +++ b/apps/app-frontend/src/locales/zh-CN/index.json
-@@ -3344,6 +3344,9 @@
+@@ -3440,6 +3440,9 @@
    "app.settings.privacy.telemetry.reset-installation-id.success.title": {
      "message": "安装ID已重置"
    },
@@ -493,7 +493,7 @@ index 6edb04b..977da4c 100644
    "app.settings.privacy.telemetry.title": {
      "message": "遥测"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5426,6 +5429,12 @@
    "minecraft-required.header": {
      "message": "需要 Minecraft"
    },
@@ -507,10 +507,10 @@ index 6edb04b..977da4c 100644
      "message": "也可以使用 Ely.by 或自定义服务器登录，或者不用任何账户，直接玩单人游戏和离线模式服务器。"
    },
 diff --git a/apps/app-frontend/src/locales/zh-TW/index.json b/apps/app-frontend/src/locales/zh-TW/index.json
-index 4af8917..660cab3 100644
+index 937c83e..993d949 100644
 --- a/apps/app-frontend/src/locales/zh-TW/index.json
 +++ b/apps/app-frontend/src/locales/zh-TW/index.json
-@@ -3338,6 +3338,9 @@
+@@ -3434,6 +3434,9 @@
    "app.settings.privacy.telemetry.installation-id.title": {
      "message": "安裝 ID"
    },
@@ -520,7 +520,7 @@ index 4af8917..660cab3 100644
    "app.settings.privacy.telemetry.reset-installation-id": {
      "message": "重設安裝 ID"
    },
-@@ -5225,6 +5228,12 @@
+@@ -5462,6 +5465,12 @@
    "minecraft-required.header": {
      "message": "需要 Minecraft"
    },

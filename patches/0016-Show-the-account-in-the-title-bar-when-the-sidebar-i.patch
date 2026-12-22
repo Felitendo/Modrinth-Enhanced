@@ -24,10 +24,10 @@ menu closing.
  create mode 100644 apps/app-frontend/src/app/shell/title-bar/account-switcher.vue
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 1e7a275..d72eb1c 100644
+index 1135fc8..96eb1bb 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -2224,6 +2224,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2232,6 +2232,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			:sidebar-toggled="sidebarToggled"
  			:sidebar-visible="sidebarVisible"
  			:sidebar-saved="sidebarSaved"

@@ -846,7 +846,7 @@ index 9b2408e..f4d24a1 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 59560f7..94a88e7 100644
+index 309dc77..38b073a 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -18,6 +18,8 @@ fn main() {

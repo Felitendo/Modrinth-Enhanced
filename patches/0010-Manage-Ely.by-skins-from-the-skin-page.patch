@@ -851,7 +851,7 @@ index 2b7e60a..99c1c52 100644
  
  <style scoped>
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 73cefe2..2969921 100644
+index a1ce9c7..e5f7ac1 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -27,6 +27,23 @@ fn main() {

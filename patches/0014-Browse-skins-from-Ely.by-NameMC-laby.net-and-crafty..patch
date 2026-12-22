@@ -984,7 +984,7 @@ index 99c1c52..7a40b35 100644
  				:default-skin-sections="[]"
  				:capes="[]"
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 652439e..59560f7 100644
+index 1f3c9e7..309dc77 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -44,6 +44,19 @@ fn main() {

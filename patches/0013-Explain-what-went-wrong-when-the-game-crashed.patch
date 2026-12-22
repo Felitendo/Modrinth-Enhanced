@@ -882,7 +882,7 @@ index 015f25c..8338006 100644
  })
  </script>
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 228926c..652439e 100644
+index 2c6f8c4..1f3c9e7 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -44,6 +44,17 @@ fn main() {

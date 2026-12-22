@@ -228,10 +228,10 @@ index f6e99d3..f06e812 100644
  export async function showInstanceInFolder(instanceId) {
  	const fullPath = await get_full_path(instanceId)
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index 2969921..e7ba0fa 100644
+index e5f7ac1..568c3c0 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
-@@ -434,6 +434,7 @@ fn main() {
+@@ -435,6 +435,7 @@ fn main() {
                          "show_app_db_backups_folder",
                          "export_debug_info",
                          "cancel_debug_info_export",

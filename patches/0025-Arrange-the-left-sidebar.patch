@@ -26,7 +26,7 @@ where they belong; only the number of instances stays there.
  create mode 100644 apps/app-frontend/src/features/settings/display/sidebar-settings.vue
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index efb0a46..ccb4b5a 100644
+index f2b7908..ae3477a 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -4,6 +4,7 @@ import {
@@ -53,10 +53,10 @@ index efb0a46..ccb4b5a 100644
  import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
  import { config } from '@/config'
  import { useBrowseRoutePrefetch } from '@/features/browse/use-browse-route-prefetch'
-@@ -246,6 +249,71 @@ const INTERCOM_BUBBLE_DEFAULT_PADDING = 20
- const credentials = ref()
+@@ -248,6 +251,71 @@ const credentials = ref()
  const storedModrinthAccounts = ref([])
  let credentialsRefreshId = 0
+ let startupCredentialsChecked = false
 +// The buttons above the instances. Which of them are shown, and in what order,
 +// is up to the player: Settings > Sidebar, or a right-click on one of them.
 +const sidebarLayout = useSidebarLayout()
@@ -125,7 +125,7 @@ index efb0a46..ccb4b5a 100644
  const sidebarToggled = ref(true)
  // Whether the right sidebar is folded away, remembered across restarts in the
  // feature flags. The title bar's fold button is the only thing that sets it:
-@@ -665,6 +733,18 @@ const messages = defineMessages({
+@@ -667,6 +735,18 @@ const messages = defineMessages({
  		id: 'app.nav.screenshots',
  		defaultMessage: 'Screenshots',
  	},
@@ -144,7 +144,7 @@ index efb0a46..ccb4b5a 100644
  	createNewInstance: {
  		id: 'app.nav.create-new-instance',
  		defaultMessage: 'Create new instance',
-@@ -2115,48 +2195,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2123,48 +2203,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			class="app-grid-navbar bg-bg-raised flex flex-col p-[0.5rem] pt-0 gap-[0.25rem] w-[--left-bar-width]"
  		>
  			<NavButton
@@ -201,7 +201,7 @@ index efb0a46..ccb4b5a 100644
  			</NavButton>
  			<suspense>
  				<QuickInstanceSwitcher>
-@@ -2240,6 +2287,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2248,6 +2295,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  				<LogInIcon class="text-brand" />
  			</NavButton>
  		</div>

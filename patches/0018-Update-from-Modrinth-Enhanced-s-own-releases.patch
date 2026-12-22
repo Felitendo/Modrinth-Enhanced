@@ -19,10 +19,10 @@ get a notice with a button to the release on GitHub.
  3 files changed, 76 insertions(+), 21 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index d72eb1c..efb0a46 100644
+index 96eb1bb..f2b7908 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -1663,9 +1663,13 @@ const updatePopupMessages = defineMessages({
+@@ -1671,9 +1671,13 @@ const updatePopupMessages = defineMessages({
  		defaultMessage: `Modrinth App v{version} has finished downloading. Reload to update now, or automatically when you close Modrinth App.`,
  	},
  	linuxBody: {
@@ -38,7 +38,7 @@ index d72eb1c..efb0a46 100644
  	},
  	reload: {
  		id: 'app.update-popup.reload',
-@@ -1840,28 +1844,47 @@ async function checkUpdates() {
+@@ -1848,28 +1852,47 @@ async function checkUpdates() {
  	)
  }
  

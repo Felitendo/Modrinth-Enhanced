@@ -41,9 +41,9 @@ for them.
  .../app-frontend/src/locales/en-US/index.json | 17 +---
  apps/app/tauri.conf.json                      |  6 +-
  packages/app-lib/src/api/instance/run.rs      | 83 ++---------------
- packages/app-lib/src/state/app_analytics.rs   | 73 ++-------------
+ packages/app-lib/src/state/app_analytics.rs   | 85 ++---------------
  .../layouts/wrapped/hosting/manage/root.vue   |  8 +-
- 9 files changed, 55 insertions(+), 310 deletions(-)
+ 9 files changed, 55 insertions(+), 322 deletions(-)
 
 diff --git a/apps/app-frontend/index.html b/apps/app-frontend/index.html
 index b879e2f..1c06427 100644
@@ -472,10 +472,10 @@ index ae704b0..6016998 100644
          Ok(())
      };
 diff --git a/packages/app-lib/src/state/app_analytics.rs b/packages/app-lib/src/state/app_analytics.rs
-index e3644a4..fdb0008 100644
+index 0ba2f02..fdb0008 100644
 --- a/packages/app-lib/src/state/app_analytics.rs
 +++ b/packages/app-lib/src/state/app_analytics.rs
-@@ -1,74 +1,21 @@
+@@ -1,86 +1,21 @@
 -use modrinth_app_analytics_sdk::types::enums::{AppArch, AppOs};
 -use modrinth_app_analytics_sdk::types::event::AppEventType;
 -use modrinth_app_analytics_sdk::{AppAnalytics, AppAnalyticsParameters};
@@ -536,6 +536,17 @@ index e3644a4..fdb0008 100644
 -        })
 -    };
 -
+-    let has_modrinth_session =
+-        match crate::state::ModrinthCredentials::get_active(pool).await {
+-            Ok(credentials) => credentials.is_some(),
+-            Err(error) => {
+-                tracing::warn!(
+-                    "Failed to read Modrinth session for analytics: {error}"
+-                );
+-                false
+-            }
+-        };
+-
 -    match params.await {
 -        Ok(params) => {
 -            let a = AppAnalytics::new(params).await;
@@ -546,6 +557,7 @@ index e3644a4..fdb0008 100644
 -                    arch,
 -                    os,
 -                    app_version: env!("CARGO_PKG_VERSION").into(),
+-                    has_modrinth_session,
 -                },
 -            ));
 -            Some(a)

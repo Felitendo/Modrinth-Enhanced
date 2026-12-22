@@ -77,10 +77,10 @@ index a20fb9e..6bdd09b 100644
  minecraft-meta-model = { path = "packages/minecraft-meta-model" }
  modrinth-app-analytics-sdk = { path = "packages/modrinth-app-analytics-sdk" }
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index eabf35c..3237b57 100644
+index b192e03..f4e0c23 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
-@@ -2229,6 +2229,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2237,6 +2237,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  			:visible="sidebarVisible"
  			:request-sign-in="() => requestSignIn()"
  			@create-instance="installationModal?.show()"
@@ -504,7 +504,7 @@ index 94bd13e..cb7319a 100644
   * Retrieves the default user
   * @return {Promise<UUID | undefined>}
 diff --git a/apps/app/build.rs b/apps/app/build.rs
-index f69ad4d..36d011e 100644
+index 8ebc9b3..c894eac 100644
 --- a/apps/app/build.rs
 +++ b/apps/app/build.rs
 @@ -14,6 +14,7 @@ fn main() {

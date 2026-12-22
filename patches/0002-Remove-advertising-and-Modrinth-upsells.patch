@@ -29,7 +29,7 @@ ads and these prompts were shown, and nothing more.
  3 files changed, 30 insertions(+), 115 deletions(-)
 
 diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
-index 68959ac..eabf35c 100644
+index a573e0b..b192e03 100644
 --- a/apps/app-frontend/src/App.vue
 +++ b/apps/app-frontend/src/App.vue
 @@ -1,7 +1,6 @@
@@ -40,7 +40,7 @@ index 68959ac..eabf35c 100644
  	ArrowLeftRightIcon,
  	CompassIcon,
  	ImageIcon,
-@@ -167,7 +166,6 @@ import {
+@@ -168,7 +167,6 @@ import {
  	syncedServersQueryOptions,
  } from '@/helpers/synced-options'
  import { syncedPackQueryOptions } from '@/helpers/synced-packs'
@@ -48,7 +48,7 @@ index 68959ac..eabf35c 100644
  import { get_user_preferences } from '@/helpers/user-preferences.ts'
  import { parse_modrinth_user_link } from '@/helpers/users'
  import {
-@@ -324,12 +322,6 @@ const serverPlay = {
+@@ -326,12 +324,6 @@ const serverPlay = {
  	},
  }
  provideServerPlay(serverPlay)
@@ -61,7 +61,7 @@ index 68959ac..eabf35c 100644
  useQuery({
  	queryKey: computed(() => instanceKeys.sharedEligibility(credentials.value?.user?.id)),
  	queryFn: can_current_user_use_shared_instances,
-@@ -340,13 +332,11 @@ useQuery({
+@@ -342,13 +334,11 @@ useQuery({
  	refetchOnWindowFocus: false,
  	refetchOnReconnect: false,
  })
@@ -80,7 +80,7 @@ index 68959ac..eabf35c 100644
  const sidebarWidthPx = computed(() => `${animatedSidebarWidth.value}px`)
  const offline = ref(!navigator.onLine)
  window.addEventListener('offline', () => {
-@@ -356,10 +346,8 @@ window.addEventListener('online', () => {
+@@ -358,10 +348,8 @@ window.addEventListener('online', () => {
  	offline.value = false
  })
  
@@ -93,7 +93,7 @@ index 68959ac..eabf35c 100644
  providePageContext({
  	hierarchicalSidebarAvailable: ref(true),
  	showAds: showAd,
-@@ -649,10 +637,6 @@ const messages = defineMessages({
+@@ -651,10 +639,6 @@ const messages = defineMessages({
  		id: 'app.restarting',
  		defaultMessage: 'Restarting...',
  	},
@@ -104,7 +104,7 @@ index 68959ac..eabf35c 100644
  })
  
  function handleAdsConsentRequired(required) {
-@@ -1331,16 +1315,6 @@ const modrinthAccountMenuOptions = computed(() => [
+@@ -1339,16 +1323,6 @@ const modrinthAccountMenuOptions = computed(() => [
  		icon: UserIcon,
  		action: () => router.push(`/user/${encodeURIComponent(credentials.value.user.username)}`),
  	},
@@ -121,7 +121,7 @@ index 68959ac..eabf35c 100644
  	{
  		id: 'add-friend',
  		label: formatMessage(messages.addFriend),
-@@ -2250,7 +2224,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+@@ -2258,7 +2232,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
  		<AppSidebar
  			ref="sidebar"
  			:credentials="credentials"
