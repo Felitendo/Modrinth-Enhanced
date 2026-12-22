@@ -2,7 +2,7 @@
 
 ## Style
 
-Keep everything short — replies, explanations, comments, docs.
+Keep everything short: replies, explanations, comments, docs.
 
 ## Commits
 
@@ -27,7 +27,7 @@ separately, from the AUR, and stays untouched.
   anything that is not meant to be release-like: `DEV=1 FAST=1 scripts/build.sh`.
 - `DEV=1 scripts/flatpak.sh` bundles that build as `io.github.felitendo.ModrinthEnhanced.Devel`,
   which installs beside the stable app: `flatpak install --user --reinstall -y build/artifacts/*.flatpak`.
-- Build after every change that touches the app, and install it over the last dev build, so it can
+- When a change to the app is finished, build once and install it over the last dev build, so it can
   be tried out right away. The system's pnpm and JDK are the wrong versions, and sharp must not
   build against the system's libvips:
   `PATH="$PWD/build/bin:$PWD/build/jdk-17.0.20.1+1/bin:$PATH" JAVA_HOME="$PWD/build/jdk-17.0.20.1+1" SHARP_IGNORE_GLOBAL_LIBVIPS=1 DEV=1 FAST=1 scripts/build.sh`
